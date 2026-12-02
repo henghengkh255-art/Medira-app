@@ -6,7 +6,7 @@ import { CapacitorHttp, getUserAgent } from "../utils/index.js";
  * @returns {number} Timeout in milliseconds
  */
 export function getRequestTimeout() {
-  const customSec = parseInt(localStorage.getItem("mori_request_timeout"), 10);
+  const customSec = parseInt(localStorage.getItem("medira_request_timeout"), 10);
   if (!isNaN(customSec) && customSec >= 5 && customSec <= 180) {
     return customSec * 1000;
   }
@@ -55,9 +55,9 @@ export async function scraperFetch(options, serverName = "Server") {
   }
 
   const isHeaderSpoofing =
-    localStorage.getItem("mori_header_spoofing") !== "false";
-  const isBypassSsl = localStorage.getItem("mori_bypass_ssl") === "true";
-  const isForceIpv4 = localStorage.getItem("mori_force_ipv4") === "true";
+    localStorage.getItem("medira_header_spoofing") !== "false";
+  const isBypassSsl = localStorage.getItem("medira_bypass_ssl") === "true";
+  const isForceIpv4 = localStorage.getItem("medira_force_ipv4") === "true";
 
   if (isHeaderSpoofing) {
     try {
@@ -81,7 +81,7 @@ export async function scraperFetch(options, serverName = "Server") {
     }
   }
 
-  const dohMode = localStorage.getItem("mori_doh") || "off";
+  const dohMode = localStorage.getItem("medira_doh") || "off";
 
   if (dohMode !== "off") {
     try {
@@ -125,7 +125,7 @@ export async function scraperFetch(options, serverName = "Server") {
   let response;
   const nativeBridge =
     typeof window !== "undefined"
-      ? window.MoriMainBridge || window.MoriShareBridge
+      ? window.MediraMainBridge || window.MediraShareBridge
       : null;
   const capHttp =
     typeof window !== "undefined"
@@ -153,12 +153,12 @@ export async function scraperFetch(options, serverName = "Server") {
     const reqId =
       "req_" + Math.random().toString(36).substring(2, 11) + "_" + Date.now();
     const raw = await new Promise((resolve, reject) => {
-      if (!window.__moriNativeCallbacks) window.__moriNativeCallbacks = {};
+      if (!window.__mediraNativeCallbacks) window.__mediraNativeCallbacks = {};
       const timeoutMs = getRequestTimeout();
       const timer = setTimeout(() => {
-        delete window.__moriNativeCallbacks[reqId];
-        if (window.__moriShareCallbacks)
-          delete window.__moriShareCallbacks[reqId];
+        delete window.__mediraNativeCallbacks[reqId];
+        if (window.__mediraShareCallbacks)
+          delete window.__mediraShareCallbacks[reqId];
         reject(
           new Error(
             `${serverName} request timed out after ${timeoutMs / 1000}s`,
@@ -166,12 +166,12 @@ export async function scraperFetch(options, serverName = "Server") {
         );
       }, timeoutMs + 2000);
 
-      window.__moriNativeCallbacks[reqId] = (val) => {
+      window.__mediraNativeCallbacks[reqId] = (val) => {
         clearTimeout(timer);
         resolve(val);
       };
-      if (!window.__moriShareCallbacks)
-        window.__moriShareCallbacks = window.__moriNativeCallbacks;
+      if (!window.__mediraShareCallbacks)
+        window.__mediraShareCallbacks = window.__mediraNativeCallbacks;
       nativeBridge.httpRequestAsync(JSON.stringify(bridgeOpts), reqId);
     });
     const parsed = JSON.parse(raw);

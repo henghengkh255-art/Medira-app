@@ -25,7 +25,7 @@ export async function handlePostDownload({
   meta = {},
 }) {
   triggerHaptic("success");
-  if (!window._moriPlaylistDownloading) {
+  if (!window._mediraPlaylistDownloading) {
     playCompletionSound();
     autoClearInputBox();
   }
@@ -53,7 +53,7 @@ export async function handlePostDownload({
   } catch (_) {}
 
   window.dispatchEvent(
-    new CustomEvent("mori_file_saved", {
+    new CustomEvent("medira_file_saved", {
       detail: {
         url: sourceUrl || url,
         sourceUrl: sourceUrl || url,
@@ -67,15 +67,15 @@ export async function handlePostDownload({
   );
 
   const shouldSaveToPhotos =
-    localStorage.getItem("mori_save_to_photos") !== "false";
+    localStorage.getItem("medira_save_to_photos") !== "false";
   if (shouldSaveToPhotos) {
-    if (window.MoriMainBridge?.saveToCameraRoll) {
+    if (window.MediraMainBridge?.saveToCameraRoll) {
       try {
-        window.MoriMainBridge.saveToCameraRoll(savedUri || savedFile.path);
+        window.MediraMainBridge.saveToCameraRoll(savedUri || savedFile.path);
       } catch (_) {}
-    } else if (window.MoriMainBridge?.scanMediaFile) {
+    } else if (window.MediraMainBridge?.scanMediaFile) {
       try {
-        window.MoriMainBridge.scanMediaFile(savedUri || savedFile.path);
+        window.MediraMainBridge.scanMediaFile(savedUri || savedFile.path);
       } catch (_) {}
     }
   }
@@ -83,11 +83,11 @@ export async function handlePostDownload({
   const displayFolder = targetFolder.startsWith("/") ? targetFolder : `/${targetFolder}`;
 
   if (
-    !window._moriPlaylistDownloading &&
-    window.MoriMainBridge?.showCompleteNotification
+    !window._mediraPlaylistDownloading &&
+    window.MediraMainBridge?.showCompleteNotification
   ) {
     try {
-      window.MoriMainBridge.showCompleteNotification(
+      window.MediraMainBridge.showCompleteNotification(
         effectiveTitle,
         `${displayFolder}/${fileName}`,
       );
@@ -95,7 +95,7 @@ export async function handlePostDownload({
   }
 
   setTimeout(() => {
-    if (btn && !window._moriPlaylistDownloading) {
+    if (btn && !window._mediraPlaylistDownloading) {
       btn.disabled = false;
       const b = btn.querySelector(".dl-badge");
       if (b) {
@@ -105,7 +105,7 @@ export async function handlePostDownload({
         btn.innerHTML = originalContent;
       }
     }
-    if (!window._moriPlaylistDownloading) {
+    if (!window._mediraPlaylistDownloading) {
       progressContainer?.classList.add("hidden");
     }
   }, 2500);

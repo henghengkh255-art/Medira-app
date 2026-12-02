@@ -32,7 +32,7 @@ class DomainCookieJar {
     try {
       const bridge =
         typeof window !== "undefined"
-          ? window.MoriMainBridge || window.MoriShareBridge
+          ? window.MediraMainBridge || window.MediraShareBridge
           : null;
       if (typeof bridge?.getCookiesForUrl === "function") {
         const raw = bridge.getCookiesForUrl(urlStr);

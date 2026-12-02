@@ -1,17 +1,17 @@
 <p align="center">
-  <img src="assets/icon.png" width="128" alt="Mori Logo">
+  <img src="assets/icon.png" width="128" alt="Medira Logo">
 </p>
 
-<h1 align="center">Mori</h1>
+<h1 align="center">Medira</h1>
 <p align="center"><em>Save anything, from anywhere.</em></p>
 <p align="center"><strong>English</strong> · <a href="translations/README-zh-CN.md">简体中文</a> · <a href="translations/README-id.md">Bahasa Indonesia</a> · <a href="translations/README-es.md">Español</a></p>
 
 <p align="center">
   <img src="https://shieldcn.dev/badge/Version-v4.7.0.svg" alt="Version">
-  <a href="https://www.npmjs.com/package/@coflyn/mori"><img src="https://shieldcn.dev/npm/@coflyn/mori.svg" alt="NPM Version"></a>
-  <img src="https://shieldcn.dev/github/downloads/coflyn/Mori.svg" alt="Downloads">
-  <img src="https://shieldcn.dev/github/stars/coflyn/Mori.svg" alt="Stars">
-  <img src="https://shieldcn.dev/github/license/coflyn/Mori.svg" alt="License">
+  <a href="https://www.npmjs.com/package/@coflyn/medira"><img src="https://shieldcn.dev/npm/@coflyn/medira.svg" alt="NPM Version"></a>
+  <img src="https://shieldcn.dev/github/downloads/coflyn/Medira.svg" alt="Downloads">
+  <img src="https://shieldcn.dev/github/stars/coflyn/Medira.svg" alt="Stars">
+  <img src="https://shieldcn.dev/github/license/coflyn/Medira.svg" alt="License">
   <img src="https://shieldcn.dev/badge/Platform-Android%20%7C%20iOS%20%7C%20CLI.svg" alt="Platform">
   <a href="https://whatsapp.com/channel/0029VbDXoqs6mYPSVp4UcT2A"><img src="https://shieldcn.dev/badge/WhatsApp-Channel.svg?icon=whatsapp" alt="WhatsApp Channel"></a>
 </p>
@@ -43,7 +43,7 @@ Save videos, photos, and audio from 16 platforms with built-in media tools. No w
 
 1. [How to use](#how-to-use)
 2. [Download and installation](#download-and-installation)
-3. [Mori CLI (Terminal)](#mori-cli-terminal)
+3. [Medira CLI (Terminal)](#medira-cli-terminal)
 4. [Features](#features)
 5. [Built-in tools suite](#built-in-tools-suite)
 6. [Supported platforms & scraper engines](#supported-platforms--scraper-engines)
@@ -59,65 +59,65 @@ Save videos, photos, and audio from 16 platforms with built-in media tools. No w
 Download media in three steps:
 
 1. Copy a video, photo, or music link from any supported app.
-2. Open Mori. The app reads the clipboard automatically. On Android, you can also tap Share on any post and select Mori.
+2. Open Medira. The app reads the clipboard automatically. On Android, you can also tap Share on any post and select Medira.
 3. Choose your quality or format and tap Download. Files save directly to your gallery or music folder.
 
 ## Download and installation
 
-Pre-compiled packages are available on [GitHub Releases](https://github.com/coflyn/Mori/releases) and [npm](https://www.npmjs.com/package/@coflyn/mori).
+Pre-compiled packages are available on [GitHub Releases](https://github.com/coflyn/Medira/releases) and [npm](https://www.npmjs.com/package/@coflyn/medira).
 
 | Platform | Package | Guide |
 | :--- | :--- | :--- |
-| <img src="https://cdn.simpleicons.org/android/3DDC84" width="16" /> Android | `Mori v...apk` | [Installation & Play Protect Guide](GUIDE.md#android-installation--troubleshooting) |
-| <img src="https://cdn.simpleicons.org/apple/000000" width="16" /> iOS | `Mori v...ipa` | [AltStore / TrollStore Sideloading](GUIDE.md#ios-sideloading-guide) |
-| <img src="https://cdn.simpleicons.org/npm/CB3837" width="16" /> CLI (Desktop & Server) | `npx @coflyn/mori`<br>`npm install -g @coflyn/mori` | [Mori CLI Guide](#mori-cli-terminal) |
+| <img src="https://cdn.simpleicons.org/android/3DDC84" width="16" /> Android | `Medira v...apk` | [Installation & Play Protect Guide](GUIDE.md#android-installation--troubleshooting) |
+| <img src="https://cdn.simpleicons.org/apple/000000" width="16" /> iOS | `Medira v...ipa` | [AltStore / TrollStore Sideloading](GUIDE.md#ios-sideloading-guide) |
+| <img src="https://cdn.simpleicons.org/npm/CB3837" width="16" /> CLI (Desktop & Server) | `npx @coflyn/medira`<br>`npm install -g @coflyn/medira` | [Medira CLI Guide](#medira-cli-terminal) |
 
 > For installation steps and troubleshooting, read the [User Guide (GUIDE.md)](GUIDE.md).
 
-> Note: Standalone desktop GUI apps were replaced by the Mori CLI (`@coflyn/mori`) for direct terminal use and simpler updates without OS security prompts.
+> Note: Standalone desktop GUI apps were replaced by the Medira CLI (`@coflyn/medira`) for direct terminal use and simpler updates without OS security prompts.
 
 ---
 
-## Mori CLI (Terminal)
+## Medira CLI (Terminal)
 
-Mori also runs directly in your terminal:
+Medira also runs directly in your terminal:
 
 <p align="center">
-  <img src="assets/cli.webp" width="85%" alt="Mori CLI Preview">
+  <img src="assets/cli.webp" width="85%" alt="Medira CLI Preview">
 </p>
 
 ```bash
 # Run directly without installation
-npx @coflyn/mori
+npx @coflyn/medira
 
 # Download any link directly
-npx @coflyn/mori <URL>
+npx @coflyn/medira <URL>
 
 # Download audio stream only (MP3)
-npx @coflyn/mori <URL> -a
+npx @coflyn/medira <URL> -a
 
 # Compile photo album directly into PDF
-npx @coflyn/mori <URL> -p
+npx @coflyn/medira <URL> -p
 ```
 
 Or install globally:
 
 ```bash
-npm install -g @coflyn/mori
-mori
+npm install -g @coflyn/medira
+medira
 ```
 
 CLI features:
 - Interactive terminal prompts with arrow-key navigation and slash commands (`/history`, `/play <num>`, `/delete <num>`, `/config`, `/stats`, `/update`, `/clear`).
 - Automatic version check on launch alerts you when a newer release is published on npm.
 - Concurrent downloads for photo carousels and albums with in-place progress bars.
-- In-CLI updates via `mori --update` or `/update`.
+- In-CLI updates via `medira --update` or `/update`.
 - See the [CLI documentation (cli/README.md)](cli/README.md) for full commands and flags.
 
 ## Features
 
 - Downloads watermark-free videos, photos, and audio from 16 platforms (TikTok, Instagram, YouTube, Twitter/X, Spotify, Apple Music, Pinterest, Facebook, Threads, Bandcamp, Pixiv, Bilibili, Douyin, RedNote, Reddit, TeraBox).
-- Pasted Chinese cloud-drive captions (Quark, UC, Baidu, Xunlei, 115, 123, Lanzou, Aliyun, and similar) keep the link and extraction code. Mori does not download those drives yet.
+- Pasted Chinese cloud-drive captions (Quark, UC, Baidu, Xunlei, 115, 123, Lanzou, Aliyun, and similar) keep the link and extraction code. Medira does not download those drives yet.
 - Built-in media tools including a browser stream sniffer, offline audio extractor, image converter, PDF compressor, username availability checker, and anime scene search.
 - In-app APK updates directly through GitHub Releases with localized changelogs.
 - Customizable filename templates using `{platform}`, `{date}`, `{time}`, `{quality}`, `{num}`, and `{title}`, with persistent sequential counters per platform.
@@ -203,10 +203,10 @@ To set up the development environment, contribute translations, or build locally
 ### Project Structure
 
 ```
-Mori/
+Medira/
 ├── android/                    # Capacitor Android native project
 │   ├── app/src/main/
-│   │   ├── java/com/mori/downloader/
+│   │   ├── java/com/medira/downloader/
 │   │   │   ├── DownloadForegroundService.java # Background download persistent service & wake-lock
 │   │   │   ├── MainActivity.java   # Main Activity + native HTTP bridge & frame extractor
 │   │   │   └── ShareActivity.java  # Native Quick Save Share overlay & MediaStore indexer
@@ -325,27 +325,27 @@ Scrapers are bundled into `public/js/scrapers/bundle.js` using esbuild as an IIF
 
 ## Disclaimer
 
-- Personal and educational use only: Mori is intended for personal media archiving and research. Users are responsible for complying with local copyright laws and the terms of service of each platform.
-- No media hosting: Mori does not host, cache, or redistribute media files on external servers. All downloads execute directly on the user's device.
-- Upstream services: Mori queries public web endpoints. If you operate an upstream service and want an endpoint removed, open a GitHub issue or contact riazrepo@gmail.com.
+- Personal and educational use only: Medira is intended for personal media archiving and research. Users are responsible for complying with local copyright laws and the terms of service of each platform.
+- No media hosting: Medira does not host, cache, or redistribute media files on external servers. All downloads execute directly on the user's device.
+- Upstream services: Medira queries public web endpoints. If you operate an upstream service and want an endpoint removed, open a GitHub issue or contact riazrepo@gmail.com.
 
 ---
 
 ## License
 
-Mori is licensed under the [GNU General Public License v3.0 (GPL-3.0)](LICENSE).
+Medira is licensed under the [GNU General Public License v3.0 (GPL-3.0)](LICENSE).
 
 - Anyone modifying or redistributing this software must release the complete corresponding source code under GPL-3.0.
-- Commercial redistribution, rebranding, or distributing closed-source builds of Mori without adhering to GPL-3.0 is not permitted.
-- The Mori name and project logo belong to the original author. Derivative projects must use distinct branding.
+- Commercial redistribution, rebranding, or distributing closed-source builds of Medira without adhering to GPL-3.0 is not permitted.
+- The Medira name and project logo belong to the original author. Derivative projects must use distinct branding.
 
 ---
 
 ## Star History
 
 <p align="center">
-  <a href="https://star-history.com/#coflyn/Mori&Date">
-    <img src="https://api.star-history.com/svg?repos=coflyn/Mori&type=Date" alt="Star History Chart" width="100%" />
+  <a href="https://star-history.com/#coflyn/Medira&Date">
+    <img src="https://api.star-history.com/svg?repos=coflyn/Medira&type=Date" alt="Star History Chart" width="100%" />
   </a>
 </p>
 

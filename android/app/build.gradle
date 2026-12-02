@@ -1,11 +1,11 @@
 apply plugin: 'com.android.application'
 
 android {
-    namespace = "com.mori.downloader"
+    namespace = "com.medira.downloader"
     compileSdk = rootProject.ext.compileSdkVersion
     ndkVersion = "28.2.13676358"
     defaultConfig {
-        applicationId "com.mori.downloader"
+        applicationId "com.medira.downloader"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 26
@@ -54,7 +54,7 @@ android {
     }
     applicationVariants.all { variant ->
         variant.outputs.all {
-            outputFileName = "Mori v${variant.versionName}.apk"
+            outputFileName = "Medira v${variant.versionName}.apk"
         }
     }
 }

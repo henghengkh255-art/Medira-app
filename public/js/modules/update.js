@@ -35,7 +35,7 @@ async function fetchLatestRelease() {
       url: UPDATE_CHECK_URL,
       headers: {
         Accept: "application/vnd.github+json",
-        "User-Agent": "Mori-App",
+        "User-Agent": "Medira-App",
       },
     });
     data = typeof res.data === "string" ? JSON.parse(res.data) : res.data;
@@ -132,14 +132,14 @@ async function downloadAndInstallApk(apkAsset, latest, btn) {
     window.Capacitor?.isNativePlatform?.() &&
     window.Capacitor?.getPlatform?.() === "android";
 
-  if (!isAndroid || !window.MoriMainBridge?.installApk || !Filesystem) {
+  if (!isAndroid || !window.MediraMainBridge?.installApk || !Filesystem) {
     openExternalUrl(apkAsset?.browser_download_url || REPO_URL);
     return;
   }
 
   const lang = translations[currentLang] || {};
-  const apkFileName = apkAsset.name || `Mori-v${latest}.apk`;
-  const targetPath = `Download/Mori/${apkFileName}`;
+  const apkFileName = apkAsset.name || `Medira-v${latest}.apk`;
+  const targetPath = `Download/Medira/${apkFileName}`;
   let progressListener = null;
 
   const dlPrefix = (
@@ -201,7 +201,7 @@ async function downloadAndInstallApk(apkAsset, latest, btn) {
       if (uriObj?.uri) apkUri = uriObj.uri;
     } catch (_) {}
 
-    window.MoriMainBridge.installApk(apkUri);
+    window.MediraMainBridge.installApk(apkUri);
   } catch (err) {
     console.error("In-app update download failed:", err);
     const failMsg = lang["toast-download-failed"] || "Download failed";
@@ -277,7 +277,7 @@ function showUpdateModal(data, latest, isManual = false) {
     </div>
   `;
 
-  const skipKey = `mori_skip_auto_update_v${latest}`;
+  const skipKey = `medira_skip_auto_update_v${latest}`;
   showInfoModal(title, msg, {
     showDontShow: !isManual,
     dontShowKey: skipKey,
@@ -340,12 +340,12 @@ export async function checkUpdate() {
 }
 
 export async function autoCheckUpdate() {
-  if (localStorage.getItem("mori_auto_update") === "false") return;
+  if (localStorage.getItem("medira_auto_update") === "false") return;
 
   try {
     const data = await fetchLatestRelease();
     const latest = (data?.tag_name || "").replace(/^v/i, "");
-    const skipKey = `mori_skip_auto_update_v${latest}`;
+    const skipKey = `medira_skip_auto_update_v${latest}`;
     if (localStorage.getItem(skipKey)) return;
 
     if (latest && isNewerVersion(latest, APP_VERSION)) {
@@ -376,17 +376,17 @@ shareAppBtn?.addEventListener("click", async () => {
   const lang = translations[currentLang];
   if (window.Capacitor?.isNativePlatform?.() && Share) {
     await Share.share({
-      title: "Mori App",
+      title: "Medira App",
       text: lang["share-msg"],
-      url: "https://github.com/coflyn/Mori",
-      dialogTitle: "Share Mori",
+      url: "https://github.com/coflyn/Medira",
+      dialogTitle: "Share Medira",
     });
   } else {
     if (navigator.share) {
       navigator.share({
-        title: "Mori App",
+        title: "Medira App",
         text: lang["share-msg"],
-        url: "https://github.com/coflyn/Mori",
+        url: "https://github.com/coflyn/Medira",
       });
     } else {
       showToast(t("toast-share-not-supported"));
@@ -403,9 +403,9 @@ window.testUpdatePopup = (mockVersion = "4.5.3") => {
       body: "- **Batch Media Format Setting**:\n- **Pure Audio Batch Handling**:\n- **Batch YouTube Shorts Normalization**:\n- **YouTube Shorts Download (#20)**:",
       assets: [
         {
-          name: `Mori-v${mockVersion}.apk`,
+          name: `Medira-v${mockVersion}.apk`,
           size: 3565158,
-          browser_download_url: "https://github.com/coflyn/Mori/releases/latest",
+          browser_download_url: "https://github.com/coflyn/Medira/releases/latest",
         },
       ],
     },

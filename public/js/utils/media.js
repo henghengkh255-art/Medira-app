@@ -151,8 +151,8 @@ export function stopAllMedia(rootEl = document) {
 }
 
 if (typeof window !== "undefined") {
-  window.moriPauseAllMedia = () => pauseAllMedia(document);
-  window.moriStopAllMedia = () => stopAllMedia(document);
+  window.mediraPauseAllMedia = () => pauseAllMedia(document);
+  window.mediraStopAllMedia = () => stopAllMedia(document);
 
   document.addEventListener("visibilitychange", () => {
     if (document.visibilityState === "hidden") {

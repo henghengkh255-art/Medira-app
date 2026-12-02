@@ -72,10 +72,10 @@ export function detectSystemLanguage() {
  */
 export function getInitialLanguage() {
   try {
-    let lang = localStorage.getItem("mori_lang");
+    let lang = localStorage.getItem("medira_lang");
     if (!lang || !translations[lang]) {
       lang = detectSystemLanguage();
-      localStorage.setItem("mori_lang", lang);
+      localStorage.setItem("medira_lang", lang);
     }
     return lang;
   } catch {

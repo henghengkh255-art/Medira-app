@@ -67,7 +67,7 @@ jobs:
         if: ${{ inputs.build_type != 'release' }}
         uses: actions/upload-artifact@v7
         with:
-          name: Mori-Android-Debug-APK
+          name: Medira-Android-Debug-APK
           path: android/app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
 
@@ -99,6 +99,6 @@ jobs:
         if: ${{ inputs.build_type != 'debug' && steps.keystore.outputs.has_keystore == 'true' }}
         uses: actions/upload-artifact@v7
         with:
-          name: Mori-Android-Release-APK
+          name: Medira-Android-Release-APK
           path: android/app/build/outputs/apk/release/*.apk
           if-no-files-found: error

@@ -79,12 +79,12 @@ export async function handlePasteFromClipboard(isSilent = false) {
         }
 
         const autoAnalyze =
-          localStorage.getItem("mori_auto_analyze") === "true";
+          localStorage.getItem("medira_auto_analyze") === "true";
         if (autoAnalyze) {
           setTimeout(() => downloadBtn?.click(), 300);
         } else if (isSilent) {
           const autoDownload =
-            localStorage.getItem("mori_auto_download") === "true";
+            localStorage.getItem("medira_auto_download") === "true";
           if (autoDownload) {
             // Wi-Fi check for auto-download
             const canAuto = await checkWifiOnlyGuard();
@@ -117,7 +117,7 @@ urlInput.addEventListener("input", () => {
 
 urlInput.addEventListener("paste", () => {
   if (isBatchMode) return;
-  const autoAnalyze = localStorage.getItem("mori_auto_analyze") === "true";
+  const autoAnalyze = localStorage.getItem("medira_auto_analyze") === "true";
   if (!autoAnalyze) return;
 
   setTimeout(() => {
@@ -204,7 +204,7 @@ function processSharedText(text) {
 }
 
 // Handle Shared Intent from Native Android
-window.addEventListener("moriShareIntent", (e) => {
+window.addEventListener("mediraShareIntent", (e) => {
   try {
     let data = e.detail;
     if (typeof data === "string") {
@@ -223,9 +223,9 @@ window.addEventListener("moriShareIntent", (e) => {
 
 // Startup check for shared text (fallback for cold starts)
 setTimeout(() => {
-  if (window.moriShareText) {
-    processSharedText(window.moriShareText);
-    window.moriShareText = null; // Clear it
+  if (window.mediraShareText) {
+    processSharedText(window.mediraShareText);
+    window.mediraShareText = null; // Clear it
   }
 }, 1500);
 
@@ -258,8 +258,8 @@ if (App && typeof App.addListener === "function") {
         updateGreeting();
       } catch (_) {}
 
-      const loopSetting = localStorage.getItem("mori_loop") !== "false";
-      const autoPaste = localStorage.getItem("mori_auto_paste") !== "false";
+      const loopSetting = localStorage.getItem("medira_loop") !== "false";
+      const autoPaste = localStorage.getItem("medira_auto_paste") !== "false";
       if (autoPaste) {
         setIntentPending(true); // Assume a share might be coming
 
@@ -286,10 +286,10 @@ if (App && typeof App.addListener === "function") {
 export function mergePendingHistorySync() {
   try {
     let raw = null;
-    if (window.MoriMainBridge?.getPendingHistoryList) {
-      raw = window.MoriMainBridge.getPendingHistoryList();
-    } else if (window.MoriShareBridge?.getPendingHistoryList) {
-      raw = window.MoriShareBridge.getPendingHistoryList();
+    if (window.MediraMainBridge?.getPendingHistoryList) {
+      raw = window.MediraMainBridge.getPendingHistoryList();
+    } else if (window.MediraShareBridge?.getPendingHistoryList) {
+      raw = window.MediraShareBridge.getPendingHistoryList();
     }
 
     if (!raw || raw === "[]") return false;
@@ -300,7 +300,7 @@ export function mergePendingHistorySync() {
     const items = itemsRaw.map((x) =>
       typeof x === "string" ? JSON.parse(x) : x,
     );
-    let history = JSON.parse(localStorage.getItem("mori_history") || "[]");
+    let history = JSON.parse(localStorage.getItem("medira_history") || "[]");
 
     items.forEach((newItem) => {
       if (!newItem || !newItem.title) return;
@@ -325,17 +325,17 @@ export function mergePendingHistorySync() {
       history.unshift(newItem);
     });
 
-    const limitVal = localStorage.getItem("mori_history_limit") || "unlimited";
+    const limitVal = localStorage.getItem("medira_history_limit") || "unlimited";
     if (limitVal !== "unlimited") {
       const parsed = parseInt(limitVal, 10);
       history = history.slice(0, !isNaN(parsed) && parsed > 0 ? parsed : 100);
     }
     safeSetHistory(history);
 
-    if (window.MoriMainBridge?.clearPendingHistoryList) {
-      window.MoriMainBridge.clearPendingHistoryList();
-    } else if (window.MoriShareBridge?.clearPendingHistoryList) {
-      window.MoriShareBridge.clearPendingHistoryList();
+    if (window.MediraMainBridge?.clearPendingHistoryList) {
+      window.MediraMainBridge.clearPendingHistoryList();
+    } else if (window.MediraShareBridge?.clearPendingHistoryList) {
+      window.MediraShareBridge.clearPendingHistoryList();
     }
     return true;
   } catch (e) {
@@ -350,15 +350,15 @@ export function checkAndMergePendingHistory() {
     renderHistory(onHistoryItemClick, onHistoryDeleteClick);
   }
   if (merged) {
-    window.dispatchEvent(new CustomEvent("mori_download_ended"));
+    window.dispatchEvent(new CustomEvent("medira_download_ended"));
   }
 }
 
 window.checkAndMergePendingHistorySync = mergePendingHistorySync;
 window.checkAndMergePendingHistory = checkAndMergePendingHistory;
-window.moriMergeShareHistoryList = checkAndMergePendingHistory;
+window.mediraMergeShareHistoryList = checkAndMergePendingHistory;
 
-window.moriRefreshHistory = function () {
+window.mediraRefreshHistory = function () {
   checkAndMergePendingHistory();
 };
 

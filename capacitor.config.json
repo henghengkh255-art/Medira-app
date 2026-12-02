@@ -1,6 +1,6 @@
 {
-  "appId": "com.mori.downloader",
-  "appName": "Mori",
+  "appId": "com.medira.downloader",
+  "appName": "Medira",
   "webDir": "public",
   "plugins": {
     "CapacitorHttp": {

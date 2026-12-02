@@ -50,7 +50,7 @@ export function sanitizeTitle(title, type) {
     .trim();
   const isTrackType = /^\d+\.\s+/.test(cleanTypeLabel);
 
-  let effectiveTitle = title || "Mori Media";
+  let effectiveTitle = title || "Medira Media";
   if (isTrackType) {
     effectiveTitle =
       cleanTypeLabel.replace(/^\d+\.\s+/, "").trim() || cleanTypeLabel;
@@ -63,7 +63,7 @@ export function sanitizeTitle(title, type) {
     .replace(/\s+/g, " ")
     .substring(0, 60);
 
-  return sanitized || "Mori_Media";
+  return sanitized || "Medira_Media";
 }
 
 export function detectPlatform(sourceUrl, url) {
@@ -143,7 +143,7 @@ export function extractQuality(type, url) {
 
 export function getNextPlatformCounter(platform) {
   const p = (platform || "media").toLowerCase();
-  const key = `mori_counter_${p}`;
+  const key = `medira_counter_${p}`;
   let count = parseInt(localStorage.getItem(key) || "0", 10);
   if (isNaN(count) || count < 0) count = 0;
   count += 1;
@@ -163,13 +163,13 @@ export const FILENAME_PRESETS = {
 };
 
 export function generateFileName(sanitizedTitle, ext, sourceUrl, url, type) {
-  let templateSetting = localStorage.getItem("mori_filename") || "title";
+  let templateSetting = localStorage.getItem("medira_filename") || "title";
   let template = FILENAME_PRESETS[templateSetting];
 
   if (!template) {
     if (templateSetting === "custom") {
       template =
-        localStorage.getItem("mori_filename_custom") ||
+        localStorage.getItem("medira_filename_custom") ||
         "{platform}_{date}_{num}";
     } else if (templateSetting.includes("{") && templateSetting.includes("}")) {
       template = templateSetting;
@@ -179,11 +179,11 @@ export function generateFileName(sanitizedTitle, ext, sourceUrl, url, type) {
   }
 
   const cleanExt = (ext || "").toLowerCase().replace(/^\./, "") || "mp4";
-  const cleanTitle = (sanitizedTitle || "Mori_Media")
+  const cleanTitle = (sanitizedTitle || "Medira_Media")
     .toLowerCase()
     .endsWith("." + cleanExt)
     ? sanitizedTitle.slice(0, -(cleanExt.length + 1))
-    : sanitizedTitle || "Mori_Media";
+    : sanitizedTitle || "Medira_Media";
 
   const platform = detectPlatform(sourceUrl, url);
   const now = new Date();
@@ -211,7 +211,7 @@ export function generateFileName(sanitizedTitle, ext, sourceUrl, url, type) {
     .replace(/\s+/g, " ")
     .trim();
 
-  if (!baseName) baseName = cleanTitle || "Mori_Media";
+  if (!baseName) baseName = cleanTitle || "Medira_Media";
 
   return `${baseName}.${cleanExt}`;
 }
@@ -229,7 +229,7 @@ export async function resolveUniqueFileName(
   Filesystem,
   btn,
 ) {
-  const overwriteMode = localStorage.getItem("mori_overwrite") || "rename";
+  const overwriteMode = localStorage.getItem("medira_overwrite") || "rename";
 
   try {
     let checkExist = null;

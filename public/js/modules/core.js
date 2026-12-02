@@ -3,7 +3,7 @@ import { translations, getInitialLanguage } from "../i18n/index.js";
 import { Filesystem } from "../utils/index.js";
 
 export const APP_VERSION = "4.7.0";
-export const GITHUB_REPO = "coflyn/Mori";
+export const GITHUB_REPO = "coflyn/Medira";
 export const UPDATE_CHECK_URL = `https://api.github.com/repos/${GITHUB_REPO}/releases/latest`;
 export const REPO_URL = `https://github.com/${GITHUB_REPO}`;
 
@@ -208,8 +208,8 @@ export async function updateStorageInfo() {
     let totalSize = 0;
     if (Filesystem) {
       totalSize += await getFolderSize("", "CACHE");
-      const primary = await getFolderSize("Download/Mori", "EXTERNAL_STORAGE");
-      const legacy = await getFolderSize("Download/Mori", "EXTERNAL");
+      const primary = await getFolderSize("Download/Medira", "EXTERNAL_STORAGE");
+      const legacy = await getFolderSize("Download/Medira", "EXTERNAL");
       totalSize += Math.max(primary, legacy);
     }
 
@@ -226,7 +226,7 @@ export function updateGreeting() {}
 export async function clearCacheSilently() {
   if (!Filesystem) return;
   try {
-    const history = JSON.parse(localStorage.getItem("mori_history") || "[]");
+    const history = JSON.parse(localStorage.getItem("medira_history") || "[]");
     const activeThumbs = new Set(
       history
         .map((item) => item.thumbnail)

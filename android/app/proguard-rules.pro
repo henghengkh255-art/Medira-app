@@ -13,8 +13,8 @@
 #}
 
 -keepattributes *Annotation*
--keep class com.mori.downloader.** { *; }
--keepclassmembers class com.mori.downloader.** {
+-keep class com.medira.downloader.** { *; }
+-keepclassmembers class com.medira.downloader.** {
     @android.webkit.JavascriptInterface <methods>;
     *;
 }

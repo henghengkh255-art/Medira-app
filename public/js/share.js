@@ -157,11 +157,11 @@ function detectPlatform(url) {
 function initUI() {
   applyShareLanguage();
 
-  const theme = localStorage.getItem("mori_theme") || "dark";
+  const theme = localStorage.getItem("medira_theme") || "dark";
   if (theme === "light") document.body.classList.add("light-theme");
   else document.body.classList.remove("light-theme");
 
-  const font = localStorage.getItem("mori_font") || "display";
+  const font = localStorage.getItem("medira_font") || "display";
   document.body.classList.remove(
     "font-default",
     "font-jakarta",
@@ -171,14 +171,14 @@ function initUI() {
   );
   document.body.classList.add(`font-${font}`);
 
-  targetUrl = window.__MORI_SHARE_URL || "";
+  targetUrl = window.__MEDIRA_SHARE_URL || "";
   if (!targetUrl) return;
 
   urlPreview.textContent = targetUrl;
   currentPlatform = detectPlatform(targetUrl);
   platformBadge.textContent = currentPlatform.toUpperCase();
 
-  const preferServer = localStorage.getItem("mori_prefer_server") || "ask";
+  const preferServer = localStorage.getItem("medira_prefer_server") || "ask";
   if (SERVERS[currentPlatform]) {
     const list = SERVERS[currentPlatform];
     selectedServer = preferServer === "server2" ? list[1].id : list[0].id;
@@ -215,7 +215,7 @@ function renderServerPills(list) {
 }
 
 window.dismissPanel = function () {
-  if (window.MoriShareBridge?.dismiss) window.MoriShareBridge.dismiss();
+  if (window.MediraShareBridge?.dismiss) window.MediraShareBridge.dismiss();
 };
 
 window.cancelOrDismiss = function () {
@@ -228,8 +228,8 @@ window.cancelOrDismiss = function () {
 };
 
 window.showToast = function (msg) {
-  if (window.MoriShareBridge?.showToast) {
-    window.MoriShareBridge.showToast(msg);
+  if (window.MediraShareBridge?.showToast) {
+    window.MediraShareBridge.showToast(msg);
   } else {
     const toast = document.getElementById("toast");
     if (toast) {
@@ -405,7 +405,7 @@ function renderDownloadList(result) {
       <div class="dl-badge" style="flex-shrink: 0;">${downloadBadgeText}</div>
     `;
 
-    btn.onclick = () => triggerDownload(dl, result.title || "Mori_Media", idx);
+    btn.onclick = () => triggerDownload(dl, result.title || "Medira_Media", idx);
     downloadList.appendChild(btn);
   });
 
@@ -429,7 +429,7 @@ async function triggerDownload(dlItem, title, idx) {
   try {
     if (finalUrl.startsWith("applemusic_resolve:")) {
       const payloadStr = finalUrl.replace("applemusic_resolve:", "");
-      const resRaw = window.MoriShareBridge.httpRequest(
+      const resRaw = window.MediraShareBridge.httpRequest(
         JSON.stringify({
           url: "https://aplmate.com/action/track",
           method: "POST",
@@ -477,7 +477,7 @@ async function triggerDownload(dlItem, title, idx) {
     } else if (finalUrl.startsWith("spotidown_resolve:")) {
       const parts = finalUrl.replace("spotidown_resolve:", "").split("|||");
       const payloadStr = parts[0];
-      const resRaw = window.MoriShareBridge.httpRequest(
+      const resRaw = window.MediraShareBridge.httpRequest(
         JSON.stringify({
           url: "https://spotidown.app/action/track",
           method: "POST",
@@ -535,7 +535,7 @@ async function triggerDownload(dlItem, title, idx) {
       }
       mpBody += `--${boundary}--\r\n`;
 
-      const resRaw = window.MoriShareBridge.httpRequest(
+      const resRaw = window.MediraShareBridge.httpRequest(
         JSON.stringify({
           url: BASE + "/action/track",
           method: "POST",
@@ -581,7 +581,7 @@ async function triggerDownload(dlItem, title, idx) {
           "User-Agent": getUserAgent(),
           Accept: "application/json, text/plain, */*",
         };
-        const initRaw = window.MoriShareBridge.httpRequest(
+        const initRaw = window.MediraShareBridge.httpRequest(
           JSON.stringify({
             url: `https://fancy-sea-5d3d.holy-breeze-fec5.workers.dev/?m=i&k=${DEFAULT_API_KEY}&v=${ytId}&f=${format}&_=${Date.now()}`,
             method: "GET",
@@ -605,7 +605,7 @@ async function triggerDownload(dlItem, title, idx) {
             while (progress < 3 && attempts < maxAttempts) {
               await new Promise((r) => setTimeout(r, 1500));
 
-              const progRaw = window.MoriShareBridge.httpRequest(
+              const progRaw = window.MediraShareBridge.httpRequest(
                 JSON.stringify({
                   url: `${progUrl}&_=${Date.now()}`,
                   method: "GET",
@@ -647,7 +647,7 @@ async function triggerDownload(dlItem, title, idx) {
       // Fallback: convert1s / ytmp3.gg
       if (!downloadUrl) {
         try {
-          const convResRaw = window.MoriShareBridge.httpRequest(
+          const convResRaw = window.MediraShareBridge.httpRequest(
             JSON.stringify({
               url: "https://hub.convert1s.com/api/download",
               method: "POST",
@@ -679,7 +679,7 @@ async function triggerDownload(dlItem, title, idx) {
             let pollCount = 0;
             while (!downloadUrl && pollCount < 30) {
               await new Promise((r) => setTimeout(r, 1500));
-              const pollRaw = window.MoriShareBridge.httpRequest(
+              const pollRaw = window.MediraShareBridge.httpRequest(
                 JSON.stringify({
                   url: parsedConv.statusUrl,
                   method: "GET",
@@ -725,7 +725,7 @@ async function triggerDownload(dlItem, title, idx) {
     return;
   }
 
-  if (window.MoriShareBridge?.downloadFile) {
+  if (window.MediraShareBridge?.downloadFile) {
     let dlHeaders = {
       Referer: targetUrl,
       "User-Agent": getUserAgent(),
@@ -757,7 +757,7 @@ async function triggerDownload(dlItem, title, idx) {
       dlHeaders.Origin = "https://ytmp3.mobi";
     }
 
-    window.MoriShareBridge.downloadFile(
+    window.MediraShareBridge.downloadFile(
       finalUrl,
       filename,
       folder,
@@ -784,9 +784,9 @@ function getFolderForPlatform(platform) {
     bandcamp: "Bandcamp",
     pixiv: "Pixiv",
   };
-  const base = localStorage.getItem("mori_download_path") || "Mori";
+  const base = localStorage.getItem("medira_download_path") || "Medira";
   const sub = subfolders[platform] || "";
-  const autoFolder = localStorage.getItem("mori_auto_folder") !== "false";
+  const autoFolder = localStorage.getItem("medira_auto_folder") !== "false";
   return autoFolder && sub ? `${base}/${sub}` : base;
 }
 
@@ -796,7 +796,7 @@ function generateFilename(title, type, index) {
     .trim();
 
   const isTrackType = /^\d+\.\s+/.test(cleanTypeLabel);
-  let effectiveTitle = title || "Mori_Media";
+  let effectiveTitle = title || "Medira_Media";
   if (isTrackType) {
     effectiveTitle =
       cleanTypeLabel.replace(/^\d+\.\s+/, "").trim() || cleanTypeLabel;
@@ -830,7 +830,7 @@ function generateFilename(title, type, index) {
   return generateFileName(
     sanitized,
     ext,
-    window.__MORI_SHARE_URL || currentPlatform,
+    window.__MEDIRA_SHARE_URL || currentPlatform,
     null,
     type,
   );
@@ -838,9 +838,9 @@ function generateFilename(title, type, index) {
 
 // Minimal History Sync
 function saveHistory(result, url) {
-  if (localStorage.getItem("mori_incognito") === "true") return;
+  if (localStorage.getItem("medira_incognito") === "true") return;
   try {
-    let history = JSON.parse(localStorage.getItem("mori_history") || "[]");
+    let history = JSON.parse(localStorage.getItem("medira_history") || "[]");
     let cleanTitle = (result.title || "Content")
       .replace(/#[^\s#]+/g, "")
       .replace(/\s{2,}/g, " ")
@@ -874,12 +874,12 @@ function saveHistory(result, url) {
     if (existingIdx !== -1) history.splice(existingIdx, 1);
     history.unshift(newItem);
 
-    const limitVal = localStorage.getItem("mori_history_limit") || "unlimited";
+    const limitVal = localStorage.getItem("medira_history_limit") || "unlimited";
     const parsed = parseInt(limitVal, 10);
     const updated = limitVal === "unlimited" ? history : history.slice(0, !isNaN(parsed) && parsed > 0 ? parsed : 100);
     safeSetHistory(updated);
-    if (window.MoriShareBridge?.savePendingHistory) {
-      window.MoriShareBridge.savePendingHistory(JSON.stringify(newItem));
+    if (window.MediraShareBridge?.savePendingHistory) {
+      window.MediraShareBridge.savePendingHistory(JSON.stringify(newItem));
     }
   } catch (err) {
     console.error("Save history error", err);
@@ -887,9 +887,9 @@ function saveHistory(result, url) {
 }
 
 function updateHistorySavedFile(filename, savedPath) {
-  if (localStorage.getItem("mori_incognito") === "true" || !targetUrl) return;
+  if (localStorage.getItem("medira_incognito") === "true" || !targetUrl) return;
   try {
-    let history = JSON.parse(localStorage.getItem("mori_history") || "[]");
+    let history = JSON.parse(localStorage.getItem("medira_history") || "[]");
     const isVideo = savedPath.toLowerCase().endsWith(".mp4");
     const isAudio =
       savedPath.toLowerCase().endsWith(".mp3") ||
@@ -912,8 +912,8 @@ function updateHistorySavedFile(filename, savedPath) {
       }
       history[0] = { ...first, localFiles, localUri: savedPath };
       safeSetHistory(history);
-      if (window.MoriShareBridge?.savePendingHistory) {
-        window.MoriShareBridge.savePendingHistory(JSON.stringify(history[0]));
+      if (window.MediraShareBridge?.savePendingHistory) {
+        window.MediraShareBridge.savePendingHistory(JSON.stringify(history[0]));
       }
     }
   } catch (err) {
@@ -953,10 +953,10 @@ window.onDownloadFailed = function (filename, error) {
   });
 };
 
-window.onMoriConfigReady = function () {
+window.onMediraConfigReady = function () {
   initUI();
 };
 
-if (window.__MORI_SHARE_URL) {
+if (window.__MEDIRA_SHARE_URL) {
   initUI();
 }

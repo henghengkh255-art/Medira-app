@@ -1,4 +1,4 @@
-package com.mori.downloader;
+package com.medira.downloader;
 
 import android.app.Notification;
 import android.app.NotificationChannel;
@@ -12,7 +12,7 @@ import android.os.PowerManager;
 import androidx.core.app.NotificationCompat;
 
 public class DownloadForegroundService extends Service {
-    private static final String CHANNEL_ID = "mori_download_channel";
+    private static final String CHANNEL_ID = "medira_download_channel";
     private static final int NOTIFICATION_ID = 1001;
     private PowerManager.WakeLock wakeLock;
 
@@ -23,7 +23,7 @@ public class DownloadForegroundService extends Service {
         try {
             PowerManager powerManager = (PowerManager) getSystemService(Context.POWER_SERVICE);
             if (powerManager != null) {
-                wakeLock = powerManager.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "Mori::DownloadWakeLock");
+                wakeLock = powerManager.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "Medira::DownloadWakeLock");
                 wakeLock.acquire(60 * 60 * 1000L); // 1 hour safety timeout
             }
         } catch (Exception e) {

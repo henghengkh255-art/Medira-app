@@ -1,4 +1,4 @@
-// Mori Scraper Engine Runtime Loader
+// Medira Scraper Engine Runtime Loader
 // GNU General Public License v3.0 — (C) 2026 coflyn.
 
 import * as utils from "../utils/index.js";
@@ -9,7 +9,7 @@ import { scraperFetch } from "./httpHelper.js";
 export * from "./httpHelper.js";
 
 // Expose deps to the bundled IIFE core
-window.__moriDeps = { utils, urlUtils, core };
+window.__mediraDeps = { utils, urlUtils, core };
 
 let _corePromise = null;
 
@@ -39,7 +39,7 @@ async function fetchBundleText() {
       if (text) return text;
     }
   }
-  throw new Error("[Mori] Could not load scrapers/bundle.js");
+  throw new Error("[Medira] Could not load scrapers/bundle.js");
 }
 
 async function loadCoreScrapers() {
@@ -49,16 +49,16 @@ async function loadCoreScrapers() {
       const scriptText = await fetchBundleText();
       const fn = new Function(
         scriptText +
-          "\nreturn typeof __MoriCoreScrapers !== 'undefined' ? __MoriCoreScrapers : (typeof window !== 'undefined' ? window.__MoriCoreScrapers : null);"
+          "\nreturn typeof __MediraCoreScrapers !== 'undefined' ? __MediraCoreScrapers : (typeof window !== 'undefined' ? window.__MediraCoreScrapers : null);"
       );
       const mod = fn();
 
-      if (!mod) throw new Error("[Mori] Failed to instantiate core scraper modules.");
+      if (!mod) throw new Error("[Medira] Failed to instantiate core scraper modules.");
 
-      window.__MoriCoreScrapers = mod;
+      window.__MediraCoreScrapers = mod;
       return mod;
     } catch (e) {
-      console.error("[Mori] Fatal init error:", e);
+      console.error("[Medira] Fatal init error:", e);
       if (typeof window.showFatalErrorModal === "function") {
         window.showFatalErrorModal(e.message || String(e));
       }
@@ -116,7 +116,7 @@ export async function scrapeDouyin(url, ...rest) {
         targetUrl = resolvedUrl;
       }
     } catch (e) {
-      console.warn("[Mori] Douyin resolver warning:", e);
+      console.warn("[Medira] Douyin resolver warning:", e);
     }
   }
 

@@ -2,12 +2,12 @@
 import { platformVal } from "../core.js";
 
 /**
- * Synchronizes a single Mori setting to Android SharedPreferences for background & share activities
+ * Synchronizes a single Medira setting to Android SharedPreferences for background & share activities
  */
 export function syncSettingToNative(key, val) {
-  if (window.MoriMainBridge?.saveSetting) {
+  if (window.MediraMainBridge?.saveSetting) {
     try {
-      window.MoriMainBridge.saveSetting(key, String(val));
+      window.MediraMainBridge.saveSetting(key, String(val));
     } catch (e) {
       console.error("syncSettingToNative error", e);
     }
@@ -19,17 +19,17 @@ export function syncSettingToNative(key, val) {
  */
 export function syncAllSettingsToNative() {
   const keys = [
-    "mori_lang",
-    "mori_theme",
-    "mori_font",
-    "mori_prefer_server",
-    "mori_download_path",
-    "mori_auto_folder",
-    "mori_filename",
-    "mori_filename_custom",
-    "mori_incognito",
-    "mori_auto_download",
-    "mori_wifi_only",
+    "medira_lang",
+    "medira_theme",
+    "medira_font",
+    "medira_prefer_server",
+    "medira_download_path",
+    "medira_auto_folder",
+    "medira_filename",
+    "medira_filename_custom",
+    "medira_incognito",
+    "medira_auto_download",
+    "medira_wifi_only",
   ];
   keys.forEach((key) => {
     const val = localStorage.getItem(key);

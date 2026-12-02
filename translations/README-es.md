@@ -1,17 +1,17 @@
 <p align="center">
-  <img src="../assets/icon.png" width="128" alt="Logo de Mori">
+  <img src="../assets/icon.png" width="128" alt="Logo de Medira">
 </p>
 
-<h1 align="center">Mori</h1>
+<h1 align="center">Medira</h1>
 <p align="center"><em>Guarda cualquier contenido, desde cualquier lugar.</em></p>
 <p align="center"><a href="../README.md">English</a> · <a href="README-zh-CN.md">简体中文</a> · <a href="README-id.md">Bahasa Indonesia</a> · <strong>Español</strong></p>
 
 <p align="center">
   <img src="https://shieldcn.dev/badge/Versi%C3%B3n-v4.7.0.svg" alt="Versión">
-  <a href="https://www.npmjs.com/package/@coflyn/mori"><img src="https://shieldcn.dev/npm/@coflyn/mori.svg" alt="Versión de NPM"></a>
-  <img src="https://shieldcn.dev/github/downloads/coflyn/Mori.svg" alt="Descargas">
-  <img src="https://shieldcn.dev/github/stars/coflyn/Mori.svg" alt="Estrellas">
-  <img src="https://shieldcn.dev/github/license/coflyn/Mori.svg" alt="Licencia">
+  <a href="https://www.npmjs.com/package/@coflyn/medira"><img src="https://shieldcn.dev/npm/@coflyn/medira.svg" alt="Versión de NPM"></a>
+  <img src="https://shieldcn.dev/github/downloads/coflyn/Medira.svg" alt="Descargas">
+  <img src="https://shieldcn.dev/github/stars/coflyn/Medira.svg" alt="Estrellas">
+  <img src="https://shieldcn.dev/github/license/coflyn/Medira.svg" alt="Licencia">
   <img src="https://shieldcn.dev/badge/Plataforma-Android%20%7C%20iOS%20%7C%20CLI.svg" alt="Plataforma">
   <a href="https://whatsapp.com/channel/0029VbDXoqs6mYPSVp4UcT2A"><img src="https://shieldcn.dev/badge/WhatsApp-Canal.svg?icon=whatsapp" alt="Canal de WhatsApp"></a>
 </p>
@@ -43,7 +43,7 @@ Descarga vídeos, fotos y audio de 16 plataformas con herramientas multimedia in
 
 1. [Modo de uso](#modo-de-uso)
 2. [Descarga e instalación](#descarga-e-instalación)
-3. [Mori CLI (Terminal)](#mori-cli-terminal)
+3. [Medira CLI (Terminal)](#medira-cli-terminal)
 4. [Características](#características)
 5. [Herramientas integradas](#herramientas-integradas)
 6. [Plataformas compatibles y motores de extracción](#plataformas-compatibles-y-motores-de-extracción)
@@ -59,65 +59,65 @@ Descarga vídeos, fotos y audio de 16 plataformas con herramientas multimedia in
 Descarga contenido multimedia en tres pasos:
 
 1. Copia el enlace de un vídeo, foto o música desde cualquier aplicación compatible.
-2. Abre Mori. La aplicación detecta el portapapeles automáticamente. En Android, también puedes presionar Compartir en cualquier publicación y elegir Mori.
+2. Abre Medira. La aplicación detecta el portapapeles automáticamente. En Android, también puedes presionar Compartir en cualquier publicación y elegir Medira.
 3. Selecciona la calidad o formato y presiona Descargar. Los archivos se guardan directamente en tu galería o carpeta de música.
 
 ## Descarga e instalación
 
-Los paquetes precompilados están disponibles en [GitHub Releases](https://github.com/coflyn/Mori/releases) y [npm](https://www.npmjs.com/package/@coflyn/mori).
+Los paquetes precompilados están disponibles en [GitHub Releases](https://github.com/coflyn/Medira/releases) y [npm](https://www.npmjs.com/package/@coflyn/medira).
 
 | Plataforma | Paquete | Guía |
 | :--- | :--- | :--- |
-| <img src="https://cdn.simpleicons.org/android/3DDC84" width="16" /> Android | `Mori v...apk` | [Guía de instalación y Play Protect](GUIDE-es.md#instalación-en-android-y-solución-de-problemas) |
-| <img src="https://cdn.simpleicons.org/apple/000000" width="16" /> iOS | `Mori v...ipa` | [Instalación con AltStore / TrollStore](GUIDE-es.md#guía-de-instalación-en-ios-sideloading) |
-| <img src="https://cdn.simpleicons.org/npm/CB3837" width="16" /> CLI (Escritorio y Servidor) | `npx @coflyn/mori`<br>`npm install -g @coflyn/mori` | [Guía de Mori CLI](#mori-cli-terminal) |
+| <img src="https://cdn.simpleicons.org/android/3DDC84" width="16" /> Android | `Medira v...apk` | [Guía de instalación y Play Protect](GUIDE-es.md#instalación-en-android-y-solución-de-problemas) |
+| <img src="https://cdn.simpleicons.org/apple/000000" width="16" /> iOS | `Medira v...ipa` | [Instalación con AltStore / TrollStore](GUIDE-es.md#guía-de-instalación-en-ios-sideloading) |
+| <img src="https://cdn.simpleicons.org/npm/CB3837" width="16" /> CLI (Escritorio y Servidor) | `npx @coflyn/medira`<br>`npm install -g @coflyn/medira` | [Guía de Medira CLI](#medira-cli-terminal) |
 
 > Para conocer los pasos detallados de instalación y resolución de errores, consulta la [Guía de usuario (GUIDE-es.md)](GUIDE-es.md).
 
-> Nota: Las aplicaciones de escritorio tradicionales con interfaz gráfica fueron reemplazadas por Mori CLI (`@coflyn/mori`), lo que permite un uso directo desde la terminal y actualizaciones más sencillas sin bloqueos de seguridad del sistema operativo.
+> Nota: Las aplicaciones de escritorio tradicionales con interfaz gráfica fueron reemplazadas por Medira CLI (`@coflyn/medira`), lo que permite un uso directo desde la terminal y actualizaciones más sencillas sin bloqueos de seguridad del sistema operativo.
 
 ---
 
-## Mori CLI (Terminal)
+## Medira CLI (Terminal)
 
-Mori también se ejecuta directamente en la terminal:
+Medira también se ejecuta directamente en la terminal:
 
 <p align="center">
-  <img src="../assets/cli.webp" width="85%" alt="Vista previa de Mori CLI">
+  <img src="../assets/cli.webp" width="85%" alt="Vista previa de Medira CLI">
 </p>
 
 ```bash
 # Ejecutar directamente sin instalar
-npx @coflyn/mori
+npx @coflyn/medira
 
 # Descargar cualquier enlace directamente
-npx @coflyn/mori <URL>
+npx @coflyn/medira <URL>
 
 # Descargar solo audio (MP3)
-npx @coflyn/mori <URL> -a
+npx @coflyn/medira <URL> -a
 
 # Convertir álbum de fotos directamente a PDF
-npx @coflyn/mori <URL> -p
+npx @coflyn/medira <URL> -p
 ```
 
 O instalar de forma global:
 
 ```bash
-npm install -g @coflyn/mori
-mori
+npm install -g @coflyn/medira
+medira
 ```
 
 Características del CLI:
 - Menú interactivo con navegación por flechas y comandos rápidos (`/history`, `/play <num>`, `/delete <num>`, `/config`, `/stats`, `/update`, `/clear`).
 - Verificación automática de versión al iniciar que te avisa cuando hay una actualización disponible en npm.
 - Descarga concurrente de carruseles de fotos y álbumes con barras de progreso en tiempo real.
-- Actualizaciones directas desde la terminal con `mori --update` o `/update`.
+- Actualizaciones directas desde la terminal con `medira --update` o `/update`.
 - Consulta la [documentación del CLI (cli/README.md)](../cli/README.md) para ver la lista completa de comandos y argumentos.
 
 ## Características
 
 - Descarga vídeos, fotos y audios sin marcas de agua de 16 plataformas (TikTok, Instagram, YouTube, Twitter/X, Spotify, Apple Music, Pinterest, Facebook, Threads, Bandcamp, Pixiv, Bilibili, Douyin, RedNote, Reddit, TeraBox).
-- Reconocimiento de enlaces de discos en la nube chinos (Quark, UC, Baidu, Xunlei, 115, 123, Lanzou, Aliyun, etc.), conservando el enlace y código de extracción (Mori no descarga estos servidores directamente aún).
+- Reconocimiento de enlaces de discos en la nube chinos (Quark, UC, Baidu, Xunlei, 115, 123, Lanzou, Aliyun, etc.), conservando el enlace y código de extracción (Medira no descarga estos servidores directamente aún).
 - Herramientas multimedia integradas: navegador con captura de transmisiones, extractor de audio sin conexión, conversor de imágenes, compresor de PDF, verificador de nombres de usuario y buscador de escenas de anime.
 - Actualizaciones directas de la APK desde la aplicación a través de GitHub Releases con registro de cambios traducido.
 - Plantillas de nombres de archivo personalizables con `{platform}`, `{date}`, `{time}`, `{quality}`, `{num}` y `{title}`, con contadores secuenciales independientes por plataforma.
@@ -202,27 +202,27 @@ Los extractores están empaquetados en `public/js/scrapers/bundle.js` mediante e
 
 ## Aviso legal
 
-- Uso personal y educativo: Mori está diseñado para el archivo personal de medios e investigación. Los usuarios son responsables de cumplir con las leyes de derechos de autor de su jurisdicción y los términos de servicio de cada plataforma.
-- Sin alojamiento de archivos: Mori no aloja, almacena en caché ni redistribuye archivos multimedia en servidores propios. Todas las descargas se realizan directamente en el dispositivo del usuario.
-- Servicios externos: Mori consulta puntos de acceso web públicos. Si administras un servicio externo y deseas solicitar la exclusión de un endpoint, abre un issue en GitHub o escribe a riazrepo@gmail.com.
+- Uso personal y educativo: Medira está diseñado para el archivo personal de medios e investigación. Los usuarios son responsables de cumplir con las leyes de derechos de autor de su jurisdicción y los términos de servicio de cada plataforma.
+- Sin alojamiento de archivos: Medira no aloja, almacena en caché ni redistribuye archivos multimedia en servidores propios. Todas las descargas se realizan directamente en el dispositivo del usuario.
+- Servicios externos: Medira consulta puntos de acceso web públicos. Si administras un servicio externo y deseas solicitar la exclusión de un endpoint, abre un issue en GitHub o escribe a riazrepo@gmail.com.
 
 ---
 
 ## Licencia
 
-Mori está protegido bajo la [Licencia Pública General de GNU v3.0 (GPL-3.0)](../LICENSE).
+Medira está protegido bajo la [Licencia Pública General de GNU v3.0 (GPL-3.0)](../LICENSE).
 
 - Cualquier modificación o redistribución de este software debe publicarse con el código fuente completo bajo la misma licencia GPL-3.0.
-- No se permite la redistribución comercial, el cambio de marca o la publicación de versiones cerradas de Mori sin cumplir con los términos de la GPL-3.0.
-- El nombre y logotipo de Mori pertenecen al autor original. Los proyectos derivados deben utilizar una identidad gráfica diferente.
+- No se permite la redistribución comercial, el cambio de marca o la publicación de versiones cerradas de Medira sin cumplir con los términos de la GPL-3.0.
+- El nombre y logotipo de Medira pertenecen al autor original. Los proyectos derivados deben utilizar una identidad gráfica diferente.
 
 ---
 
 ## Historial de Estrellas
 
 <p align="center">
-  <a href="https://star-history.com/#coflyn/Mori&Date">
-    <img src="https://api.star-history.com/svg?repos=coflyn/Mori&type=Date" alt="Star History Chart" width="100%" />
+  <a href="https://star-history.com/#coflyn/Medira&Date">
+    <img src="https://api.star-history.com/svg?repos=coflyn/Medira&type=Date" alt="Star History Chart" width="100%" />
   </a>
 </p>
 

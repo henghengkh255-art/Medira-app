@@ -6,7 +6,7 @@ console.log("Running tool history integration tests...");
 
 const rootDir = process.cwd();
 
-// 1. Verify history.js creates new history entry on mori_file_saved if !matched
+// 1. Verify history.js creates new history entry on medira_file_saved if !matched
 const historyContent = fs.readFileSync(
   path.join(rootDir, "public/js/modules/history.js"),
   "utf8"
@@ -27,20 +27,20 @@ assert.match(
   "history.js must identify PDF files"
 );
 
-// 2. Verify storageHelper.js dispatches mori_file_saved
+// 2. Verify storageHelper.js dispatches medira_file_saved
 const storageHelperContent = fs.readFileSync(
   path.join(rootDir, "public/js/modules/tools/storageHelper.js"),
   "utf8"
 );
 assert.match(
   storageHelperContent,
-  /export async function saveBlobToMori\([\s\S]*?meta\s*=\s*\{\}\)/,
-  "saveBlobToMori must accept meta parameter"
+  /export async function saveBlobToMedira\([\s\S]*?meta\s*=\s*\{\}\)/,
+  "saveBlobToMedira must accept meta parameter"
 );
 assert.match(
   storageHelperContent,
-  /new CustomEvent\("mori_file_saved"/,
-  "saveBlobToMori must dispatch mori_file_saved custom event"
+  /new CustomEvent\("medira_file_saved"/,
+  "saveBlobToMedira must dispatch medira_file_saved custom event"
 );
 
 // 3. Verify tools/index.js passes tool metadata
@@ -95,15 +95,15 @@ assert.match(
   "handlePostDownload must accept meta parameter"
 );
 
-// 5. Functional simulation of mori_file_saved handler logic
+// 5. Functional simulation of medira_file_saved handler logic
 {
   const testHistory = [];
   const fakeEvent = {
     detail: {
-      url: "mori-tool://audio-extractor/123/test.wav",
-      sourceUrl: "mori-tool://audio-extractor/123/test.wav",
-      path: "Download/Mori/Music/test.wav",
-      uri: "Download/Mori/Music/test.wav",
+      url: "medira-tool://audio-extractor/123/test.wav",
+      sourceUrl: "medira-tool://audio-extractor/123/test.wav",
+      path: "Download/Medira/Music/test.wav",
+      uri: "Download/Medira/Music/test.wav",
       title: "test (Extracted Audio)",
       type: "MP3",
     },
@@ -142,7 +142,7 @@ assert.match(
   assert.equal(testHistory.length, 1);
   assert.equal(testHistory[0].title, "test (Extracted Audio)");
   assert.equal(testHistory[0].localFiles[0].type, "MP3");
-  assert.equal(testHistory[0].localFiles[0].path, "Download/Mori/Music/test.wav");
+  assert.equal(testHistory[0].localFiles[0].path, "Download/Medira/Music/test.wav");
 }
 
 console.log("All tool history integration tests passed successfully!");
