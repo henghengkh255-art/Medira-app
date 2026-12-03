@@ -378,7 +378,7 @@ shareAppBtn?.addEventListener("click", async () => {
     await Share.share({
       title: "Medira App",
       text: lang["share-msg"],
-      url: "https://github.com/coflyn/Medira",
+      url: "https://github.com/Mengheang25/heangdl",
       dialogTitle: "Share Medira",
     });
   } else {
@@ -386,7 +386,7 @@ shareAppBtn?.addEventListener("click", async () => {
       navigator.share({
         title: "Medira App",
         text: lang["share-msg"],
-        url: "https://github.com/coflyn/Medira",
+        url: "https://github.com/Mengheang25/heangdl",
       });
     } else {
       showToast(t("toast-share-not-supported"));
@@ -405,7 +405,7 @@ window.testUpdatePopup = (mockVersion = "4.5.3") => {
         {
           name: `Medira-v${mockVersion}.apk`,
           size: 3565158,
-          browser_download_url: "https://github.com/coflyn/Medira/releases/latest",
+          browser_download_url: "https://github.com/Mengheang25/heangdl/releases/latest",
         },
       ],
     },

@@ -134,7 +134,7 @@ guideToSettingsBtn?.addEventListener("click", () => {
 });
 
 document.getElementById("guideWaChannelBtn")?.addEventListener("click", () => {
-  openExternalUrl("https://whatsapp.com/channel/0029VbDXoqs6mYPSVp4UcT2A");
+  openExternalUrl("https://t.me/M2XCTF");
 });
 
 if (document.readyState === "loading") {

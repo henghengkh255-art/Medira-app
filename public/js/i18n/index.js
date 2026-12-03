@@ -9,6 +9,7 @@ import ru from "./locales/ru.js";
 import tl from "./locales/tl.js";
 import hi from "./locales/hi.js";
 import es from "./locales/es.js";
+import km from "./locales/km.js";
 
 export const translations = {
   en,
@@ -22,6 +23,7 @@ export const translations = {
   tl,
   hi,
   es,
+  km,
 };
 export const SUPPORTED_LANGS = [
   "en",
@@ -35,6 +37,7 @@ export const SUPPORTED_LANGS = [
   "tl",
   "hi",
   "es",
+  "km",
 ];
 
 /**
@@ -60,6 +63,7 @@ export function detectSystemLanguage() {
     if (l.startsWith("tl") || l.startsWith("fil")) return "tl";
     if (l.startsWith("hi")) return "hi";
     if (l.startsWith("es")) return "es";
+    if (l.startsWith("km")) return "km";
     if (l.startsWith("en")) return "en";
   }
   return "en";

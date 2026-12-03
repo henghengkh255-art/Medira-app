@@ -13,7 +13,7 @@
   <img src="https://shieldcn.dev/github/stars/coflyn/Medira.svg" alt="Stars">
   <img src="https://shieldcn.dev/github/license/coflyn/Medira.svg" alt="License">
   <img src="https://shieldcn.dev/badge/Platform-Android%20%7C%20iOS%20%7C%20CLI.svg" alt="Platform">
-  <a href="https://whatsapp.com/channel/0029VbDXoqs6mYPSVp4UcT2A"><img src="https://shieldcn.dev/badge/WhatsApp-Channel.svg?icon=whatsapp" alt="WhatsApp Channel"></a>
+  <a href="https://t.me/M2XCTF"><img src="https://shieldcn.dev/badge/Telegram-Channel.svg?icon=telegram" alt="Telegram Channel"></a>
 </p>
 
 <div align="center">
@@ -352,6 +352,6 @@ Medira is licensed under the [GNU General Public License v3.0 (GPL-3.0)](LICENSE
 ---
 
 Developed by coflyn.  
-WhatsApp Channel: https://whatsapp.com/channel/0029VbDXoqs6mYPSVp4UcT2A  
-GitHub: https://github.com/coflyn  
-Instagram: @\_coflyn
+Telegram Channel: https://t.me/M2XCTF  
+GitHub: https://github.com/Mengheang25  
+Telegram: https://t.me/mengheang25

@@ -53,7 +53,7 @@ const htmlContent = fs.readFileSync(
   path.join(rootDir, "public/index.html"),
   "utf8"
 );
-const waUrl = "https://whatsapp.com/channel/0029VbDXoqs6mYPSVp4UcT2A";
+const waUrl = "https://t.me/M2XCTF";
 
 // Check default dropdown display in HTML
 assert.ok(
@@ -117,7 +117,7 @@ assert.ok(
 );
 
 // 6. Verify i18n locales
-const locales = ["ar", "en", "hi", "id", "ja", "ko", "ru", "tl", "zh"];
+const locales = ["ar", "en", "hi", "id", "ja", "km", "ko", "ru", "tl", "zh"];
 const requiredKeys = [
   "btn-join",
   "guide-wa-action",

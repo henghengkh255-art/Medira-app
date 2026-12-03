@@ -355,6 +355,7 @@ export function updateLanguageUI() {
       tl: "Tagalog",
       hi: "हिन्दी",
       es: "Español",
+      km: "ភាសាខ្មែរ",
     };
     currentLangDisplay.textContent = langNames[currentLang] || "English";
   }
@@ -396,6 +397,7 @@ export function switchLanguage(lang) {
   else if (currentLang === "tl") msg = "Na-update ang wika";
   else if (currentLang === "hi") msg = "भाषा अपडेट हो गई";
   else if (currentLang === "es") msg = "Idioma actualizado";
+  else if (currentLang === "km") msg = "បានធ្វើបច្ចុប្បន្នភាពភាសា";
   showToast(msg);
 }
 
@@ -503,24 +505,19 @@ export function initLanguageAndNavigation() {
   reportBugBtn?.addEventListener("click", () => {
     const deviceInfo = `Model: ${navigator.userAgent}\nPlatform: ${platformVal?.textContent || "Unknown"}\nVersion: ${APP_VERSION}`;
     const text = encodeURIComponent(
-      `Hi coflyn, I found a bug in Medira App:\n\n[BUG DESCRIPTION HERE]\n\n---\nDevice Info:\n${deviceInfo}`,
+      `Hi Mengheang, I found a bug in Medira App:\n\n[BUG DESCRIPTION HERE]\n\n---\nDevice Info:\n${deviceInfo}`,
     );
-    const whatsappUrl = `whatsapp://send?phone=6285194858996&text=${text}`;
-    const whatsappWebUrl = `https://wa.me/6285194858996?text=${text}`;
+    const telegramUrl = `https://t.me/mengheang25?text=${text}`;
     const lang = translations[currentLang] || translations.en;
-    showToast(lang["label-opening-wa"] || "Opening WhatsApp...");
-    if (window.Capacitor?.isNativePlatform?.()) {
-      openExternalUrl(whatsappUrl);
-    } else {
-      openExternalUrl(whatsappWebUrl);
-    }
+    showToast(lang["label-opening-wa"] || "Opening Telegram...");
+    openExternalUrl(telegramUrl);
   });
 
-  // 5. WhatsApp Channel Button
+  // 5. Telegram Channel Button
   const waChannelAboutBtn = document.getElementById("waChannelAboutBtn");
   waChannelAboutBtn?.addEventListener("click", (e) => {
     e.preventDefault();
-    openExternalUrl("https://whatsapp.com/channel/0029VbDXoqs6mYPSVp4UcT2A");
+    openExternalUrl("https://t.me/M2XCTF");
   });
 
   // 6. Close dropdowns when clicking outside
