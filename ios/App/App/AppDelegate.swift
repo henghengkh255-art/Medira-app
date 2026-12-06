@@ -1,4 +1,4 @@
-﻿import UIKit
+import UIKit
 import WebKit
 import Capacitor
 import Photos
@@ -11,7 +11,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
         DispatchQueue.main.async { [weak self] in
             if let bridgeVC = self?.window?.rootViewController as? CAPBridgeViewController {
-                MediraBridgeManager.shared.attach(to: bridgeVC)
+                MoriBridgeManager.shared.attach(to: bridgeVC)
             }
         }
         return true
@@ -32,9 +32,9 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     }
 }
 
-// MARK: - Medira Native Bridge Manager
-final class MediraBridgeManager: NSObject, WKScriptMessageHandler {
-    static let shared = MediraBridgeManager()
+// MARK: - Mori Native Bridge Manager
+final class MoriBridgeManager: NSObject, WKScriptMessageHandler {
+    static let shared = MoriBridgeManager()
     private weak var bridgeViewController: CAPBridgeViewController?
     private var hasAttached = false
 
@@ -45,25 +45,25 @@ final class MediraBridgeManager: NSObject, WKScriptMessageHandler {
         guard !hasAttached else { return }
         hasAttached = true
 
-        webView.configuration.userContentController.add(self, name: "mediraNativeBridge")
+        webView.configuration.userContentController.add(self, name: "moriNativeBridge")
 
         let bridgeScript = """
         (function() {
-            window.MediraMainBridge = window.MediraMainBridge || {};
-            window.MediraMainBridge.openSnifferBrowser = function(url) {
-                if (window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.mediraNativeBridge) {
-                    window.webkit.messageHandlers.mediraNativeBridge.postMessage({ action: 'openSnifferBrowser', url: String(url || '') });
+            window.MoriMainBridge = window.MoriMainBridge || {};
+            window.MoriMainBridge.openSnifferBrowser = function(url) {
+                if (window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.moriNativeBridge) {
+                    window.webkit.messageHandlers.moriNativeBridge.postMessage({ action: 'openSnifferBrowser', url: String(url || '') });
                 }
             };
-            window.MediraMainBridge.saveToCameraRoll = function(path) {
-                if (window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.mediraNativeBridge) {
-                    window.webkit.messageHandlers.mediraNativeBridge.postMessage({ action: 'saveToCameraRoll', path: String(path || '') });
+            window.MoriMainBridge.saveToCameraRoll = function(path) {
+                if (window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.moriNativeBridge) {
+                    window.webkit.messageHandlers.moriNativeBridge.postMessage({ action: 'saveToCameraRoll', path: String(path || '') });
                 }
             };
-            window.MediraMainBridge.scanMediaFile = function(path) {
-                var enabled = localStorage.getItem('medira_save_to_photos') !== 'false';
-                if (enabled && window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.mediraNativeBridge) {
-                    window.webkit.messageHandlers.mediraNativeBridge.postMessage({ action: 'saveToCameraRoll', path: String(path || '') });
+            window.MoriMainBridge.scanMediaFile = function(path) {
+                var enabled = localStorage.getItem('mori_save_to_photos') !== 'false';
+                if (enabled && window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.moriNativeBridge) {
+                    window.webkit.messageHandlers.moriNativeBridge.postMessage({ action: 'saveToCameraRoll', path: String(path || '') });
                 }
             };
         })();
@@ -74,7 +74,7 @@ final class MediraBridgeManager: NSObject, WKScriptMessageHandler {
     }
 
     func userContentController(_ userContentController: WKUserContentController, didReceive message: WKScriptMessage) {
-        guard message.name == "mediraNativeBridge",
+        guard message.name == "moriNativeBridge",
               let dict = message.body as? [String: Any],
               let action = dict["action"] as? String else { return }
 
@@ -87,7 +87,7 @@ final class MediraBridgeManager: NSObject, WKScriptMessageHandler {
 
     private func saveToCameraRoll(rawPath: String) {
         guard let fileUrl = resolveFileURL(from: rawPath) else {
-            print("[MediraBridge] saveToCameraRoll: file not found for path: \(rawPath)")
+            print("[MoriBridge] saveToCameraRoll: file not found for path: \(rawPath)")
             return
         }
 
@@ -96,7 +96,7 @@ final class MediraBridgeManager: NSObject, WKScriptMessageHandler {
         let isPhoto = ["jpg", "jpeg", "png", "webp", "gif", "heic", "bmp"].contains(ext)
 
         guard isVideo || isPhoto else {
-            print("[MediraBridge] saveToCameraRoll: skipping unsupported media extension: .\(ext)")
+            print("[MoriBridge] saveToCameraRoll: skipping unsupported media extension: .\(ext)")
             return
         }
 
@@ -109,9 +109,9 @@ final class MediraBridgeManager: NSObject, WKScriptMessageHandler {
                 }
             }) { success, error in
                 if success {
-                    print("[MediraBridge] Successfully saved \(fileUrl.lastPathComponent) to Camera Roll.")
+                    print("[MoriBridge] Successfully saved \(fileUrl.lastPathComponent) to Camera Roll.")
                 } else if let error = error {
-                    print("[MediraBridge] Failed to save to Camera Roll: \(error.localizedDescription)")
+                    print("[MoriBridge] Failed to save to Camera Roll: \(error.localizedDescription)")
                 }
             }
         }
@@ -121,7 +121,7 @@ final class MediraBridgeManager: NSObject, WKScriptMessageHandler {
                 if status == .authorized || status == .limited {
                     executeSave()
                 } else {
-                    print("[MediraBridge] Photo library authorization denied/restricted: \(status.rawValue)")
+                    print("[MoriBridge] Photo library authorization denied/restricted: \(status.rawValue)")
                 }
             }
         } else {
@@ -129,7 +129,7 @@ final class MediraBridgeManager: NSObject, WKScriptMessageHandler {
                 if status == .authorized {
                     executeSave()
                 } else {
-                    print("[MediraBridge] Photo library authorization denied: \(status.rawValue)")
+                    print("[MoriBridge] Photo library authorization denied: \(status.rawValue)")
                 }
             }
         }
@@ -196,8 +196,8 @@ final class MediraBridgeManager: NSObject, WKScriptMessageHandler {
 
     private func openSnifferBrowser(initialUrl: String) {
         guard let rootVC = bridgeViewController else { return }
-        let snifferVC = MediraSnifferViewController(initialUrl: initialUrl) { [weak self] resultJson in
-            let js = "if (window.__mediraLiveSnifferCallback) { window.__mediraLiveSnifferCallback(\(resultJson)); }"
+        let snifferVC = MoriSnifferViewController(initialUrl: initialUrl) { [weak self] resultJson in
+            let js = "if (window.__moriLiveSnifferCallback) { window.__moriLiveSnifferCallback(\(resultJson)); }"
             self?.bridgeViewController?.webView?.evaluateJavaScript(js, completionHandler: nil)
         }
         snifferVC.modalPresentationStyle = .fullScreen
@@ -206,7 +206,7 @@ final class MediraBridgeManager: NSObject, WKScriptMessageHandler {
 }
 
 // MARK: - In-App Live Browser Sniffer
-final class MediraSnifferViewController: UIViewController, WKNavigationDelegate, WKScriptMessageHandler {
+final class MoriSnifferViewController: UIViewController, WKNavigationDelegate, WKScriptMessageHandler {
     private let initialUrl: String
     private let onComplete: ((String) -> Void)?
 
@@ -250,7 +250,7 @@ final class MediraSnifferViewController: UIViewController, WKNavigationDelegate,
     override func viewWillDisappear(_ animated: Bool) {
         super.viewWillDisappear(animated)
         webView.stopLoading()
-        webView.configuration.userContentController.removeScriptMessageHandler(forName: "mediraMediaDetected")
+        webView.configuration.userContentController.removeScriptMessageHandler(forName: "moriMediaDetected")
         progressObserver?.invalidate()
     }
 
@@ -380,17 +380,17 @@ final class MediraSnifferViewController: UIViewController, WKNavigationDelegate,
         config.preferences.javaScriptCanOpenWindowsAutomatically = true
 
         let userContentController = WKUserContentController()
-        userContentController.add(self, name: "mediraMediaDetected")
+        userContentController.add(self, name: "moriMediaDetected")
 
         let snifferScriptSource = """
         (function() {
-            if (window.__mediraSnifferActive) return;
-            window.__mediraSnifferActive = true;
+            if (window.__moriSnifferActive) return;
+            window.__moriSnifferActive = true;
 
             function report(u, type) {
                 if (!u || typeof u !== 'string') return;
                 try {
-                    window.webkit.messageHandlers.mediraMediaDetected.postMessage({ url: u, type: type || 'MEDIA' });
+                    window.webkit.messageHandlers.moriMediaDetected.postMessage({ url: u, type: type || 'MEDIA' });
                 } catch(e) {}
             }
 
@@ -510,7 +510,7 @@ final class MediraSnifferViewController: UIViewController, WKNavigationDelegate,
     }
 
     func userContentController(_ userContentController: WKUserContentController, didReceive message: WKScriptMessage) {
-        guard message.name == "mediraMediaDetected",
+        guard message.name == "moriMediaDetected",
               let dict = message.body as? [String: Any],
               let url = dict["url"] as? String else { return }
 

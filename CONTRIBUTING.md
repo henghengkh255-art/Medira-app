@@ -1,6 +1,6 @@
-﻿# Contributing to Medira
+# Contributing to Mori
 
-Medira is a free, open-source media utility built with web technologies and native platform bridges. Contributions are welcome, but please read these guidelines before opening an issue or pull request.
+Mori is a free, open-source media utility built with web technologies and native platform bridges. Contributions are welcome, but please read these guidelines before opening an issue or pull request.
 
 ---
 
@@ -23,8 +23,8 @@ Medira is a free, open-source media utility built with web technologies and nati
 
 ## Code of Conduct & Project Principles
 
-- **No trackers or ads**: Medira is completely free, ad-free, and tracker-free. Any pull request introducing telemetry, advertising, analytics, or monetization will be rejected.
-- **Copyleft license**: Medira is licensed under GPL-3.0. All submitted code must be compatible with this license.
+- **No trackers or ads**: Mori is completely free, ad-free, and tracker-free. Any pull request introducing telemetry, advertising, analytics, or monetization will be rejected.
+- **Copyleft license**: Mori is licensed under GPL-3.0. All submitted code must be compatible with this license.
 - **No unverified AI code dumps**: If you use an AI tool to assist your work, you must test the build on an actual device or emulator first. Do not submit untested code, broken endpoints, partial translations, or personal debug CI workflows expecting maintainers to clean them up.
 - **Respect**: Treat everyone with courtesy and constructive communication.
 
@@ -33,11 +33,11 @@ Medira is a free, open-source media utility built with web technologies and nati
 ## How to Contribute
 
 ### Reporting Bugs & Requesting Features
-- Search existing [GitHub Issues](https://github.com/coflyn/Medira/issues) first to avoid duplicate reports.
-- Use the provided GitHub Issue templates (Bug Report / Feature Request) and fill in the required fields (platform, OS version, Medira version, target URL).
+- Search existing [GitHub Issues](https://github.com/coflyn/Mori/issues) first to avoid duplicate reports.
+- Use the provided GitHub Issue templates (Bug Report / Feature Request) and fill in the required fields (platform, OS version, Mori version, target URL).
 
 ### Translating & Localization
-Medira supports 11 languages: English, Indonesian, Japanese, Korean, Simplified Chinese, Arabic (RTL), Kurdish (Sorani RTL), Russian, Tagalog, Hindi, and Spanish. To add or fix translations, edit dictionary files in `public/js/i18n/locales/`.
+Mori supports 11 languages: English, Indonesian, Japanese, Korean, Simplified Chinese, Arabic (RTL), Kurdish (Sorani RTL), Russian, Tagalog, Hindi, and Spanish. To add or fix translations, edit dictionary files in `public/js/i18n/locales/`.
 
 Documentation is available in:
 - Simplified Chinese: [translations/README-zh-CN.md](translations/README-zh-CN.md) / [translations/GUIDE-zh-CN.md](translations/GUIDE-zh-CN.md)
@@ -47,7 +47,7 @@ Documentation is available in:
 Missing translation keys fall back to English automatically.
 
 ### UI & Core Improvements
-Contributions to player controls, performance, accessibility, responsive layout, and tools are welcome. Keep additions aligned with Medira's core purpose as a media downloader and local utility.
+Contributions to player controls, performance, accessibility, responsive layout, and tools are welcome. Keep additions aligned with Mori's core purpose as a media downloader and local utility.
 
 ---
 
@@ -68,8 +68,8 @@ Platform requirements:
 ### Initial Setup
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/Medira.git
-cd Medira
+git clone https://github.com/YOUR_USERNAME/Mori.git
+cd Mori
 npm install
 ```
 
@@ -77,7 +77,7 @@ npm install
 
 ### Building for Android
 
-Medira uses Capacitor with a native OkHttp bridge (`MainActivity.java`) to execute network requests outside WebView CORS constraints.
+Mori uses Capacitor with a native OkHttp bridge (`MainActivity.java`) to execute network requests outside WebView CORS constraints.
 
 #### Build Commands
 
@@ -89,7 +89,7 @@ npm run build:android
 npm run build:android:release
 ```
 
-Output: `android/app/build/outputs/apk/release/Medira v{VERSION}.apk` (or debug folder for debug builds).
+Output: `android/app/build/outputs/apk/release/Mori v{VERSION}.apk` (or debug folder for debug builds).
 
 #### Manual Steps
 
@@ -105,10 +105,10 @@ cd android
 #### Generating Keystore (One-Time)
 
 ```bash
-keytool -genkey -v -keystore android/app/release.keystore -alias medira \
+keytool -genkey -v -keystore android/app/release.keystore -alias mori \
   -keyalg RSA -keysize 2048 -validity 10000 \
   -storepass android123 -keypass android123 \
-  -dname "CN=Medira, OU=Development, O=MediraApp, L=Unknown, ST=Unknown, C=ID"
+  -dname "CN=Mori, OU=Development, O=MoriApp, L=Unknown, ST=Unknown, C=ID"
 ```
 
 Configure `signingConfigs` in `android/app/build.gradle`:
@@ -119,7 +119,7 @@ android {
         release {
             storeFile file('release.keystore')
             storePassword 'android123'
-            keyAlias 'medira'
+            keyAlias 'mori'
             keyPassword 'android123'
         }
     }
@@ -159,18 +159,18 @@ Manual steps:
 npx cap sync ios
 
 xcodebuild -workspace ios/App/App.xcworkspace -scheme App -configuration Release \
-  -sdk iphoneos -archivePath build/Medira.xcarchive archive \
+  -sdk iphoneos -archivePath build/Mori.xcarchive archive \
   CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY=""
 
-mkdir -p Payload && cp -r build/Medira.xcarchive/Products/Applications/App.app Payload/
-zip -r "Medira.ipa" Payload && rm -rf Payload build
+mkdir -p Payload && cp -r build/Mori.xcarchive/Products/Applications/App.app Payload/
+zip -r "Mori.ipa" Payload && rm -rf Payload build
 ```
 
 ---
 
 ### Testing the CLI
 
-Medira provides a terminal CLI interface powered by `@clack/prompts`:
+Mori provides a terminal CLI interface powered by `@clack/prompts`:
 
 ```bash
 # Run CLI locally
@@ -191,7 +191,7 @@ The scraper source files are maintained under `src-scrapers/` and compiled to `p
 
 ## Contributing Translations (i18n)
 
-Medira supports 11 languages:
+Mori supports 11 languages:
 
 ```
 public/js/i18n/

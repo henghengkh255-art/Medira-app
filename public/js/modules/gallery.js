@@ -1,4 +1,4 @@
-﻿import {
+import {
   Filesystem,
   pauseAllMedia,
   stopAllMedia,
@@ -16,7 +16,7 @@ const PDF_EXT = /\.(pdf)$/i;
 
 let galleryItems = [];
 let galleryFilter = "all";
-let gallerySort = localStorage.getItem("medira_gallery_sort") || "newest";
+let gallerySort = localStorage.getItem("mori_gallery_sort") || "newest";
 let galleryQuery = "";
 let activeScanPromise = null;
 let searchDebounceTimer = null;
@@ -93,12 +93,12 @@ export function getGalleryScanFolders() {
       if (trimmed && !folders.includes(trimmed)) folders.push(trimmed);
     }
   };
-  add(localStorage.getItem("medira_download_path") || "Download/Medira");
-  add(localStorage.getItem("medira_video_path"));
-  add(localStorage.getItem("medira_music_path") || "Music/Medira");
-  add("Download/Medira/Music");
-  add(localStorage.getItem("medira_photo_path") || "Pictures/Medira");
-  add(localStorage.getItem("medira_pdf_path") || "Documents/Medira");
+  add(localStorage.getItem("mori_download_path") || "Download/Mori");
+  add(localStorage.getItem("mori_video_path"));
+  add(localStorage.getItem("mori_music_path") || "Music/Mori");
+  add("Download/Mori/Music");
+  add(localStorage.getItem("mori_photo_path") || "Pictures/Mori");
+  add(localStorage.getItem("mori_pdf_path") || "Documents/Mori");
   return folders;
 }
 
@@ -245,7 +245,7 @@ function getCachedHistory() {
   if (!cachedHistoryList || now - lastHistoryLoadTime > 800) {
     try {
       cachedHistoryList = JSON.parse(
-        localStorage.getItem("medira_history") || "[]",
+        localStorage.getItem("mori_history") || "[]",
       );
       lastHistoryLoadTime = now;
       buildHistoryIndices(cachedHistoryList);
@@ -362,16 +362,16 @@ function galleryFallbackIcon(category) {
 
 const TRANSPARENT_POSTER =
   "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg'/>";
-const GALLERY_THUMB_KEY = "medira_gallery_thumbs";
+const GALLERY_THUMB_KEY = "mori_gallery_thumbs";
 const GALLERY_THUMB_VER = "6";
 const memoryThumbCache = new Map();
 
 function loadPersistentThumbs() {
   try {
-    const curVer = localStorage.getItem("medira_gallery_thumb_ver");
+    const curVer = localStorage.getItem("mori_gallery_thumb_ver");
     if (curVer !== GALLERY_THUMB_VER) {
       localStorage.removeItem(GALLERY_THUMB_KEY);
-      localStorage.setItem("medira_gallery_thumb_ver", GALLERY_THUMB_VER);
+      localStorage.setItem("mori_gallery_thumb_ver", GALLERY_THUMB_VER);
       return;
     }
     const raw = localStorage.getItem(GALLERY_THUMB_KEY);
@@ -457,16 +457,16 @@ export async function deleteGalleryItem(item) {
   let deleted = false;
 
   // 1. Android Native Bridge
-  if (window.MediraMainBridge?.deleteFile) {
+  if (window.MoriMainBridge?.deleteFile) {
     try {
-      deleted = window.MediraMainBridge.deleteFile(item.path);
+      deleted = window.MoriMainBridge.deleteFile(item.path);
       if (!deleted && !item.path?.startsWith("/")) {
-        deleted = window.MediraMainBridge.deleteFile(
+        deleted = window.MoriMainBridge.deleteFile(
           "/storage/emulated/0/" + (item.path || "").replace(/^\/+/, ""),
         );
       }
     } catch (e) {
-      console.warn("MediraMainBridge.deleteFile failed:", e);
+      console.warn("MoriMainBridge.deleteFile failed:", e);
     }
   }
 
@@ -513,9 +513,9 @@ export async function deleteGalleryItem(item) {
   memoryThumbCache.delete(item.path);
   memoryThumbCache.delete(item.name);
 
-  // Clean from medira_history localFiles / localUri if referenced
+  // Clean from mori_history localFiles / localUri if referenced
   try {
-    const rawHist = localStorage.getItem("medira_history");
+    const rawHist = localStorage.getItem("mori_history");
     if (rawHist) {
       const hist = JSON.parse(rawHist);
       let changed = false;
@@ -544,9 +544,9 @@ export async function deleteGalleryItem(item) {
         }
       }
       if (changed) {
-        localStorage.setItem("medira_history", JSON.stringify(hist));
+        localStorage.setItem("mori_history", JSON.stringify(hist));
         cachedHistoryList = null;
-        window.dispatchEvent(new CustomEvent("medira_history_updated"));
+        window.dispatchEvent(new CustomEvent("mori_history_updated"));
       }
     }
   } catch (_) {}
@@ -678,7 +678,7 @@ function loadVideoThumbnailAsync(item, img) {
     return;
   }
 
-  // 2. High priority: Medira download history cache (instant synchronous cover)
+  // 2. High priority: Mori download history cache (instant synchronous cover)
   const fromHist = getThumbFromHistory(item);
   if (fromHist) {
     persistThumb(item.path, fromHist);
@@ -690,18 +690,18 @@ function loadVideoThumbnailAsync(item, img) {
   enqueueThumbTask(async (onDone) => {
     try {
       let thumb = null;
-      if (window.MediraMainBridge?.getVideoThumbnail) {
+      if (window.MoriMainBridge?.getVideoThumbnail) {
         try {
-          thumb = window.MediraMainBridge.getVideoThumbnail(item.path);
+          thumb = window.MoriMainBridge.getVideoThumbnail(item.path);
           if (!thumb && !item.path?.startsWith("/")) {
-            thumb = window.MediraMainBridge.getVideoThumbnail(
+            thumb = window.MoriMainBridge.getVideoThumbnail(
               "/storage/emulated/0/" + (item.path || "").replace(/^\/+/, ""),
             );
           }
         } catch (_) {}
-      } else if (window.Capacitor?.Plugins?.MediraSecurity?.getVideoThumbnail) {
+      } else if (window.Capacitor?.Plugins?.MoriSecurity?.getVideoThumbnail) {
         try {
-          const res = await window.Capacitor.Plugins.MediraSecurity.getVideoThumbnail({
+          const res = await window.Capacitor.Plugins.MoriSecurity.getVideoThumbnail({
             path: item.path,
           }).catch(() => null);
           if (res?.thumbnail) thumb = res.thumbnail;
@@ -1265,9 +1265,9 @@ export function renderGalleryToolbar() {
 function openFileExternal(item) {
   const rawPath = item.path || "";
   // 1. Android Native Bridge
-  if (window.MediraMainBridge?.openFile) {
+  if (window.MoriMainBridge?.openFile) {
     try {
-      if (window.MediraMainBridge.openFile(rawPath)) return;
+      if (window.MoriMainBridge.openFile(rawPath)) return;
     } catch (_) {}
   }
   // 2. Fallback
@@ -1537,14 +1537,14 @@ function renderAudioInViewer(body, item, mediaUrl) {
   const audio = document.createElement("audio");
   audio.controls = true;
   audio.style.width = "100%";
-  const autoPlaySetting = localStorage.getItem("medira_autoplay") !== "false";
-  const loopSetting = localStorage.getItem("medira_loop") !== "false";
+  const autoPlaySetting = localStorage.getItem("mori_autoplay") !== "false";
+  const loopSetting = localStorage.getItem("mori_loop") !== "false";
   audio.autoplay = false;
   audio.loop = loopSetting;
   if (loopSetting) audio.setAttribute("loop", "");
 
   audio.addEventListener("ended", () => {
-    if (localStorage.getItem("medira_loop") !== "false") {
+    if (localStorage.getItem("mori_loop") !== "false") {
       audio.currentTime = 0;
       audio.play().catch(() => {});
     }
@@ -1661,7 +1661,7 @@ function openGalleryViewer(item) {
     player.style.height = "100%";
     player.style.width = "100%";
     body.appendChild(player);
-    const autoPlay = localStorage.getItem("medira_autoplay") !== "false";
+    const autoPlay = localStorage.getItem("mori_autoplay") !== "false";
     if (autoPlay && typeof player._tryAutoPlay === "function") {
       player._tryAutoPlay();
     }
@@ -1682,7 +1682,7 @@ function openGalleryViewer(item) {
   const close = () => {
     overlay._pdfCleanup?.();
     pauseAllMedia(overlay);
-    const player = overlay.querySelector(".medira-player-container");
+    const player = overlay.querySelector(".mori-player-container");
     if (player && typeof player._cleanup === "function") player._cleanup();
     overlay.querySelectorAll("video, audio").forEach((el) => {
       try {
@@ -1790,7 +1790,7 @@ export function initGallery() {
     item.addEventListener("click", (e) => {
       e.stopPropagation();
       gallerySort = item.getAttribute("data-value") || "newest";
-      localStorage.setItem("medira_gallery_sort", gallerySort);
+      localStorage.setItem("mori_gallery_sort", gallerySort);
       sortMenu?.classList.add("hidden");
       sortSelect?.classList.remove("active");
       renderGalleryToolbar();
@@ -1816,7 +1816,7 @@ export function initGallery() {
 }
 
 // Global Event Listeners for real-time favorite & download sync across tabs
-window.addEventListener("medira_favorite_toggled", () => {
+window.addEventListener("mori_favorite_toggled", () => {
   cachedHistoryList = null;
   const p = document.getElementById("galleryPage");
   if (p && !p.classList.contains("hidden")) {
@@ -1824,7 +1824,7 @@ window.addEventListener("medira_favorite_toggled", () => {
   }
 });
 
-window.addEventListener("medira_history_updated", () => {
+window.addEventListener("mori_history_updated", () => {
   cachedHistoryList = null;
   const p = document.getElementById("galleryPage");
   if (p && !p.classList.contains("hidden")) {
@@ -1845,9 +1845,9 @@ const handleDownloadUpdate = () => {
   }
 };
 
-window.addEventListener("medira_download_ended", handleDownloadUpdate);
-window.addEventListener("medira_file_saved", handleDownloadUpdate);
-window.addEventListener("medira_app_resumed", handleDownloadUpdate);
+window.addEventListener("mori_download_ended", handleDownloadUpdate);
+window.addEventListener("mori_file_saved", handleDownloadUpdate);
+window.addEventListener("mori_app_resumed", handleDownloadUpdate);
 
 export function refreshGalleryPage() {
   if (!isGalleryEnabled()) return;

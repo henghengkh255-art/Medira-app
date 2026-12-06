@@ -1,4 +1,4 @@
-﻿// Media Helpers (Video Thumbnail Generation, Playback Pause/Stop)
+// Media Helpers (Video Thumbnail Generation, Playback Pause/Stop)
 
 import { Filesystem } from "./plugins.js";
 
@@ -151,8 +151,8 @@ export function stopAllMedia(rootEl = document) {
 }
 
 if (typeof window !== "undefined") {
-  window.mediraPauseAllMedia = () => pauseAllMedia(document);
-  window.mediraStopAllMedia = () => stopAllMedia(document);
+  window.moriPauseAllMedia = () => pauseAllMedia(document);
+  window.moriStopAllMedia = () => stopAllMedia(document);
 
   document.addEventListener("visibilitychange", () => {
     if (document.visibilityState === "hidden") {

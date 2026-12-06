@@ -1,4 +1,4 @@
-﻿// settings/diagnostics.js — environment summary, all-scraper endpoint checks, error log, diagnostics report
+// settings/diagnostics.js — environment summary, all-scraper endpoint checks, error log, diagnostics report
 import { t } from "../../i18n/index.js";
 import { copyToClipboard, showToast } from "../../utils/index.js";
 import { APP_VERSION } from "../core.js";
@@ -55,9 +55,9 @@ function getPlatformName() {
 function getBridgeSummary() {
   const cap = window.Capacitor;
   const plugins = cap?.Plugins ? Object.keys(cap.Plugins).length : 0;
-  const hasMediraBridge = !!window.MediraMainBridge;
-  if (!cap && !hasMediraBridge) return "Web";
-  return `${getPlatformName()} · ${plugins} plugins${hasMediraBridge ? " + bridge" : ""}`;
+  const hasMoriBridge = !!window.MoriMainBridge;
+  if (!cap && !hasMoriBridge) return "Web";
+  return `${getPlatformName()} · ${plugins} plugins${hasMoriBridge ? " + bridge" : ""}`;
 }
 
 function getStorageStats() {
@@ -69,7 +69,7 @@ function getStorageStats() {
       const v = localStorage.getItem(k) || "";
       totalBytes += (k.length + v.length) * 2;
     }
-    const raw = localStorage.getItem("medira_history");
+    const raw = localStorage.getItem("mori_history");
     historyCount = raw ? JSON.parse(raw).length : 0;
   } catch (_) {}
   return { historyCount, kb: Math.round(totalBytes / 1024) };
@@ -130,9 +130,9 @@ export function refreshDiagnostics() {
     histEl.textContent = `${historyCount} · ${kb} KB`;
   }
   if (cfgEl) {
-    const srv = localStorage.getItem("medira_prefer_server") || "auto";
-    const doh = localStorage.getItem("medira_doh") || "off";
-    const timeout = localStorage.getItem("medira_request_timeout") || "30";
+    const srv = localStorage.getItem("mori_prefer_server") || "auto";
+    const doh = localStorage.getItem("mori_doh") || "off";
+    const timeout = localStorage.getItem("mori_request_timeout") || "30";
     cfgEl.textContent = `${srv} · DoH ${doh} · ${timeout}s`;
   }
   if (bridgeEl) {
@@ -159,7 +159,7 @@ export function initDiagnostics() {
   refreshDiagnostics();
   window.addEventListener("online", refreshDiagnostics);
   window.addEventListener("offline", refreshDiagnostics);
-  window.addEventListener("medira_language_changed", refreshDiagnostics);
+  window.addEventListener("mori_language_changed", refreshDiagnostics);
   window.addEventListener("error", (e) => recordDiagError("runtime", e.error || e.message));
   window.addEventListener("unhandledrejection", (e) => recordDiagError("promise", e.reason));
 
@@ -220,11 +220,11 @@ export function initDiagnostics() {
       viewport: `${window.innerWidth}x${window.innerHeight}`,
       online: navigator.onLine,
       connection: navigator.connection?.effectiveType || null,
-      language: localStorage.getItem("medira_lang") || "en",
-      theme: localStorage.getItem("medira_theme") || "light",
-      preferServer: localStorage.getItem("medira_prefer_server") || "auto",
-      doh: localStorage.getItem("medira_doh") || "off",
-      timeout: localStorage.getItem("medira_request_timeout") || "30",
+      language: localStorage.getItem("mori_lang") || "en",
+      theme: localStorage.getItem("mori_theme") || "light",
+      preferServer: localStorage.getItem("mori_prefer_server") || "auto",
+      doh: localStorage.getItem("mori_doh") || "off",
+      timeout: localStorage.getItem("mori_request_timeout") || "30",
       historyCount,
       localStorageKB: kb,
       endpoints: lastCheckResults,

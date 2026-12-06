@@ -1,4 +1,4 @@
-﻿// appearance.js — theme, colors, typography, and visual presets
+// appearance.js — theme, colors, typography, and visual presets
 import { translations } from "../../i18n/index.js";
 import { showToast } from "../../utils/index.js";
 import { currentLang, darkModeToggle } from "../core.js";
@@ -16,7 +16,7 @@ function switchInstant(fn) {
 }
 
 export function applyColorAccent() {
-  const accent = localStorage.getItem("medira_accent") || "default";
+  const accent = localStorage.getItem("mori_accent") || "default";
   if (accent === "default") {
     document.documentElement.removeAttribute("data-accent");
   } else {
@@ -30,7 +30,7 @@ export function applyColorAccent() {
 
 export function applyFont() {
   if (!document.body) return;
-  const font = localStorage.getItem("medira_font") || "display";
+  const font = localStorage.getItem("mori_font") || "display";
   document.body.className = (document.body.className || "").replace(
     /\bfont-\S+/g,
     "",
@@ -40,7 +40,7 @@ export function applyFont() {
 
 export function applyAnimSpeed() {
   if (!document.body) return;
-  const speed = localStorage.getItem("medira_anim_speed") || "normal";
+  const speed = localStorage.getItem("mori_anim_speed") || "normal";
   document.body.classList.remove(
     "anim-off",
     "anim-slow",
@@ -51,7 +51,7 @@ export function applyAnimSpeed() {
 }
 
 export function applyTextSize() {
-  const size = localStorage.getItem("medira_text_size") || "small";
+  const size = localStorage.getItem("mori_text_size") || "small";
   const fontSizeMap = { small: "14px", medium: "16px", large: "18px" };
   document.documentElement.style.fontSize = fontSizeMap[size] || "14px";
   document.body.classList.remove("text-small", "text-medium", "text-large");
@@ -60,14 +60,14 @@ export function applyTextSize() {
 
 export function applyGlassmorphism() {
   if (!document.body) return;
-  const mode = localStorage.getItem("medira_glassmorphism") || "subtle";
+  const mode = localStorage.getItem("mori_glassmorphism") || "subtle";
   document.body.classList.remove("glass-off", "glass-subtle", "glass-deep");
   document.body.classList.add(`glass-${mode}`);
 }
 
 export function applyUiCorner() {
   if (!document.body) return;
-  const corner = localStorage.getItem("medira_ui_corner") || "sharp";
+  const corner = localStorage.getItem("mori_ui_corner") || "sharp";
   document.body.classList.remove(
     "corner-sharp",
     "corner-modern",
@@ -81,7 +81,7 @@ export function applyUiCorner() {
  */
 export function initAppearance() {
   // 1. Theme initialization
-  const savedTheme = localStorage.getItem("medira_theme") || "light";
+  const savedTheme = localStorage.getItem("mori_theme") || "light";
   document.documentElement.setAttribute("data-theme", savedTheme);
   if (darkModeToggle) darkModeToggle.checked = savedTheme === "dark";
 
@@ -89,8 +89,8 @@ export function initAppearance() {
     const theme = e.target.checked ? "dark" : "light";
     switchInstant(() => {
       document.documentElement.setAttribute("data-theme", theme);
-      localStorage.setItem("medira_theme", theme);
-      syncSettingToNative("medira_theme", theme);
+      localStorage.setItem("mori_theme", theme);
+      syncSettingToNative("mori_theme", theme);
       applyColorAccent();
     });
     const lang = translations[currentLang] || translations.en;
@@ -105,8 +105,8 @@ export function initAppearance() {
   document.querySelectorAll(".palette-card[data-accent]").forEach((card) => {
     card.addEventListener("click", () => {
       const accent = card.dataset.accent || "default";
-      localStorage.setItem("medira_accent", accent);
-      syncSettingToNative("medira_accent", accent);
+      localStorage.setItem("mori_accent", accent);
+      syncSettingToNative("mori_accent", accent);
       switchInstant(() => applyColorAccent());
     });
   });
@@ -115,10 +115,10 @@ export function initAppearance() {
   const compactModeToggle = document.getElementById("compactModeToggle");
   if (compactModeToggle) {
     compactModeToggle.checked =
-      localStorage.getItem("medira_compact_mode") === "true";
+      localStorage.getItem("mori_compact_mode") === "true";
     if (compactModeToggle.checked) document.body.classList.add("compact-mode");
     compactModeToggle.addEventListener("change", (e) => {
-      localStorage.setItem("medira_compact_mode", e.target.checked);
+      localStorage.setItem("mori_compact_mode", e.target.checked);
       if (e.target.checked) {
         document.body.classList.add("compact-mode");
       } else {

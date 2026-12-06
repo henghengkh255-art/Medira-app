@@ -1,11 +1,11 @@
-﻿name: 💡 Feature Request / New Platform
-description: Suggest a new scraper platform or feature for Medira
+name: 💡 Feature Request / New Platform
+description: Suggest a new scraper platform or feature for Mori
 labels: ["enhancement"]
 body:
   - type: markdown
     attributes:
       value: |
-        Thanks for your suggestion! Please ensure the platform or feature fits Medira's principles: no accounts required, public URLs, privacy-first, and client-side processing.
+        Thanks for your suggestion! Please ensure the platform or feature fits Mori's principles: no accounts required, public URLs, privacy-first, and client-side processing.
   - type: input
     id: feature-title
     attributes:
@@ -18,7 +18,7 @@ body:
     id: use-case
     attributes:
       label: Use Case / Problem
-      description: What problem does this solve, or why should this be added to Medira?
+      description: What problem does this solve, or why should this be added to Mori?
     validations:
       required: true
   - type: textarea

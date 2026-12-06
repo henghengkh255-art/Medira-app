@@ -1,4 +1,4 @@
-﻿package com.mori.downloader;
+package com.mori.downloader;
  
 import android.content.Context;
 import android.content.Intent;
@@ -83,7 +83,7 @@ public class MainActivity extends BridgeActivity {
             try {
                 WebView webView = act.getBridge() != null ? act.getBridge().getWebView() : null;
                 if (webView != null) {
-                    webView.evaluateJavascript("if (window._mediraCancelDownload) window._mediraCancelDownload();", null);
+                    webView.evaluateJavascript("if (window._moriCancelDownload) window._moriCancelDownload();", null);
                 }
             } catch (Exception ignored) {}
         });
@@ -139,14 +139,14 @@ public class MainActivity extends BridgeActivity {
             try {
                 WebView webView = getBridge() != null ? getBridge().getWebView() : null;
                 if (webView != null) {
-                    String js = "if (window.__mediraFolderCallback && window.__mediraFolderCallback['" + callbackId + "']) { " +
-                                "  window.__mediraFolderCallback['" + callbackId + "'](" + JSONObject.quote(path != null ? path : "") + "); " +
-                                "  delete window.__mediraFolderCallback['" + callbackId + "']; " +
+                    String js = "if (window.__moriFolderCallback && window.__moriFolderCallback['" + callbackId + "']) { " +
+                                "  window.__moriFolderCallback['" + callbackId + "'](" + JSONObject.quote(path != null ? path : "") + "); " +
+                                "  delete window.__moriFolderCallback['" + callbackId + "']; " +
                                 "}";
                     webView.evaluateJavascript(js, null);
                 }
             } catch (Exception e) {
-                Log.e("MediraMain", "sendFolderCallback error: " + e.getMessage());
+                Log.e("MoriMain", "sendFolderCallback error: " + e.getMessage());
             }
         });
     }
@@ -200,7 +200,7 @@ public class MainActivity extends BridgeActivity {
         }
     }
 
-    public class MediraMainBridge {
+    public class MoriMainBridge {
         @JavascriptInterface
         public String getEngineSecurityKey(String challenge) {
             try {
@@ -240,17 +240,17 @@ public class MainActivity extends BridgeActivity {
                     try {
                         WebView webView = getBridge() != null ? getBridge().getWebView() : null;
                         if (webView != null) {
-                            String js = "if (window.__mediraNativeCallbacks && window.__mediraNativeCallbacks['" + reqId + "']) { " +
-                                        "  window.__mediraNativeCallbacks['" + reqId + "'](" + JSONObject.quote(finalResult) + "); " +
-                                        "  delete window.__mediraNativeCallbacks['" + reqId + "']; " +
-                                        "} else if (window.__mediraShareCallbacks && window.__mediraShareCallbacks['" + reqId + "']) { " +
-                                        "  window.__mediraShareCallbacks['" + reqId + "'](" + JSONObject.quote(finalResult) + "); " +
-                                        "  delete window.__mediraShareCallbacks['" + reqId + "']; " +
+                            String js = "if (window.__moriNativeCallbacks && window.__moriNativeCallbacks['" + reqId + "']) { " +
+                                        "  window.__moriNativeCallbacks['" + reqId + "'](" + JSONObject.quote(finalResult) + "); " +
+                                        "  delete window.__moriNativeCallbacks['" + reqId + "']; " +
+                                        "} else if (window.__moriShareCallbacks && window.__moriShareCallbacks['" + reqId + "']) { " +
+                                        "  window.__moriShareCallbacks['" + reqId + "'](" + JSONObject.quote(finalResult) + "); " +
+                                        "  delete window.__moriShareCallbacks['" + reqId + "']; " +
                                         "}";
                             webView.evaluateJavascript(js, null);
                         }
                     } catch (Exception e) {
-                        Log.e("MediraMain", "httpRequestAsync callback error: " + e.getMessage());
+                        Log.e("MoriMain", "httpRequestAsync callback error: " + e.getMessage());
                     }
                 });
             });
@@ -351,7 +351,7 @@ public class MainActivity extends BridgeActivity {
                 return result.toString();
 
             } catch (Throwable e) {
-                Log.e("MediraMain", "httpRequest error: " + e.getMessage());
+                Log.e("MoriMain", "httpRequest error: " + e.getMessage());
                 String msg = e.getMessage() != null ? e.getMessage().replace("\"", "'") : e.getClass().getSimpleName();
                 return "{\"status\":0,\"data\":\"\",\"error\":\"" + msg + "\"}";
             }
@@ -421,7 +421,7 @@ public class MainActivity extends BridgeActivity {
                 MediaScannerConnection.scanFile(MainActivity.this, new String[]{targetFile.getAbsolutePath()}, null, null);
                 return true;
             } catch (Exception e) {
-                Log.e("MediraMain", "saveBase64File error: " + e.getMessage());
+                Log.e("MoriMain", "saveBase64File error: " + e.getMessage());
                 return false;
             }
         }
@@ -430,7 +430,7 @@ public class MainActivity extends BridgeActivity {
         public String getPendingHistoryList() {
             try {
                 SharedPreferences prefs = getSharedPreferences("CapacitorStorage", Context.MODE_PRIVATE);
-                return prefs.getString("medira_pending_share_history_list", "[]");
+                return prefs.getString("mori_pending_share_history_list", "[]");
             } catch (Exception e) {
                 return "[]";
             }
@@ -440,7 +440,7 @@ public class MainActivity extends BridgeActivity {
         public void clearPendingHistoryList() {
             try {
                 SharedPreferences prefs = getSharedPreferences("CapacitorStorage", Context.MODE_PRIVATE);
-                prefs.edit().remove("medira_pending_share_history_list").commit();
+                prefs.edit().remove("mori_pending_share_history_list").commit();
             } catch (Exception ignored) {}
         }
 
@@ -501,11 +501,11 @@ public class MainActivity extends BridgeActivity {
                 if (nm == null) return;
                 if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) {
                     android.app.NotificationChannel ch = new android.app.NotificationChannel(
-                            "medira_download_complete", getString(R.string.notif_channel_complete), android.app.NotificationManager.IMPORTANCE_DEFAULT);
+                            "mori_download_complete", getString(R.string.notif_channel_complete), android.app.NotificationManager.IMPORTANCE_DEFAULT);
                     ch.setDescription(getString(R.string.notif_channel_complete_desc));
                     nm.createNotificationChannel(ch);
                 }
-                androidx.core.app.NotificationCompat.Builder b = new androidx.core.app.NotificationCompat.Builder(MainActivity.this, "medira_download_complete")
+                androidx.core.app.NotificationCompat.Builder b = new androidx.core.app.NotificationCompat.Builder(MainActivity.this, "mori_download_complete")
                         .setSmallIcon(android.R.drawable.stat_sys_download_done)
                         .setContentTitle(getString(R.string.notif_complete))
                         .setContentText((title != null ? title : getString(R.string.notif_media)) + (path != null ? " · " + path : ""))
@@ -525,11 +525,11 @@ public class MainActivity extends BridgeActivity {
                 if (nm == null) return;
                 if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) {
                     android.app.NotificationChannel ch = new android.app.NotificationChannel(
-                            "medira_download_complete", getString(R.string.notif_channel_complete), android.app.NotificationManager.IMPORTANCE_DEFAULT);
+                            "mori_download_complete", getString(R.string.notif_channel_complete), android.app.NotificationManager.IMPORTANCE_DEFAULT);
                     ch.setDescription(getString(R.string.notif_channel_complete_desc));
                     nm.createNotificationChannel(ch);
                 }
-                androidx.core.app.NotificationCompat.Builder b = new androidx.core.app.NotificationCompat.Builder(MainActivity.this, "medira_download_complete")
+                androidx.core.app.NotificationCompat.Builder b = new androidx.core.app.NotificationCompat.Builder(MainActivity.this, "mori_download_complete")
                         .setSmallIcon(android.R.drawable.stat_notify_error)
                         .setContentTitle(getString(R.string.notif_failed))
                         .setContentText((title != null ? title : getString(R.string.notif_media)) + ": " + (error != null ? error : getString(R.string.notif_failed_reason)))
@@ -596,7 +596,7 @@ public class MainActivity extends BridgeActivity {
                         new String[]{ f.getAbsolutePath() },
                         finalMime != null ? new String[]{ finalMime } : null,
                         (scannedPath, uri) -> {
-                            Log.d("MediraMainBridge", "MediaScanner indexed: " + scannedPath + " -> " + uri);
+                            Log.d("MoriMainBridge", "MediaScanner indexed: " + scannedPath + " -> " + uri);
                             if (uri != null) {
                                 try {
                                     android.content.ContentValues values = new android.content.ContentValues();
@@ -611,7 +611,7 @@ public class MainActivity extends BridgeActivity {
                                     values.put(MediaStore.Images.ImageColumns.DATE_TAKEN, nowMs);
                                     MainActivity.this.getContentResolver().update(uri, values, null, null);
                                 } catch (Exception e) {
-                                    Log.e("MediraMainBridge", "Failed to update MediaStore timestamp: " + e.getMessage());
+                                    Log.e("MoriMainBridge", "Failed to update MediaStore timestamp: " + e.getMessage());
                                 }
                             }
                         }
@@ -649,7 +649,7 @@ public class MainActivity extends BridgeActivity {
                     }
                 }
                 if (!file.exists()) {
-                    Log.e("MediraMainBridge", "APK file not found for install: " + cleanPath);
+                    Log.e("MoriMainBridge", "APK file not found for install: " + cleanPath);
                     return;
                 }
 
@@ -664,7 +664,7 @@ public class MainActivity extends BridgeActivity {
                 intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
                 MainActivity.this.startActivity(intent);
             } catch (Exception e) {
-                Log.e("MediraMainBridge", "Failed to launch package installer", e);
+                Log.e("MoriMainBridge", "Failed to launch package installer", e);
             }
         }
 
@@ -783,7 +783,7 @@ public class MainActivity extends BridgeActivity {
             try {
                 if (rawPath == null || rawPath.isEmpty()) return null;
 
-                File cacheDir = new File(getCacheDir(), "medira_thumbs");
+                File cacheDir = new File(getCacheDir(), "mori_thumbs");
                 if (!cacheDir.exists()) cacheDir.mkdirs();
                 String hashName = "thumb_" + Integer.toHexString(rawPath.hashCode()) + ".jpg";
                 File thumbFile = new File(cacheDir, hashName);
@@ -1027,7 +1027,7 @@ public class MainActivity extends BridgeActivity {
                         }, 102);
                     }
                 } catch (Exception e) {
-                    Log.e("MediraMain", "requestAllFilesPermission error: " + e.getMessage());
+                    Log.e("MoriMain", "requestAllFilesPermission error: " + e.getMessage());
                 }
             });
         }
@@ -1041,7 +1041,7 @@ public class MainActivity extends BridgeActivity {
                     intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_WRITE_URI_PERMISSION | Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION);
                     startActivityForResult(intent, 201);
                 } catch (Exception e) {
-                    Log.e("MediraMain", "pickFolder error: " + e.getMessage());
+                    Log.e("MoriMain", "pickFolder error: " + e.getMessage());
                     sendFolderCallback(callbackId, "");
                     pendingFolderCallbackId = null;
                 }
@@ -1091,7 +1091,7 @@ public class MainActivity extends BridgeActivity {
                 try {
                     showSnifferBrowserDialog(initialUrl);
                 } catch (Exception e) {
-                    Log.e("MediraSniffer", "Error opening sniffer browser: " + e.getMessage());
+                    Log.e("MoriSniffer", "Error opening sniffer browser: " + e.getMessage());
                 }
             });
         }
@@ -1420,8 +1420,8 @@ public class MainActivity extends BridgeActivity {
 
                 if (getBridge() != null && getBridge().getWebView() != null) {
                     getBridge().getWebView().evaluateJavascript(
-                        "if (typeof window.__mediraLiveSnifferCallback === 'function') { " +
-                        "  window.__mediraLiveSnifferCallback(" + jsonStr + "); " +
+                        "if (typeof window.__moriLiveSnifferCallback === 'function') { " +
+                        "  window.__moriLiveSnifferCallback(" + jsonStr + "); " +
                         "}", null);
                 }
             } catch (Exception ignored) {}
@@ -1453,7 +1453,7 @@ public class MainActivity extends BridgeActivity {
 
         WebView webView = getBridge().getWebView();
         if (webView != null) {
-            webView.addJavascriptInterface(new MediraMainBridge(), "MediraMainBridge");
+            webView.addJavascriptInterface(new MoriMainBridge(), "MoriMainBridge");
             WebSettings settings = webView.getSettings();
             settings.setAllowFileAccess(true);
             settings.setAllowContentAccess(true);
@@ -1510,7 +1510,7 @@ public class MainActivity extends BridgeActivity {
         super.onPause();
         if (getBridge() != null && getBridge().getWebView() != null) {
             getBridge().getWebView().evaluateJavascript(
-                "if (typeof window.mediraPauseAllMedia === 'function') window.mediraPauseAllMedia();", null);
+                "if (typeof window.moriPauseAllMedia === 'function') window.moriPauseAllMedia();", null);
         }
     }
 
@@ -1523,7 +1523,7 @@ public class MainActivity extends BridgeActivity {
                 public void run() {
                     getBridge().getWebView().evaluateJavascript(
                         "if (typeof window.checkAndMergePendingHistory === 'function') window.checkAndMergePendingHistory();" +
-                        "window.dispatchEvent(new CustomEvent('medira_app_resumed'));", null);
+                        "window.dispatchEvent(new CustomEvent('mori_app_resumed'));", null);
                 }
             }, 300);
         }
@@ -1541,8 +1541,8 @@ public class MainActivity extends BridgeActivity {
                     getBridge().getWebView().postDelayed(new Runnable() {
                         @Override
                         public void run() {
-                            getBridge().getWebView().evaluateJavascript("window.mediraShareText = '" + escapedText + "';", null);
-                            getBridge().triggerWindowJSEvent("mediraShareIntent", "{ \"text\": \"" + escapedText + "\" }");
+                            getBridge().getWebView().evaluateJavascript("window.moriShareText = '" + escapedText + "';", null);
+                            getBridge().triggerWindowJSEvent("moriShareIntent", "{ \"text\": \"" + escapedText + "\" }");
                         }
                     }, 1000);
                 }

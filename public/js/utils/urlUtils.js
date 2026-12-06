@@ -1,5 +1,5 @@
-﻿/**
- * URL Utilities for Medira Media Downloader
+/**
+ * URL Utilities for Mori Media Downloader
  * Handles URL extraction, protocol normalization, and tracker parameter stripping.
  */
 

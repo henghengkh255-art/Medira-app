@@ -1,4 +1,4 @@
-﻿// behavior.js — switches, toggles, network options, and interaction feedback
+// behavior.js — switches, toggles, network options, and interaction feedback
 import { translations, t } from "../../i18n/index.js";
 import {
   showToast,
@@ -26,9 +26,9 @@ import {
 export function initBehaviorSettings() {
   // Incognito Mode
   if (incognitoToggle) {
-    incognitoToggle.checked = localStorage.getItem("medira_incognito") === "true";
+    incognitoToggle.checked = localStorage.getItem("mori_incognito") === "true";
     incognitoToggle.addEventListener("change", (e) => {
-      localStorage.setItem("medira_incognito", e.target.checked);
+      localStorage.setItem("mori_incognito", e.target.checked);
       const lang = translations[currentLang] || translations.en;
       showToast(
         e.target.checked
@@ -41,9 +41,9 @@ export function initBehaviorSettings() {
   // Auto-Paste Toggle
   if (autoPasteToggle) {
     autoPasteToggle.checked =
-      localStorage.getItem("medira_auto_paste") !== "false";
+      localStorage.getItem("mori_auto_paste") !== "false";
     autoPasteToggle.addEventListener("change", (e) => {
-      localStorage.setItem("medira_auto_paste", e.target.checked);
+      localStorage.setItem("mori_auto_paste", e.target.checked);
       const lang = translations[currentLang] || translations.en;
       showToast(
         e.target.checked
@@ -56,9 +56,9 @@ export function initBehaviorSettings() {
   // Data Saver Mode
   if (dataSaverToggle) {
     dataSaverToggle.checked =
-      localStorage.getItem("medira_data_saver") === "true";
+      localStorage.getItem("mori_data_saver") === "true";
     dataSaverToggle.addEventListener("change", (e) => {
-      localStorage.setItem("medira_data_saver", e.target.checked);
+      localStorage.setItem("mori_data_saver", e.target.checked);
       const lang = translations[currentLang] || translations.en;
       showToast(
         e.target.checked
@@ -71,9 +71,9 @@ export function initBehaviorSettings() {
 
   // Wi-Fi Only
   if (wifiOnlyToggle) {
-    wifiOnlyToggle.checked = localStorage.getItem("medira_wifi_only") === "true";
+    wifiOnlyToggle.checked = localStorage.getItem("mori_wifi_only") === "true";
     wifiOnlyToggle.addEventListener("change", (e) => {
-      localStorage.setItem("medira_wifi_only", e.target.checked);
+      localStorage.setItem("mori_wifi_only", e.target.checked);
       const lang = translations[currentLang] || translations.en;
       showToast(
         e.target.checked
@@ -86,9 +86,9 @@ export function initBehaviorSettings() {
   // Auto-Download Toggle
   if (autoDownloadToggle) {
     autoDownloadToggle.checked =
-      localStorage.getItem("medira_auto_download") === "true";
+      localStorage.getItem("mori_auto_download") === "true";
     autoDownloadToggle.addEventListener("change", (e) => {
-      localStorage.setItem("medira_auto_download", e.target.checked);
+      localStorage.setItem("mori_auto_download", e.target.checked);
       const lang = translations[currentLang] || translations.en;
       showToast(
         e.target.checked
@@ -102,9 +102,9 @@ export function initBehaviorSettings() {
   const autoAnalyzeToggle = document.getElementById("autoAnalyzeToggle");
   if (autoAnalyzeToggle) {
     autoAnalyzeToggle.checked =
-      localStorage.getItem("medira_auto_analyze") === "true";
+      localStorage.getItem("mori_auto_analyze") === "true";
     autoAnalyzeToggle.addEventListener("change", (e) => {
-      localStorage.setItem("medira_auto_analyze", e.target.checked);
+      localStorage.setItem("mori_auto_analyze", e.target.checked);
       const lang = translations[currentLang] || translations.en;
       showToast(
         e.target.checked
@@ -118,9 +118,9 @@ export function initBehaviorSettings() {
   const autoClearInputToggle = document.getElementById("autoClearInputToggle");
   if (autoClearInputToggle) {
     autoClearInputToggle.checked =
-      localStorage.getItem("medira_auto_clear_input") === "true";
+      localStorage.getItem("mori_auto_clear_input") === "true";
     autoClearInputToggle.addEventListener("change", (e) => {
-      localStorage.setItem("medira_auto_clear_input", e.target.checked);
+      localStorage.setItem("mori_auto_clear_input", e.target.checked);
       const lang = translations[currentLang] || translations.en;
       showToast(
         e.target.checked
@@ -137,16 +137,16 @@ export function initBehaviorSettings() {
   const updateSoundPackVisibility = () => {
     if (!soundPackItem) return;
     const isSoundEnabled =
-      localStorage.getItem("medira_download_sound") !== "false";
+      localStorage.getItem("mori_download_sound") !== "false";
     soundPackItem.style.display = isSoundEnabled ? "flex" : "none";
   };
   updateSoundPackVisibility();
 
   if (downloadSoundToggle) {
     downloadSoundToggle.checked =
-      localStorage.getItem("medira_download_sound") !== "false";
+      localStorage.getItem("mori_download_sound") !== "false";
     downloadSoundToggle.addEventListener("change", (e) => {
-      localStorage.setItem("medira_download_sound", e.target.checked);
+      localStorage.setItem("mori_download_sound", e.target.checked);
       updateSoundPackVisibility();
       const lang = translations[currentLang] || translations.en;
       showToast(
@@ -164,16 +164,16 @@ export function initBehaviorSettings() {
   const updateMaxRetryVisibility = () => {
     if (!maxRetryItem) return;
     const isRetryEnabled =
-      localStorage.getItem("medira_auto_retry") !== "false";
+      localStorage.getItem("mori_auto_retry") !== "false";
     maxRetryItem.style.display = isRetryEnabled ? "flex" : "none";
   };
   updateMaxRetryVisibility();
 
   if (autoRetryToggle) {
     autoRetryToggle.checked =
-      localStorage.getItem("medira_auto_retry") !== "false";
+      localStorage.getItem("mori_auto_retry") !== "false";
     autoRetryToggle.addEventListener("change", (e) => {
-      localStorage.setItem("medira_auto_retry", e.target.checked);
+      localStorage.setItem("mori_auto_retry", e.target.checked);
       updateMaxRetryVisibility();
       const lang = translations[currentLang] || translations.en;
       showToast(
@@ -192,9 +192,9 @@ export function initBehaviorSettings() {
     if (hapticItem) hapticItem.style.display = "none";
   }
   if (hapticToggle) {
-    hapticToggle.checked = localStorage.getItem("medira_haptic") === "true";
+    hapticToggle.checked = localStorage.getItem("mori_haptic") === "true";
     hapticToggle.addEventListener("change", (e) => {
-      localStorage.setItem("medira_haptic", e.target.checked);
+      localStorage.setItem("mori_haptic", e.target.checked);
       const lang = translations[currentLang] || translations.en;
       showToast(
         e.target.checked
@@ -208,9 +208,9 @@ export function initBehaviorSettings() {
   const autoFolderToggle = document.getElementById("autoFolderToggle");
   if (autoFolderToggle) {
     autoFolderToggle.checked =
-      localStorage.getItem("medira_auto_folder") !== "false";
+      localStorage.getItem("mori_auto_folder") !== "false";
     autoFolderToggle.addEventListener("change", (e) => {
-      localStorage.setItem("medira_auto_folder", e.target.checked);
+      localStorage.setItem("mori_auto_folder", e.target.checked);
       const lang = translations[currentLang] || translations.en;
       showToast(
         e.target.checked
@@ -228,9 +228,9 @@ export function initBehaviorSettings() {
       if (savePhotosItem) savePhotosItem.style.display = "none";
     }
     saveToPhotosToggle.checked =
-      localStorage.getItem("medira_save_to_photos") !== "false";
+      localStorage.getItem("mori_save_to_photos") !== "false";
     saveToPhotosToggle.addEventListener("change", (e) => {
-      localStorage.setItem("medira_save_to_photos", e.target.checked);
+      localStorage.setItem("mori_save_to_photos", e.target.checked);
       const lang = translations[currentLang] || translations.en;
       showToast(
         e.target.checked
@@ -244,9 +244,9 @@ export function initBehaviorSettings() {
   const keepAwakeToggle = document.getElementById("keepAwakeToggle");
   if (keepAwakeToggle) {
     keepAwakeToggle.checked =
-      localStorage.getItem("medira_keep_awake") === "true";
+      localStorage.getItem("mori_keep_awake") === "true";
     keepAwakeToggle.addEventListener("change", (e) => {
-      localStorage.setItem("medira_keep_awake", e.target.checked);
+      localStorage.setItem("mori_keep_awake", e.target.checked);
       if (e.target.checked) requestWakeLock();
       else releaseWakeLock();
       const lang = translations[currentLang] || translations.en;
@@ -262,9 +262,9 @@ export function initBehaviorSettings() {
   const cleanFilenameToggle = document.getElementById("cleanFilenameToggle");
   if (cleanFilenameToggle) {
     cleanFilenameToggle.checked =
-      localStorage.getItem("medira_clean_filename") !== "false";
+      localStorage.getItem("mori_clean_filename") !== "false";
     cleanFilenameToggle.addEventListener("change", (e) => {
-      localStorage.setItem("medira_clean_filename", e.target.checked);
+      localStorage.setItem("mori_clean_filename", e.target.checked);
       const lang = translations[currentLang] || translations.en;
       showToast(
         e.target.checked
@@ -278,9 +278,9 @@ export function initBehaviorSettings() {
   const skipDuplicateToggle = document.getElementById("skipDuplicateToggle");
   if (skipDuplicateToggle) {
     skipDuplicateToggle.checked =
-      localStorage.getItem("medira_skip_duplicate") === "true";
+      localStorage.getItem("mori_skip_duplicate") === "true";
     skipDuplicateToggle.addEventListener("change", (e) => {
-      localStorage.setItem("medira_skip_duplicate", e.target.checked);
+      localStorage.setItem("mori_skip_duplicate", e.target.checked);
       const lang = translations[currentLang] || translations.en;
       showToast(
         e.target.checked
@@ -298,9 +298,9 @@ export function initBehaviorSettings() {
       if (notifItem) notifItem.style.display = "none";
     }
     notificationsToggle.checked =
-      localStorage.getItem("medira_notifications") !== "false";
+      localStorage.getItem("mori_notifications") !== "false";
     notificationsToggle.addEventListener("change", (e) => {
-      localStorage.setItem("medira_notifications", e.target.checked);
+      localStorage.setItem("mori_notifications", e.target.checked);
       const lang = translations[currentLang] || translations.en;
       showToast(
         e.target.checked
@@ -314,9 +314,9 @@ export function initBehaviorSettings() {
   const autoUpdateToggle = document.getElementById("autoUpdateToggle");
   if (autoUpdateToggle) {
     autoUpdateToggle.checked =
-      localStorage.getItem("medira_auto_update") !== "false";
+      localStorage.getItem("mori_auto_update") !== "false";
     autoUpdateToggle.addEventListener("change", (e) => {
-      localStorage.setItem("medira_auto_update", e.target.checked);
+      localStorage.setItem("mori_auto_update", e.target.checked);
       const lang = translations[currentLang] || translations.en;
       showToast(
         e.target.checked
@@ -330,9 +330,9 @@ export function initBehaviorSettings() {
   const forceIpv4Toggle = document.getElementById("forceIpv4Toggle");
   if (forceIpv4Toggle) {
     forceIpv4Toggle.checked =
-      localStorage.getItem("medira_force_ipv4") === "true";
+      localStorage.getItem("mori_force_ipv4") === "true";
     forceIpv4Toggle.addEventListener("change", (e) => {
-      localStorage.setItem("medira_force_ipv4", e.target.checked);
+      localStorage.setItem("mori_force_ipv4", e.target.checked);
       const lang = translations[currentLang] || translations.en;
       showToast(
         e.target.checked
@@ -346,9 +346,9 @@ export function initBehaviorSettings() {
   const headerSpoofingToggle = document.getElementById("headerSpoofingToggle");
   if (headerSpoofingToggle) {
     headerSpoofingToggle.checked =
-      localStorage.getItem("medira_header_spoofing") !== "false";
+      localStorage.getItem("mori_header_spoofing") !== "false";
     headerSpoofingToggle.addEventListener("change", (e) => {
-      localStorage.setItem("medira_header_spoofing", e.target.checked);
+      localStorage.setItem("mori_header_spoofing", e.target.checked);
       const lang = translations[currentLang] || translations.en;
       showToast(
         e.target.checked
@@ -364,9 +364,9 @@ export function initBehaviorSettings() {
   );
   if (cellularWarningToggle) {
     cellularWarningToggle.checked =
-      localStorage.getItem("medira_cellular_warning") === "true";
+      localStorage.getItem("mori_cellular_warning") === "true";
     cellularWarningToggle.addEventListener("change", (e) => {
-      localStorage.setItem("medira_cellular_warning", e.target.checked);
+      localStorage.setItem("mori_cellular_warning", e.target.checked);
       const lang = translations[currentLang] || translations.en;
       showToast(
         e.target.checked
@@ -381,9 +381,9 @@ export function initBehaviorSettings() {
   const bypassSslToggle = document.getElementById("bypassSslToggle");
   if (bypassSslToggle) {
     bypassSslToggle.checked =
-      localStorage.getItem("medira_bypass_ssl") === "true";
+      localStorage.getItem("mori_bypass_ssl") === "true";
     bypassSslToggle.addEventListener("change", (e) => {
-      localStorage.setItem("medira_bypass_ssl", e.target.checked);
+      localStorage.setItem("mori_bypass_ssl", e.target.checked);
       const lang = translations[currentLang] || translations.en;
       showToast(
         e.target.checked
@@ -397,9 +397,9 @@ export function initBehaviorSettings() {
   const hideProgressToggle = document.getElementById("hideProgressToggle");
   if (hideProgressToggle) {
     hideProgressToggle.checked =
-      localStorage.getItem("medira_hide_progress") === "true";
+      localStorage.getItem("mori_hide_progress") === "true";
     hideProgressToggle.addEventListener("change", (e) => {
-      localStorage.setItem("medira_hide_progress", e.target.checked);
+      localStorage.setItem("mori_hide_progress", e.target.checked);
       const lang = translations[currentLang] || translations.en;
       showToast(
         e.target.checked
@@ -421,7 +421,7 @@ export function initBehaviorSettings() {
         if (CapacitorHttp) {
           await CapacitorHttp.get({
             url: "https://api.github.com/zen",
-            headers: { "User-Agent": "Medira-App" },
+            headers: { "User-Agent": "Mori-App" },
           });
         } else {
           await fetch("https://api.github.com/zen");
@@ -438,9 +438,9 @@ export function initBehaviorSettings() {
 
   // Auto-Play and Auto-Loop Toggles
   if (autoPlayToggle) {
-    autoPlayToggle.checked = localStorage.getItem("medira_autoplay") !== "false";
+    autoPlayToggle.checked = localStorage.getItem("mori_autoplay") !== "false";
     autoPlayToggle.addEventListener("change", (e) => {
-      localStorage.setItem("medira_autoplay", e.target.checked);
+      localStorage.setItem("mori_autoplay", e.target.checked);
       const lang = translations[currentLang] || translations.en;
       showToast(
         e.target.checked
@@ -451,9 +451,9 @@ export function initBehaviorSettings() {
   }
 
   if (autoLoopToggle) {
-    autoLoopToggle.checked = localStorage.getItem("medira_loop") !== "false";
+    autoLoopToggle.checked = localStorage.getItem("mori_loop") !== "false";
     autoLoopToggle.addEventListener("change", (e) => {
-      localStorage.setItem("medira_loop", e.target.checked);
+      localStorage.setItem("mori_loop", e.target.checked);
       const lang = translations[currentLang] || translations.en;
       showToast(
         e.target.checked

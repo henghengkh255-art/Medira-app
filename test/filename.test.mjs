@@ -1,4 +1,4 @@
-﻿import assert from "node:assert/strict";
+import assert from "node:assert/strict";
 import {
   generateFileName,
   detectPlatform,
@@ -51,11 +51,11 @@ assert.equal(getNextPlatformCounter("TikTok"), "001");
 assert.equal(getNextPlatformCounter("TikTok"), "002");
 assert.equal(getNextPlatformCounter("Instagram"), "001");
 assert.equal(getNextPlatformCounter("TikTok"), "003");
-assert.equal(localStorage.getItem("medira_counter_tiktok"), "3");
-assert.equal(localStorage.getItem("medira_counter_instagram"), "1");
+assert.equal(localStorage.getItem("mori_counter_tiktok"), "3");
+assert.equal(localStorage.getItem("mori_counter_instagram"), "1");
 
 // 4. Filename Preset 1: platform_date_number
-localStorage.setItem("medira_filename", "platform_date_number");
+localStorage.setItem("mori_filename", "platform_date_number");
 const now = new Date();
 const pad = (n) => String(n).padStart(2, "0");
 const expectedDate = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
@@ -70,7 +70,7 @@ const fn1 = generateFileName(
 assert.equal(fn1, `TikTok_${expectedDate}_004.mp4`);
 
 // 5. Filename Preset 2: platform_time_number
-localStorage.setItem("medira_filename", "platform_time_number");
+localStorage.setItem("mori_filename", "platform_time_number");
 const fn2 = generateFileName(
   "My Video",
   "mp4",
@@ -81,7 +81,7 @@ const fn2 = generateFileName(
 assert.match(fn2, /^TikTok_\d{2}-\d{2}-\d{2}_005\.mp4$/);
 
 // 6. Filename Preset 3: platform_quality_number (with quality and with fallback na)
-localStorage.setItem("medira_filename", "platform_quality_number");
+localStorage.setItem("mori_filename", "platform_quality_number");
 const fn3a = generateFileName(
   "My Video",
   "mp4",
@@ -100,7 +100,7 @@ const fn3b = generateFileName(
 assert.equal(fn3b, "TikTok_na_007.mp4");
 
 // 7. Filename Preset 4: platform_date_time_quality_number
-localStorage.setItem("medira_filename", "platform_date_time_quality_number");
+localStorage.setItem("mori_filename", "platform_date_time_quality_number");
 const fn4 = generateFileName(
   "My Video",
   "mp4",
@@ -116,8 +116,8 @@ assert.match(
 );
 
 // 8. Custom template
-localStorage.setItem("medira_filename", "custom");
-localStorage.setItem("medira_filename_custom", "{platform}_{num}_{quality}");
+localStorage.setItem("mori_filename", "custom");
+localStorage.setItem("mori_filename_custom", "{platform}_{num}_{quality}");
 const fnCustom = generateFileName(
   "My Video",
   "mp4",
@@ -128,9 +128,9 @@ const fnCustom = generateFileName(
 assert.equal(fnCustom, "Instagram_002_na.mp4");
 
 // 9. Legacy presets
-localStorage.setItem("medira_filename", "title");
+localStorage.setItem("mori_filename", "title");
 assert.equal(generateFileName("My Video", "mp4", "", "", ""), "My Video.mp4");
-localStorage.setItem("medira_filename", "title-platform");
+localStorage.setItem("mori_filename", "title-platform");
 assert.equal(
   generateFileName(
     "My Video",
@@ -141,7 +141,7 @@ assert.equal(
   ),
   "My Video_YouTube.mp4",
 );
-localStorage.setItem("medira_filename", "title-date");
+localStorage.setItem("mori_filename", "title-date");
 assert.equal(
   generateFileName("My Video", "mp4", "", "", ""),
   `My Video_${expectedDate}.mp4`,

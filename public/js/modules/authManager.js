@@ -1,4 +1,4 @@
-﻿import { translations } from "../i18n/index.js";
+import { translations } from "../i18n/index.js";
 import { showToast } from "../utils/index.js";
 import {
   isHistoryUnlocked,
@@ -13,14 +13,14 @@ export async function hashPin(pin) {
   if (window.crypto?.subtle) {
     const buf = await crypto.subtle.digest(
       "SHA-256",
-      new TextEncoder().encode("medira:" + pin),
+      new TextEncoder().encode("mori:" + pin),
     );
     return Array.from(new Uint8Array(buf))
       .map((b) => b.toString(16).padStart(2, "0"))
       .join("");
   }
   let h = 0x811c9dc5;
-  const s = "medira:" + pin;
+  const s = "mori:" + pin;
   for (let i = 0; i < s.length; i++) {
     h ^= s.charCodeAt(i);
     h = Math.imul(h, 0x01000193) >>> 0;
@@ -40,7 +40,7 @@ export async function verifyBiometric(
         await NativeBiometric.verifyIdentity({
           reason:
             translations[currentLang][reasonLabel] || "Authentication required",
-          title: "Medira Privacy Lock",
+          title: "Mori Privacy Lock",
           subtitle: "",
           description: "",
         });
@@ -108,14 +108,14 @@ export function showPinModal(mode = "verify", currentLang = "en") {
     };
 
     const processPin = async () => {
-      const savedPin = localStorage.getItem("medira_pin");
+      const savedPin = localStorage.getItem("mori_pin");
       const langDict = translations[currentLang] || translations["en"];
 
       if (step === "verify") {
         const hashedInput = await hashPin(currentInput);
         if (currentInput === savedPin || hashedInput === savedPin) {
           if (savedPin === currentInput) {
-            localStorage.setItem("medira_pin", hashedInput);
+            localStorage.setItem("mori_pin", hashedInput);
           }
           closePinModal(true);
         } else {
@@ -132,9 +132,9 @@ export function showPinModal(mode = "verify", currentLang = "en") {
       } else if (step === "confirm") {
         if (currentInput === firstPin) {
           const hashed = await hashPin(currentInput);
-          localStorage.setItem("medira_pin", hashed);
-          localStorage.setItem("medira_privacy_lock", "true");
-          localStorage.setItem("medira_lock_type", "pin");
+          localStorage.setItem("mori_pin", hashed);
+          localStorage.setItem("mori_privacy_lock", "true");
+          localStorage.setItem("mori_lock_type", "pin");
           showToast(langDict["toast-pin-saved"] || "PIN saved successfully");
           closePinModal(true);
         } else {
@@ -212,9 +212,9 @@ export async function verifyLock(
   reasonLabel = "label-biometric-reason",
   currentLang = "en",
 ) {
-  const lockType = localStorage.getItem("medira_lock_type") || "none";
+  const lockType = localStorage.getItem("mori_lock_type") || "none";
   if (lockType === "pin") {
-    const hasPin = !!localStorage.getItem("medira_pin");
+    const hasPin = !!localStorage.getItem("mori_pin");
     if (!hasPin) {
       return await showPinModal("setup", currentLang);
     }
@@ -232,8 +232,8 @@ export function initAuthListeners(currentLang = "en") {
   const lockTypeText = document.getElementById("lockTypeText");
 
   const isPrivacyOnInitial =
-    localStorage.getItem("medira_privacy_lock") === "true";
-  const initialLockType = localStorage.getItem("medira_lock_type") || "none";
+    localStorage.getItem("mori_privacy_lock") === "true";
+  const initialLockType = localStorage.getItem("mori_lock_type") || "none";
 
   if (isPrivacyOnInitial && initialLockType !== "none") {
     setGalleryUnlocked(false);
@@ -249,7 +249,7 @@ export function initAuthListeners(currentLang = "en") {
     privacyLockToggle.checked = isPrivacyOnInitial;
     privacyLockToggle.addEventListener("change", async (e) => {
       const isChecked = e.target.checked;
-      const currentLockType = localStorage.getItem("medira_lock_type") || "none";
+      const currentLockType = localStorage.getItem("mori_lock_type") || "none";
 
       if (!isChecked && currentLockType !== "none") {
         const verified = await verifyLock(
@@ -262,15 +262,15 @@ export function initAuthListeners(currentLang = "en") {
         }
       }
 
-      localStorage.setItem("medira_privacy_lock", isChecked ? "true" : "false");
+      localStorage.setItem("mori_privacy_lock", isChecked ? "true" : "false");
       if (isChecked) {
         setGalleryUnlocked(false);
         setHistoryUnlocked(false);
         setSettingsUnlocked(false);
         if (currentLockType === "none") {
-          const hasPin = !!localStorage.getItem("medira_pin");
+          const hasPin = !!localStorage.getItem("mori_pin");
           const defaultType = hasPin ? "pin" : "biometric";
-          localStorage.setItem("medira_lock_type", defaultType);
+          localStorage.setItem("mori_lock_type", defaultType);
           if (lockTypeText) {
             lockTypeText.textContent =
               translations[currentLang][`lock-type-${defaultType}`] ||
@@ -293,7 +293,7 @@ export function initAuthListeners(currentLang = "en") {
   const setPinBtn = document.getElementById("setPinBtn");
   if (setPinBtn) {
     setPinBtn.addEventListener("click", async () => {
-      const hasPin = !!localStorage.getItem("medira_pin");
+      const hasPin = !!localStorage.getItem("mori_pin");
       if (hasPin) {
         const verified = await showPinModal("verify", currentLang);
         if (!verified) return;
@@ -307,13 +307,13 @@ export function initAuthListeners(currentLang = "en") {
     if (!isNative && lockTypeMenu) {
       const bioItem = lockTypeMenu.querySelector('[data-value="biometric"]');
       if (bioItem) bioItem.style.display = "none";
-      if (localStorage.getItem("medira_lock_type") === "biometric") {
-        const hasPin = !!localStorage.getItem("medira_pin");
-        localStorage.setItem("medira_lock_type", hasPin ? "pin" : "none");
+      if (localStorage.getItem("mori_lock_type") === "biometric") {
+        const hasPin = !!localStorage.getItem("mori_pin");
+        localStorage.setItem("mori_lock_type", hasPin ? "pin" : "none");
       }
     }
 
-    const currentLock = localStorage.getItem("medira_lock_type") || "none";
+    const currentLock = localStorage.getItem("mori_lock_type") || "none";
     if (lockTypeText) {
       lockTypeText.textContent =
         translations[currentLang][`lock-type-${currentLock}`] || currentLock;
@@ -331,7 +331,7 @@ export function initAuthListeners(currentLang = "en") {
     lockTypeMenu?.querySelectorAll(".dropdown-item").forEach((item) => {
       item.addEventListener("click", async () => {
         const type = item.getAttribute("data-value");
-        const currentType = localStorage.getItem("medira_lock_type") || "none";
+        const currentType = localStorage.getItem("mori_lock_type") || "none";
 
         if (type === currentType) return;
 
@@ -344,23 +344,23 @@ export function initAuthListeners(currentLang = "en") {
         }
 
         if (type === "pin") {
-          const hasPin = !!localStorage.getItem("medira_pin");
+          const hasPin = !!localStorage.getItem("mori_pin");
           if (!hasPin) {
             const setupSuccess = await showPinModal("setup", currentLang);
             if (!setupSuccess) return;
           }
         }
 
-        localStorage.setItem("medira_lock_type", type);
+        localStorage.setItem("mori_lock_type", type);
         if (lockTypeText) lockTypeText.textContent = item.textContent;
 
         if (type !== "none") {
-          localStorage.setItem("medira_privacy_lock", "true");
+          localStorage.setItem("mori_privacy_lock", "true");
           if (privacyLockToggle) privacyLockToggle.checked = true;
           setHistoryUnlocked(false);
           setSettingsUnlocked(false);
         } else {
-          localStorage.setItem("medira_privacy_lock", "false");
+          localStorage.setItem("mori_privacy_lock", "false");
           if (privacyLockToggle) privacyLockToggle.checked = false;
           setHistoryUnlocked(true);
           setSettingsUnlocked(true);
@@ -377,7 +377,7 @@ export function initAuthListeners(currentLang = "en") {
   }
 
   const handleAutoLock = () => {
-    if (localStorage.getItem("medira_privacy_lock") === "true") {
+    if (localStorage.getItem("mori_privacy_lock") === "true") {
       setGalleryUnlocked(false);
       setHistoryUnlocked(false);
       setSettingsUnlocked(false);

@@ -1,4 +1,4 @@
-﻿*,
+*,
 *::before,
 *::after {
   box-sizing: border-box;
@@ -1428,7 +1428,7 @@ h1 {
   margin-bottom: 36px;
   line-height: 1.7;
 }
-/* WHY MEDIRA (COMPARISON) */
+/* WHY MORI (COMPARISON) */
 .section-compare {
   padding: clamp(70px, 9vw, 120px) 0;
   background: var(--bg);

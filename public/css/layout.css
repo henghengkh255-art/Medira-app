@@ -1,22 +1,22 @@
-﻿.app-container {
+.app-container {
   padding-top: calc(18px + env(safe-area-inset-top));
   padding-bottom: calc(96px + env(safe-area-inset-bottom));
 }
 
 /* Top Bar & Left-aligned Header */
-header.medira-header {
+header.mori-header {
   margin-bottom: 20px;
   text-align: left;
 }
 
-.medira-top-bar {
+.mori-top-bar {
   display: flex;
   align-items: center;
   justify-content: space-between;
   margin: 0 -9px 14px;
 }
 
-.medira-icon-btn {
+.mori-icon-btn {
   width: 40px;
   height: 40px;
   border-radius: var(--radius-l);
@@ -30,30 +30,30 @@ header.medira-header {
   transition: var(--transition);
 }
 
-.medira-icon-btn:hover,
-.medira-icon-btn:active {
+.mori-icon-btn:hover,
+.mori-icon-btn:active {
   background-color: var(--surface-high);
 }
 
-.medira-title-row {
+.mori-title-row {
   display: inline-flex;
   align-items: center;
   gap: 10px;
 }
 
-.medira-header-spinner {
+.mori-header-spinner {
   display: none;
   width: 18px;
   height: 18px;
   border: 2.5px solid var(--border-color);
   border-top-color: var(--primary);
   border-radius: 50%;
-  animation: medira-spin 0.75s linear infinite;
+  animation: mori-spin 0.75s linear infinite;
   flex-shrink: 0;
 }
 
-body:has(#loader:not(.hidden)) .medira-header-spinner,
-body.has-active-downloads .medira-header-spinner {
+body:has(#loader:not(.hidden)) .mori-header-spinner,
+body.has-active-downloads .mori-header-spinner {
   display: inline-block;
 }
 
@@ -61,7 +61,7 @@ body.has-active-downloads .medira-header-spinner {
   display: none !important;
 }
 
-header.medira-header h1 {
+header.mori-header h1 {
   font-size: 2.1rem;
   font-weight: 500;
   color: var(--text-main);
@@ -70,13 +70,13 @@ header.medira-header h1 {
   margin-bottom: 2px;
 }
 
-.medira-header-sub {
+.mori-header-sub {
   font-size: 0.85rem;
   color: var(--text-secondary);
   margin: 0;
 }
 
-@keyframes mediraPageIn {
+@keyframes moriPageIn {
   from {
     opacity: 0;
     transform: translateY(10px);
@@ -87,7 +87,7 @@ header.medira-header h1 {
   }
 }
 
-@keyframes mediraPageFromLeft {
+@keyframes moriPageFromLeft {
   from {
     opacity: 0;
     transform: translateX(-14px);
@@ -98,7 +98,7 @@ header.medira-header h1 {
   }
 }
 
-@keyframes mediraPageFromRight {
+@keyframes moriPageFromRight {
   from {
     opacity: 0;
     transform: translateX(14px);
@@ -110,15 +110,15 @@ header.medira-header h1 {
 }
 
 .page-content:not(.hidden) {
-  animation: mediraPageIn 0.16s cubic-bezier(0.2, 0, 0, 1);
+  animation: moriPageIn 0.16s cubic-bezier(0.2, 0, 0, 1);
 }
 
 #settingsPage.page-content:not(.hidden) {
-  animation: mediraPageFromLeft 0.16s cubic-bezier(0.2, 0, 0, 1);
+  animation: moriPageFromLeft 0.16s cubic-bezier(0.2, 0, 0, 1);
 }
 
 #historyPage.page-content:not(.hidden) {
-  animation: mediraPageFromRight 0.16s cubic-bezier(0.2, 0, 0, 1);
+  animation: moriPageFromRight 0.16s cubic-bezier(0.2, 0, 0, 1);
 }
 
 /* Home Page Flow */
@@ -183,7 +183,7 @@ header.medira-header h1 {
   box-shadow: 0 0 0 1px var(--primary);
 }
 
-.medira-input-label {
+.mori-input-label {
   position: absolute;
   top: -9px;
   left: 14px;
@@ -196,7 +196,7 @@ header.medira-header h1 {
   z-index: 2;
 }
 
-#inputWrapper:focus-within .medira-input-label {
+#inputWrapper:focus-within .mori-input-label {
   color: var(--primary);
 }
 
@@ -232,7 +232,7 @@ header.medira-header h1 {
 }
 
 /* Bottom-right Single Slot FAB (Paste when empty, Analyze when non-empty) */
-.medira-fab-actions {
+.mori-fab-actions {
   position: fixed;
   bottom: calc(20px + env(safe-area-inset-bottom));
   right: max(20px, calc((100% - 500px) / 2 + 20px));
@@ -249,18 +249,18 @@ header.medira-header h1 {
   display: none !important;
 }
 
-.medira-fab-tonal.compact-fab {
+.mori-fab-tonal.compact-fab {
   width: 40px;
   height: 40px;
   border-radius: var(--radius-m);
 }
 
-.medira-fab-tonal.compact-fab svg {
+.mori-fab-tonal.compact-fab svg {
   width: 18px;
   height: 18px;
 }
 
-.medira-fab-tonal {
+.mori-fab-tonal {
   width: 52px;
   height: 52px;
   border-radius: var(--radius-l);
@@ -275,11 +275,11 @@ header.medira-header h1 {
   transition: var(--transition);
 }
 
-.medira-fab-tonal:active {
+.mori-fab-tonal:active {
   transform: scale(0.95);
 }
 
-#downloadBtn.medira-fab-primary {
+#downloadBtn.mori-fab-primary {
   width: 52px;
   height: 52px;
   padding: 0;
@@ -299,7 +299,7 @@ header.medira-header h1 {
   position: relative;
 }
 
-#downloadBtn.medira-fab-primary::after {
+#downloadBtn.mori-fab-primary::after {
   content: "";
   position: absolute;
   top: 50%;
@@ -314,7 +314,7 @@ header.medira-header h1 {
     center / contain no-repeat;
 }
 
-#downloadBtn.medira-fab-primary.is-cancelling::after {
+#downloadBtn.mori-fab-primary.is-cancelling::after {
   background-color: #e74c3c;
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z'/%3E%3C/svg%3E")
     center / contain no-repeat;
@@ -322,11 +322,11 @@ header.medira-header h1 {
     center / contain no-repeat;
 }
 
-#downloadBtn.medira-fab-primary:hover {
+#downloadBtn.mori-fab-primary:hover {
   opacity: 0.92;
 }
 
-#downloadBtn.medira-fab-primary:active {
+#downloadBtn.mori-fab-primary:active {
   transform: scale(0.95);
 }
 
@@ -335,7 +335,7 @@ header.medira-header h1 {
   display: none !important;
 }
 
-.medira-left-nav {
+.mori-left-nav {
   position: fixed;
   bottom: calc(20px + env(safe-area-inset-bottom));
   left: max(20px, calc((100% - 500px) / 2 + 20px));
@@ -347,8 +347,8 @@ header.medira-header h1 {
 }
 
 /* Hide Home header & bottom-left menu when on sub-pages */
-body[data-page]:not([data-page="home"]) header.medira-header,
-body[data-page]:not([data-page="home"]) .medira-left-nav {
+body[data-page]:not([data-page="home"]) header.mori-header,
+body[data-page]:not([data-page="home"]) .mori-left-nav {
   display: none !important;
 }
 
@@ -381,7 +381,7 @@ body[data-page]:not([data-page="home"]) .app-container {
 
 /* Active download red dot on menu FAB and dropup bubble icon */
 #navDropupBtn,
-.medira-dropup-item[data-jump="bubble"] {
+.mori-dropup-item[data-jump="bubble"] {
   position: relative;
 }
 
@@ -398,7 +398,7 @@ body.has-active-downloads #navDropupBtn::after {
   pointer-events: none;
 }
 
-body.has-active-downloads .medira-dropup-item[data-jump="bubble"]::after {
+body.has-active-downloads .mori-dropup-item[data-jump="bubble"]::after {
   content: "";
   position: absolute;
   top: 6px;
@@ -412,11 +412,11 @@ body.has-active-downloads .medira-dropup-item[data-jump="bubble"]::after {
 }
 
 /* Unread history red dot on top bar History icon */
-.medira-top-bar button[data-i18n-aria="nav-history"] {
+.mori-top-bar button[data-i18n-aria="nav-history"] {
   position: relative;
 }
 
-body.has-unread-history .medira-top-bar button[data-i18n-aria="nav-history"]::after {
+body.has-unread-history .mori-top-bar button[data-i18n-aria="nav-history"]::after {
   content: "";
   position: absolute;
   top: 7px;
@@ -429,7 +429,7 @@ body.has-unread-history .medira-top-bar button[data-i18n-aria="nav-history"]::af
   pointer-events: none;
 }
 
-.medira-dropup-menu {
+.mori-dropup-menu {
   display: flex;
   flex-direction: column;
   gap: 6px;
@@ -440,7 +440,7 @@ body.has-unread-history .medira-top-bar button[data-i18n-aria="nav-history"]::af
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.14);
 }
 
-.medira-dropup-item {
+.mori-dropup-item {
   width: 44px;
   height: 44px;
   border-radius: var(--radius-m);
@@ -454,33 +454,33 @@ body.has-unread-history .medira-top-bar button[data-i18n-aria="nav-history"]::af
   transition: var(--transition);
 }
 
-.medira-dropup-item:hover {
+.mori-dropup-item:hover {
   background-color: var(--surface-high);
   color: var(--text-main);
 }
 
-.medira-dropup-item.active {
+.mori-dropup-item.active {
   background-color: var(--primary);
   color: var(--on-primary);
 }
 
 /* Sub-page Back Button Row */
-.medira-page-title-row {
+.mori-page-title-row {
   display: flex;
   align-items: center;
   gap: 12px;
 }
 
-.medira-page-back {
+.mori-page-back {
   flex-shrink: 0;
   margin-left: -8px;
 }
 
-.medira-title-back-right {
+.mori-title-back-right {
   justify-content: space-between;
 }
 
-.medira-title-back-right .medira-page-back {
+.mori-title-back-right .mori-page-back {
   margin-left: 0;
   margin-right: -8px;
 }

@@ -1,4 +1,4 @@
-﻿// downloadBubble.js — Floating Download Bubble with Multi-Download Dropup Manager
+// downloadBubble.js — Floating Download Bubble with Multi-Download Dropup Manager
 import { t } from "../i18n/index.js";
 import { triggerHaptic } from "../utils/device.js";
 
@@ -52,10 +52,10 @@ class DownloadBubbleManager {
     } else {
       this.ensureMounted();
     }
-    window.addEventListener("medira_language_changed", () => {
+    window.addEventListener("mori_language_changed", () => {
       this.refreshTranslations();
     });
-    window.addEventListener("medira_download_cancelled", () => {
+    window.addEventListener("mori_download_cancelled", () => {
       this.cancelAll();
     });
   }

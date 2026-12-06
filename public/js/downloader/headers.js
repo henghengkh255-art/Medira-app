@@ -1,4 +1,4 @@
-﻿// headers.js — platform header builders & url sanitizers
+// headers.js — platform header builders & url sanitizers
 import { getUserAgent } from "../utils/index.js";
 
 /**
@@ -216,7 +216,7 @@ export function buildDownloadHeaders(actualDownloadUrl, sourceUrl, url, customHe
     try {
       const bridge =
         typeof window !== "undefined"
-          ? window.MediraMainBridge || window.MediraShareBridge
+          ? window.MoriMainBridge || window.MoriShareBridge
           : null;
       if (bridge?.getCookiesForUrl) {
         const cookies =

@@ -1,4 +1,4 @@
-﻿// Device, OS & Hardware Helpers (Haptics, Clipboard, WakeLock, Network)
+// Device, OS & Hardware Helpers (Haptics, Clipboard, WakeLock, Network)
 
 import { Haptics, Clipboard, Network } from "./plugins.js";
 import { showToast, currentLang } from "./toast.js";
@@ -6,7 +6,7 @@ import { translations } from "../i18n/index.js";
 
 // Haptic Feedback Helper
 export async function triggerHaptic(type = "medium") {
-  if (localStorage.getItem("medira_haptic") !== "true") return;
+  if (localStorage.getItem("mori_haptic") !== "true") return;
   try {
     const HapticsPlugin = window.Capacitor?.Plugins?.Haptics || Haptics;
     if (HapticsPlugin && window.Capacitor?.isNativePlatform?.()) {
@@ -94,7 +94,7 @@ export async function getNetworkStatus() {
 }
 
 export async function checkWifiOnlyGuard() {
-  const isWifiOnly = localStorage.getItem("medira_wifi_only") === "true";
+  const isWifiOnly = localStorage.getItem("mori_wifi_only") === "true";
   if (!isWifiOnly) return true; // Allowed
 
   const status = await getNetworkStatus();
@@ -112,7 +112,7 @@ export async function checkWifiOnlyGuard() {
 let wakeLockSentinel = null;
 export async function requestWakeLock(force = false) {
   if (
-    (force || localStorage.getItem("medira_keep_awake") === "true") &&
+    (force || localStorage.getItem("mori_keep_awake") === "true") &&
     "wakeLock" in navigator
   ) {
     try {
@@ -138,15 +138,15 @@ export async function releaseWakeLock() {
 export async function pickNativeFolder() {
 
   // 2. Android
-  if (window.MediraMainBridge?.pickFolder) {
+  if (window.MoriMainBridge?.pickFolder) {
     return new Promise((resolve) => {
       const callbackId = "folder_" + Date.now();
-      window.__mediraFolderCallback = window.__mediraFolderCallback || {};
-      window.__mediraFolderCallback[callbackId] = (folderPath) => {
-        delete window.__mediraFolderCallback[callbackId];
+      window.__moriFolderCallback = window.__moriFolderCallback || {};
+      window.__moriFolderCallback[callbackId] = (folderPath) => {
+        delete window.__moriFolderCallback[callbackId];
         resolve(folderPath || null);
       };
-      window.MediraMainBridge.pickFolder(callbackId);
+      window.MoriMainBridge.pickFolder(callbackId);
     });
   }
 
@@ -158,9 +158,9 @@ export async function openNativeFolder(targetPath) {
   if (!targetPath) return false;
 
   // 2. Android
-  if (window.MediraMainBridge?.openFolder) {
+  if (window.MoriMainBridge?.openFolder) {
     try {
-      const res = window.MediraMainBridge.openFolder(targetPath);
+      const res = window.MoriMainBridge.openFolder(targetPath);
       if (res) return true;
     } catch (_) {}
   }

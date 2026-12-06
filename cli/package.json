@@ -1,10 +1,10 @@
-﻿{
-  "name": "@coflyn/medira",
+{
+  "name": "@coflyn/mori",
   "version": "1.2.2",
   "description": "Universal media downloader CLI. Save anything, from anywhere. No watermarks. No tracking.",
   "type": "module",
   "bin": {
-    "medira": "index.js"
+    "mori": "index.js"
   },
   "main": "index.js",
   "scripts": {},
@@ -23,10 +23,10 @@
   "license": "GPL-3.0-or-later",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/coflyn/Medira.git",
+    "url": "git+https://github.com/coflyn/Mori.git",
     "directory": "cli"
   },
-  "homepage": "https://github.com/coflyn/Medira#readme",
+  "homepage": "https://github.com/coflyn/Mori#readme",
   "keywords": [
     "downloader",
     "tiktok",

@@ -1,4 +1,4 @@
-﻿/* Home Page (Input, Actions, Media Cards, Platform Chips) */
+/* Home Page (Input, Actions, Media Cards, Platform Chips) */
 
 .input-section {
   display: flex;
@@ -235,7 +235,7 @@ input[type="text"]:focus {
   }
 }
 
-@keyframes mediraEntrance {
+@keyframes moriEntrance {
   0% {
     opacity: 0;
     transform: translateY(15px) scale(0.98);
@@ -249,7 +249,7 @@ input[type="text"]:focus {
 }
 
 .page-content:not(.hidden) {
-  animation: mediraEntrance 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: moriEntrance 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 .settings-list {
@@ -305,7 +305,7 @@ input[type="text"]:focus {
 }
 
 .thumbnail-wrapper::before {
-  content: "MEDIRA";
+  content: "MORI";
   position: absolute;
   font-weight: 800;
   letter-spacing: 10px;
@@ -562,7 +562,7 @@ input[type="text"]:focus {
   border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
-.medira-player-container {
+.mori-player-container {
   position: relative;
   width: 100%;
   border-radius: var(--radius-lg);
@@ -574,11 +574,11 @@ input[type="text"]:focus {
   max-height: 75vh;
 }
 
-.medira-player-container.medira-loading video {
+.mori-player-container.mori-loading video {
   opacity: 0.5;
 }
 
-.medira-player-container.medira-loading::after {
+.mori-player-container.mori-loading::after {
   content: "";
   position: absolute;
   width: 40px;
@@ -586,11 +586,11 @@ input[type="text"]:focus {
   border: 4px solid rgba(255, 255, 255, 0.3);
   border-top-color: #fff;
   border-radius: 50%;
-  animation: medira-spin 0.8s linear infinite;
+  animation: mori-spin 0.8s linear infinite;
   z-index: 10;
 }
 
-@keyframes medira-spin {
+@keyframes mori-spin {
   to {
     transform: rotate(360deg);
   }
@@ -602,7 +602,7 @@ input[type="text"]:focus {
   object-fit: contain;
 }
 
-.medira-player-controls {
+.mori-player-controls {
   position: absolute;
   bottom: 0;
   left: 0;
@@ -614,20 +614,20 @@ input[type="text"]:focus {
   z-index: 10;
 }
 
-.medira-player-container:hover .medira-player-controls,
-.medira-player-container.touching .medira-player-controls {
+.mori-player-container:hover .mori-player-controls,
+.mori-player-container.touching .mori-player-controls {
   opacity: 1;
 }
 
 /* Single-row control bar */
-.medira-player-bar {
+.mori-player-bar {
   display: flex;
   align-items: center;
   gap: 10px;
   color: #fff;
 }
 
-.medira-player-progress {
+.mori-player-progress {
   flex: 1;
   height: 3px;
   background: rgba(255, 255, 255, 0.25);
@@ -640,7 +640,7 @@ input[type="text"]:focus {
   box-sizing: content-box;
 }
 
-.medira-player-progress-inner {
+.mori-player-progress-inner {
   height: 3px;
   background: #fff;
   width: 0%;
@@ -649,7 +649,7 @@ input[type="text"]:focus {
   pointer-events: none;
 }
 
-.medira-player-progress-inner::after {
+.mori-player-progress-inner::after {
   content: "";
   position: absolute;
   right: -5px;
@@ -661,8 +661,8 @@ input[type="text"]:focus {
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
 }
 
-.medira-player-cur,
-.medira-player-dur {
+.mori-player-cur,
+.mori-player-dur {
   font-size: 0.72rem;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
@@ -672,7 +672,7 @@ input[type="text"]:focus {
   text-align: center;
 }
 
-.medira-player-btn {
+.mori-player-btn {
   background: none;
   border: none;
   color: #fff;
@@ -684,11 +684,11 @@ input[type="text"]:focus {
   transition: transform 0.1s ease;
 }
 
-.medira-player-btn:active {
+.mori-player-btn:active {
   transform: scale(0.9);
 }
 
-.medira-player-big-play {
+.mori-player-big-play {
   position: absolute;
   width: 60px;
   height: 60px;
@@ -707,12 +707,12 @@ input[type="text"]:focus {
   z-index: 11;
 }
 
-.medira-player-big-play.visible {
+.mori-player-big-play.visible {
   opacity: 1;
   transform: scale(1);
 }
 
-.medira-player-unmute-badge {
+.mori-player-unmute-badge {
   position: absolute;
   top: 14px;
   right: 14px;
@@ -735,32 +735,32 @@ input[type="text"]:focus {
   pointer-events: auto;
 }
 
-.medira-player-unmute-badge:hover {
+.mori-player-unmute-badge:hover {
   background: rgba(0, 0, 0, 0.85);
   border-color: rgba(255, 255, 255, 0.35);
 }
 
-.medira-player-unmute-badge:active {
+.mori-player-unmute-badge:active {
   transform: scale(0.93);
 }
 
-.medira-player-unmute-badge.hidden {
+.mori-player-unmute-badge.hidden {
   display: none !important;
 }
 
-.medira-player-container.medira-fullscreen .medira-player-unmute-badge {
+.mori-player-container.mori-fullscreen .mori-player-unmute-badge {
   top: max(68px, calc(env(safe-area-inset-top, 0px) + 60px));
   right: 16px;
 }
 
-.medira-player-container.is-audio {
+.mori-player-container.is-audio {
   background-color: var(--surface) !important;
   position: relative;
   overflow: hidden;
 }
 
-.medira-player-container.is-audio::before {
-  content: "MEDIRA";
+.mori-player-container.is-audio::before {
+  content: "MORI";
   position: absolute;
   font-weight: 800;
   letter-spacing: 12px;
@@ -771,7 +771,7 @@ input[type="text"]:focus {
   z-index: 1;
 }
 
-.medira-player-audio-placeholder {
+.mori-player-audio-placeholder {
   width: 100%;
   height: 100%;
   min-height: 200px;
@@ -783,7 +783,7 @@ input[type="text"]:focus {
   pointer-events: none;
 }
 
-.medira-player-audio-icon {
+.mori-player-audio-icon {
   width: 72px;
   height: 72px;
   border-radius: 50%;
@@ -795,11 +795,11 @@ input[type="text"]:focus {
   opacity: 0.75;
 }
 
-.medira-player-container.is-audio .medira-player-controls {
+.mori-player-container.is-audio .mori-player-controls {
   opacity: 1;
 }
 
-.medira-player-container.medira-fullscreen {
+.mori-player-container.mori-fullscreen {
   position: fixed !important;
   top: 0 !important;
   left: 0 !important;
@@ -817,7 +817,7 @@ input[type="text"]:focus {
   z-index: 99999 !important;
 }
 
-.medira-player-container.medira-fullscreen video {
+.mori-player-container.mori-fullscreen video {
   width: 100% !important;
   height: 100% !important;
   max-height: none !important;
@@ -827,7 +827,7 @@ input[type="text"]:focus {
 }
 
 /* Top header in fullscreen: Title + Close Button */
-.medira-player-fs-top {
+.mori-player-fs-top {
   position: absolute;
   top: 0;
   left: 0;
@@ -844,17 +844,17 @@ input[type="text"]:focus {
   pointer-events: none;
 }
 
-.medira-player-container.medira-fullscreen .medira-player-fs-top {
+.mori-player-container.mori-fullscreen .mori-player-fs-top {
   display: flex;
 }
 
-.medira-player-container:hover .medira-player-fs-top,
-.medira-player-container.touching .medira-player-fs-top {
+.mori-player-container:hover .mori-player-fs-top,
+.mori-player-container.touching .mori-player-fs-top {
   opacity: 1;
   pointer-events: auto;
 }
 
-.medira-player-fs-title {
+.mori-player-fs-title {
   color: #fff;
   font-size: 0.92rem;
   font-weight: 600;
@@ -867,7 +867,7 @@ input[type="text"]:focus {
   letter-spacing: 0.3px;
 }
 
-.medira-player-fs-close {
+.mori-player-fs-close {
   background: rgba(0, 0, 0, 0.55);
   backdrop-filter: blur(8px);
   border: 1px solid rgba(255, 255, 255, 0.18);
@@ -885,13 +885,13 @@ input[type="text"]:focus {
     transform 0.15s ease;
 }
 
-.medira-player-fs-close:active {
+.mori-player-fs-close:active {
   transform: scale(0.9);
   background: rgba(255, 255, 255, 0.2);
 }
 
 /* Controls in fullscreen — adjust safe area padding */
-.medira-player-container.medira-fullscreen .medira-player-controls {
+.mori-player-container.mori-fullscreen .mori-player-controls {
   padding-bottom: max(16px, env(safe-area-inset-bottom, 16px));
   padding-left: max(16px, env(safe-area-inset-left, 16px));
   padding-right: max(16px, env(safe-area-inset-right, 16px));
@@ -899,7 +899,7 @@ input[type="text"]:focus {
 }
 
 /* Prevent body scroll when fullscreen active */
-body.medira-has-fullscreen {
+body.mori-has-fullscreen {
   overflow: hidden !important;
 }
 

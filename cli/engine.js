@@ -1,4 +1,4 @@
-﻿import fs from "fs";
+import fs from "fs";
 import os from "os";
 import path from "path";
 import { exec, execSync } from "child_process";
@@ -15,11 +15,11 @@ globalThis.window = globalThis;
 globalThis.DOMParser = DOMParser;
 
 const mockStorage = new Map([
-  ["medira_request_timeout", "30"],
-  ["medira_header_spoofing", "true"],
-  ["medira_bypass_ssl", "false"],
-  ["medira_force_ipv4", "false"],
-  ["medira_doh", "off"],
+  ["mori_request_timeout", "30"],
+  ["mori_header_spoofing", "true"],
+  ["mori_bypass_ssl", "false"],
+  ["mori_force_ipv4", "false"],
+  ["mori_doh", "off"],
 ]);
 
 globalThis.localStorage = {
@@ -130,7 +130,7 @@ function extractFinalUrl(input) {
   return { url: raw, isRender };
 }
 
-globalThis.window.__mediraDeps = {
+globalThis.window.__moriDeps = {
   utils: {
     CHROME_UA,
     CHROME_DESKTOP_UA,
@@ -158,13 +158,13 @@ globalThis.window.__mediraDeps = {
 };
 
 // 2. Persistent User Configuration & History
-export const CONFIG_DIR = path.join(os.homedir(), ".medira");
+export const CONFIG_DIR = path.join(os.homedir(), ".mori");
 export const CONFIG_PATH = path.join(CONFIG_DIR, "config.json");
 export const HISTORY_PATH = path.join(CONFIG_DIR, "history.json");
 export const DEFAULT_DOWNLOAD_DIR = path.join(
   os.homedir(),
   "Downloads",
-  "Medira",
+  "Mori",
 );
 
 export function getSavedConfig() {
@@ -402,8 +402,8 @@ export function getStats() {
   };
 }
 
-// 3. OTA Hot-Patching Engine (Medira Core + Scrapr Engine)
-const GITHUB_REPO = "coflyn/Medira";
+// 3. OTA Hot-Patching Engine (Mori Core + Scrapr Engine)
+const GITHUB_REPO = "coflyn/Mori";
 const OTA_DIR = CONFIG_DIR;
 export const OTA_BUNDLE_PATH = path.join(OTA_DIR, "scrapers-bundle.js");
 export const OTA_META_PATH = path.join(OTA_DIR, "scrapers-meta.json");
@@ -430,7 +430,7 @@ export function isNewerSemver(latest, current) {
   return false;
 }
 
-export function resetMedira() {
+export function resetMori() {
   const filesToDelete = [
     CONFIG_PATH,
     HISTORY_PATH,
@@ -451,7 +451,7 @@ export function resetMedira() {
 export const OTA_VERSION_URL = `https://raw.githubusercontent.com/${GITHUB_REPO}/main/public/scrapers-version.json`;
 export const OTA_BUNDLE_URL = `https://raw.githubusercontent.com/${GITHUB_REPO}/main/public/js/scrapers/bundle.js`;
 
-export function isMediraInstalled() {
+export function isMoriInstalled() {
   return fs.existsSync(OTA_BUNDLE_PATH);
 }
 
@@ -480,26 +480,26 @@ export function getActiveScraprVersion() {
 }
 
 /**
- * Downloads and installs Medira Core Engine into ~/.medira/
+ * Downloads and installs Mori Core Engine into ~/.mori/
  */
-export async function downloadMediraEngine(onProgress) {
-  if (onProgress) onProgress("Fetching Medira version metadata...");
+export async function downloadMoriEngine(onProgress) {
+  if (onProgress) onProgress("Fetching Mori version metadata...");
   const metaRes = await fetch(OTA_VERSION_URL, {
     signal: AbortSignal.timeout(10000),
-    headers: { "User-Agent": "Medira-CLI", "Cache-Control": "no-cache" },
+    headers: { "User-Agent": "Mori-CLI", "Cache-Control": "no-cache" },
   });
-  if (!metaRes.ok) throw new Error(`Failed to fetch Medira version (HTTP ${metaRes.status})`);
+  if (!metaRes.ok) throw new Error(`Failed to fetch Mori version (HTTP ${metaRes.status})`);
   const meta = await metaRes.json();
 
-  if (onProgress) onProgress("Downloading Medira Engine bundle (~80 KB)...");
+  if (onProgress) onProgress("Downloading Mori Engine bundle (~80 KB)...");
   const bundleRes = await fetch(OTA_BUNDLE_URL, {
     signal: AbortSignal.timeout(30000),
-    headers: { "User-Agent": "Medira-CLI", "Cache-Control": "no-cache" },
+    headers: { "User-Agent": "Mori-CLI", "Cache-Control": "no-cache" },
   });
-  if (!bundleRes.ok) throw new Error(`Failed to download Medira bundle (HTTP ${bundleRes.status})`);
+  if (!bundleRes.ok) throw new Error(`Failed to download Mori bundle (HTTP ${bundleRes.status})`);
   const bundleText = await bundleRes.text();
   if (!bundleText || bundleText.length < 5000) {
-    throw new Error("Invalid Medira bundle payload received.");
+    throw new Error("Invalid Mori bundle payload received.");
   }
 
   if (!fs.existsSync(OTA_DIR)) {
@@ -522,12 +522,12 @@ export async function downloadMediraEngine(onProgress) {
     "utf8",
   );
 
-  cachedMediraScrapers = null;
+  cachedMoriScrapers = null;
   return { success: true, version: meta.scraperVersion || "1.0.0" };
 }
 
 /**
- * Downloads and installs Scrapr Engine into ~/.medira/scrapr/
+ * Downloads and installs Scrapr Engine into ~/.mori/scrapr/
  */
 export async function downloadScraprEngine(onProgress) {
   if (onProgress) onProgress("Fetching Scrapr metadata...");
@@ -535,7 +535,7 @@ export async function downloadScraprEngine(onProgress) {
   try {
     const metaRes = await fetch(SCRAPR_VERSION_URL, {
       signal: AbortSignal.timeout(10000),
-      headers: { "User-Agent": "Medira-CLI", "Cache-Control": "no-cache" },
+      headers: { "User-Agent": "Mori-CLI", "Cache-Control": "no-cache" },
     });
     if (metaRes.ok) {
       const meta = await metaRes.json();
@@ -550,7 +550,7 @@ export async function downloadScraprEngine(onProgress) {
   try {
     const bundleRes = await fetch(SCRAPR_BUNDLE_URL, {
       signal: AbortSignal.timeout(45000),
-      headers: { "User-Agent": "Medira-CLI", "Cache-Control": "no-cache" },
+      headers: { "User-Agent": "Mori-CLI", "Cache-Control": "no-cache" },
     });
     if (bundleRes.ok) {
       bundleText = await bundleRes.text();
@@ -593,14 +593,14 @@ export async function downloadScraprEngine(onProgress) {
   return { success: true, version };
 }
 
-export function uninstallMediraEngine() {
+export function uninstallMoriEngine() {
   if (fs.existsSync(OTA_BUNDLE_PATH)) {
     try { fs.unlinkSync(OTA_BUNDLE_PATH); } catch (_) {}
   }
   if (fs.existsSync(OTA_META_PATH)) {
     try { fs.unlinkSync(OTA_META_PATH); } catch (_) {}
   }
-  cachedMediraScrapers = null;
+  cachedMoriScrapers = null;
   return true;
 }
 
@@ -615,13 +615,13 @@ export function uninstallScraprEngine() {
   return true;
 }
 
-export async function fetchMediraEngineHistory() {
+export async function fetchMoriEngineHistory() {
   try {
     const res = await fetch(
       `https://api.github.com/repos/${GITHUB_REPO}/commits?path=public/js/scrapers/bundle.js&per_page=15`,
       {
         signal: AbortSignal.timeout(10000),
-        headers: { "User-Agent": "Medira-CLI" },
+        headers: { "User-Agent": "Mori-CLI" },
       },
     );
     if (!res.ok) return [];
@@ -638,9 +638,9 @@ export async function fetchMediraEngineHistory() {
   }
 }
 
-export async function downloadMediraEngineByCommit(commitSha, onProgress) {
+export async function downloadMoriEngineByCommit(commitSha, onProgress) {
   const shortSha = commitSha.slice(0, 7);
-  if (onProgress) onProgress(`Fetching Medira Core bundle at commit ${shortSha}...`);
+  if (onProgress) onProgress(`Fetching Mori Core bundle at commit ${shortSha}...`);
 
   const bundleUrl = `https://raw.githubusercontent.com/${GITHUB_REPO}/${commitSha}/public/js/scrapers/bundle.js`;
   const metaUrl = `https://raw.githubusercontent.com/${GITHUB_REPO}/${commitSha}/public/scrapers-version.json`;
@@ -648,11 +648,11 @@ export async function downloadMediraEngineByCommit(commitSha, onProgress) {
   const [bundleRes, metaRes] = await Promise.all([
     fetch(bundleUrl, {
       signal: AbortSignal.timeout(30000),
-      headers: { "User-Agent": "Medira-CLI", "Cache-Control": "no-cache" },
+      headers: { "User-Agent": "Mori-CLI", "Cache-Control": "no-cache" },
     }),
     fetch(metaUrl, {
       signal: AbortSignal.timeout(15000),
-      headers: { "User-Agent": "Medira-CLI", "Cache-Control": "no-cache" },
+      headers: { "User-Agent": "Mori-CLI", "Cache-Control": "no-cache" },
     }).catch(() => null),
   ]);
 
@@ -693,7 +693,7 @@ export async function downloadMediraEngineByCommit(commitSha, onProgress) {
     "utf8",
   );
 
-  cachedMediraScrapers = null;
+  cachedMoriScrapers = null;
   return { success: true, version: meta.scraperVersion || shortSha };
 }
 
@@ -701,7 +701,7 @@ export async function fetchScraprEngineVersions() {
   try {
     const res = await fetch("https://registry.npmjs.org/@coflyn/scrapr", {
       signal: AbortSignal.timeout(10000),
-      headers: { "User-Agent": "Medira-CLI" },
+      headers: { "User-Agent": "Mori-CLI" },
     });
     if (!res.ok) return [];
     const data = await res.json();
@@ -727,7 +727,7 @@ export async function downloadScraprEngineVersion(targetVersion, onProgress) {
     try {
       const res = await fetch(u, {
         signal: AbortSignal.timeout(30000),
-        headers: { "User-Agent": "Medira-CLI", "Cache-Control": "no-cache" },
+        headers: { "User-Agent": "Mori-CLI", "Cache-Control": "no-cache" },
       });
       if (res.ok) {
         bundleText = await res.text();
@@ -770,16 +770,16 @@ export async function downloadScraprEngineVersion(targetVersion, onProgress) {
 }
 
 /**
- * Checks for Medira Core OTA updates from GitHub raw.
+ * Checks for Mori Core OTA updates from GitHub raw.
  */
 export async function checkForOtaUpdate(force = false) {
-  if (!isMediraInstalled()) {
+  if (!isMoriInstalled()) {
     return { updated: false, notInstalled: true };
   }
   try {
     const metaRes = await fetch(OTA_VERSION_URL, {
       signal: AbortSignal.timeout(force ? 8000 : 2500),
-      headers: { "User-Agent": "Medira-CLI-OTA", "Cache-Control": "no-cache" },
+      headers: { "User-Agent": "Mori-CLI-OTA", "Cache-Control": "no-cache" },
     });
     if (!metaRes.ok) return { updated: false, reason: "Fetch error" };
 
@@ -789,7 +789,7 @@ export async function checkForOtaUpdate(force = false) {
     if (remoteMeta.scraperVersion && remoteMeta.scraperVersion > currentVer) {
       const bundleRes = await fetch(OTA_BUNDLE_URL, {
         signal: AbortSignal.timeout(15000),
-        headers: { "User-Agent": "Medira-CLI-OTA", "Cache-Control": "no-cache" },
+        headers: { "User-Agent": "Mori-CLI-OTA", "Cache-Control": "no-cache" },
       });
       if (!bundleRes.ok)
         return { updated: false, reason: "Bundle download error" };
@@ -819,7 +819,7 @@ export async function checkForOtaUpdate(force = false) {
         "utf8",
       );
 
-      cachedMediraScrapers = null;
+      cachedMoriScrapers = null;
 
       return {
         updated: true,
@@ -846,7 +846,7 @@ export async function checkForScraprOtaUpdate(force = false) {
   try {
     const metaRes = await fetch(SCRAPR_VERSION_URL, {
       signal: AbortSignal.timeout(force ? 8000 : 2500),
-      headers: { "User-Agent": "Medira-CLI-OTA", "Cache-Control": "no-cache" },
+      headers: { "User-Agent": "Mori-CLI-OTA", "Cache-Control": "no-cache" },
     });
     if (!metaRes.ok) return { updated: false, reason: "Fetch error" };
 
@@ -856,7 +856,7 @@ export async function checkForScraprOtaUpdate(force = false) {
     if (remoteMeta.version && isNewerSemver(remoteMeta.version, currentVer)) {
       const bundleRes = await fetch(SCRAPR_BUNDLE_URL, {
         signal: AbortSignal.timeout(30000),
-        headers: { "User-Agent": "Medira-CLI-OTA", "Cache-Control": "no-cache" },
+        headers: { "User-Agent": "Mori-CLI-OTA", "Cache-Control": "no-cache" },
       });
       if (!bundleRes.ok)
         return { updated: false, reason: "Scrapr bundle download error" };
@@ -900,23 +900,23 @@ export async function checkForScraprOtaUpdate(force = false) {
   }
 }
 
-// 3. Load Scraper Core (Medira Engine)
-let cachedMediraScrapers = null;
+// 3. Load Scraper Core (Mori Engine)
+let cachedMoriScrapers = null;
 
 export function loadScraperEngine() {
-  if (cachedMediraScrapers) return cachedMediraScrapers;
+  if (cachedMoriScrapers) return cachedMoriScrapers;
 
   const localBundlePath = path.join(__dirname, "bundle.js");
   const rootBundlePath = path.join(ROOT_DIR, "public/js/scrapers/bundle.js");
 
-  // Priority 1: ~/.medira/scrapers-bundle.js
+  // Priority 1: ~/.mori/scrapers-bundle.js
   if (fs.existsSync(OTA_BUNDLE_PATH)) {
     try {
       const patchCode = fs.readFileSync(OTA_BUNDLE_PATH, "utf8");
       (0, eval)(patchCode);
-      if (globalThis.__MediraCoreScrapers) {
-        cachedMediraScrapers = globalThis.__MediraCoreScrapers;
-        return cachedMediraScrapers;
+      if (globalThis.__MoriCoreScrapers) {
+        cachedMoriScrapers = globalThis.__MoriCoreScrapers;
+        return cachedMoriScrapers;
       }
     } catch (_) {
       try {
@@ -937,14 +937,14 @@ export function loadScraperEngine() {
     try {
       const bundleCode = fs.readFileSync(devPath, "utf8");
       (0, eval)(bundleCode);
-      if (globalThis.__MediraCoreScrapers) {
-        cachedMediraScrapers = globalThis.__MediraCoreScrapers;
-        return cachedMediraScrapers;
+      if (globalThis.__MoriCoreScrapers) {
+        cachedMoriScrapers = globalThis.__MoriCoreScrapers;
+        return cachedMoriScrapers;
       }
     } catch (_) {}
   }
 
-  throw new Error("Medira Engine not installed. Use /engine to install.");
+  throw new Error("Mori Engine not installed. Use /engine to install.");
 }
 
 // 3b. Load Scrapr Engine (Engine 2)
@@ -956,7 +956,7 @@ export function loadScraprEngine() {
   const localBundlePath = path.join(__dirname, "scrapr-bundle.cjs");
   const devScraprPath = path.resolve(__dirname, "../../../scrapr/bundle.cjs");
 
-  // Priority 1: ~/.medira/scrapr/scrapr-bundle.cjs
+  // Priority 1: ~/.mori/scrapr/scrapr-bundle.cjs
   if (fs.existsSync(SCRAPR_BUNDLE_PATH)) {
     try {
       cachedScrapr = require(SCRAPR_BUNDLE_PATH);
@@ -1225,7 +1225,7 @@ export function detectPlatform(rawUrl) {
   return null;
 }
 
-export const MEDIRA_PLATFORM_SERVERS = {
+export const MORI_PLATFORM_SERVERS = {
   tiktok: [
     { id: "auto", name: "Auto (Server 1 → Server 2 fallback)" },
     { id: "server1", name: "Server 1 (TikTokIO)" },
@@ -1309,16 +1309,16 @@ export function getPlatformServers(platform, engine = "auto") {
   if (engine === "scrapr") {
     return SCRAPR_PLATFORM_SERVERS[platform] || null;
   }
-  if (engine === "medira") {
-    return MEDIRA_PLATFORM_SERVERS[platform] || null;
+  if (engine === "mori") {
+    return MORI_PLATFORM_SERVERS[platform] || null;
   }
-  return SCRAPR_PLATFORM_SERVERS[platform] || MEDIRA_PLATFORM_SERVERS[platform] || null;
+  return SCRAPR_PLATFORM_SERVERS[platform] || MORI_PLATFORM_SERVERS[platform] || null;
 }
 
-export const PLATFORM_SERVERS = MEDIRA_PLATFORM_SERVERS;
+export const PLATFORM_SERVERS = MORI_PLATFORM_SERVERS;
 
-// 5a. Engine 1: Medira Scraper Core
-export async function scrapeWithMedira(url, platform, serverPreference = "auto") {
+// 5a. Engine 1: Mori Scraper Core
+export async function scrapeWithMori(url, platform, serverPreference = "auto") {
   const scrapers = loadScraperEngine();
   let srv = serverPreference;
   if (srv === "1") srv = "server1";
@@ -1509,7 +1509,7 @@ export async function scrapeWithMedira(url, platform, serverPreference = "auto")
 
   return {
     platform,
-    engine: "medira",
+    engine: "mori",
     server: usedServer,
     ...result,
   };
@@ -1903,16 +1903,16 @@ export async function scrapeUrl(
 ) {
   const platform = detectPlatform(url);
   if (!platform) {
-    throw new Error("URL is not supported by Medira.");
+    throw new Error("URL is not supported by Mori.");
   }
 
   const engine = (enginePreference || "auto").toLowerCase();
-  const mediraInstalled = isMediraInstalled();
+  const moriInstalled = isMoriInstalled();
   const scraprInstalled = isScraprInstalled();
 
-  if (!mediraInstalled && !scraprInstalled) {
+  if (!moriInstalled && !scraprInstalled) {
     throw new Error(
-      "No scraper engine installed. Run 'medira' or use /engine to install.",
+      "No scraper engine installed. Run 'mori' or use /engine to install.",
     );
   }
 
@@ -1935,31 +1935,31 @@ export async function scrapeUrl(
   }
 
   // Engine 1 explicit
-  if (engine === "medira") {
-    if (!mediraInstalled) {
-      throw new Error("Medira engine is not installed. Install with /engine.");
+  if (engine === "mori") {
+    if (!moriInstalled) {
+      throw new Error("Mori engine is not installed. Install with /engine.");
     }
-    return scrapeWithMedira(url, platform, serverPreference);
+    return scrapeWithMori(url, platform, serverPreference);
   }
 
   // Auto mode: single engine fallback
-  if (!mediraInstalled && scraprInstalled) {
+  if (!moriInstalled && scraprInstalled) {
     return scrapeWithScrapr(url, platform, serverPreference);
   }
-  if (mediraInstalled && !scraprInstalled) {
-    return scrapeWithMedira(url, platform, serverPreference);
+  if (moriInstalled && !scraprInstalled) {
+    return scrapeWithMori(url, platform, serverPreference);
   }
 
-  // Both installed: Engine 1 (Medira) first -> fallback to Engine 2 (Scrapr)
+  // Both installed: Engine 1 (Mori) first -> fallback to Engine 2 (Scrapr)
   try {
-    return await scrapeWithMedira(url, platform, serverPreference);
-  } catch (mediraErr) {
+    return await scrapeWithMori(url, platform, serverPreference);
+  } catch (moriErr) {
     try {
       const scraprRes = await scrapeWithScrapr(url, platform, serverPreference);
-      scraprRes.fallbackFromMedira = true;
+      scraprRes.fallbackFromMori = true;
       return scraprRes;
     } catch (_) {
-      throw mediraErr;
+      throw moriErr;
     }
   }
 }
@@ -2314,7 +2314,7 @@ export async function resolveUrl(url, onStatus) {
 
 // 7. Filename Sanitizer
 export function sanitizeFilename(title, ext = "mp4") {
-  const decoded = decodeHtmlEntities(title || "Medira_Download");
+  const decoded = decodeHtmlEntities(title || "Mori_Download");
   const safe = decoded
     .replace(/[\\/:*?"<>|#%&{}\[\]@$^+=~`';,]/g, "")
     .replace(/\s+/g, "_")
@@ -2507,7 +2507,7 @@ export function ensureJpegBuffer(buf) {
     try {
       const tmpIn = path.join(
         os.tmpdir(),
-        `medira_convert_${Date.now()}_${Math.random().toString(36).slice(2)}.tmp`,
+        `mori_convert_${Date.now()}_${Math.random().toString(36).slice(2)}.tmp`,
       );
       const tmpOut = `${tmpIn}.jpg`;
       fs.writeFileSync(tmpIn, buf);
@@ -2530,7 +2530,7 @@ export function ensureJpegBuffer(buf) {
   try {
     const tmpIn = path.join(
       os.tmpdir(),
-      `medira_convert_${Date.now()}_${Math.random().toString(36).slice(2)}.tmp`,
+      `mori_convert_${Date.now()}_${Math.random().toString(36).slice(2)}.tmp`,
     );
     const tmpOut = `${tmpIn}.jpg`;
     fs.writeFileSync(tmpIn, buf);

@@ -1,4 +1,4 @@
-﻿// update.js — GitHub release check, in-app updater & about/share modals
+// update.js — GitHub release check, in-app updater & about/share modals
 import { translations, t } from "../i18n/index.js";
 import { CapacitorHttp, Share, showToast, Filesystem } from "../utils/index.js";
 import { showInfoModal } from "./modals.js";
@@ -132,7 +132,7 @@ async function downloadAndInstallApk(apkAsset, latest, btn) {
     window.Capacitor?.isNativePlatform?.() &&
     window.Capacitor?.getPlatform?.() === "android";
 
-  if (!isAndroid || !window.MediraMainBridge?.installApk || !Filesystem) {
+  if (!isAndroid || !window.MoriMainBridge?.installApk || !Filesystem) {
     openExternalUrl(apkAsset?.browser_download_url || REPO_URL);
     return;
   }
@@ -201,7 +201,7 @@ async function downloadAndInstallApk(apkAsset, latest, btn) {
       if (uriObj?.uri) apkUri = uriObj.uri;
     } catch (_) {}
 
-    window.MediraMainBridge.installApk(apkUri);
+    window.MoriMainBridge.installApk(apkUri);
   } catch (err) {
     console.error("In-app update download failed:", err);
     const failMsg = lang["toast-download-failed"] || "Download failed";
@@ -277,7 +277,7 @@ function showUpdateModal(data, latest, isManual = false) {
     </div>
   `;
 
-  const skipKey = `medira_skip_auto_update_v${latest}`;
+  const skipKey = `mori_skip_auto_update_v${latest}`;
   showInfoModal(title, msg, {
     showDontShow: !isManual,
     dontShowKey: skipKey,
@@ -340,12 +340,12 @@ export async function checkUpdate() {
 }
 
 export async function autoCheckUpdate() {
-  if (localStorage.getItem("medira_auto_update") === "false") return;
+  if (localStorage.getItem("mori_auto_update") === "false") return;
 
   try {
     const data = await fetchLatestRelease();
     const latest = (data?.tag_name || "").replace(/^v/i, "");
-    const skipKey = `medira_skip_auto_update_v${latest}`;
+    const skipKey = `mori_skip_auto_update_v${latest}`;
     if (localStorage.getItem(skipKey)) return;
 
     if (latest && isNewerVersion(latest, APP_VERSION)) {

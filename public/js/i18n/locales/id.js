@@ -1,5 +1,5 @@
 ﻿export default {
-  "about-text": "Medira adalah pengunduh media lokal yang cepat dan mendukung 18+ platform (TikTok, Instagram, YouTube, SoundCloud, Weibo, dll.) lengkap dengan History offline, Gallery, dan Tools. Dibuat oleh mengheang.<br><br>Catatan: Video berdurasi panjang (30+ menit, seperti YouTube atau Bilibili) bisa sangat lambat atau gagal/tidak sanggup diunduh karena keterbatasan __KEEP___KEEP_MEMEDIRA_UP___LO__ perangkat & HTTP single-request.",
+  "about-text": "Medira adalah pengunduh media lokal yang cepat dan mendukung 18+ platform (TikTok, Instagram, YouTube, SoundCloud, Weibo, dll.) lengkap dengan History offline, Gallery, dan Tools. Dibuat oleh mengheang.<br><br>Catatan: Video berdurasi panjang (30+ menit, seperti YouTube atau Bilibili) bisa sangat lambat atau gagal/tidak sanggup diunduh karena keterbatasan memori perangkat & HTTP single-request.",
   "anim-fast": "Cepat",
   "anim-normal": "Normal",
   "anim-off": "Mati",
@@ -111,7 +111,7 @@
     "Tempel link ke kotak Media link di Home (atau ikon Batch di dalamnya), lalu ketuk tombol kanan bawah untuk analisis.",
     "Pilih format yang diinginkan lalu ketuk Unduh. Pantau unduhan aktif dari menu kiri bawah → Downloads Bubble.",
     "Putar file tersimpan secara offline di History, atau buka Settings → Diagnostics untuk mengecek status server.",
-    "Peringatan: Video berdurasi panjang (30+ menit, seperti YouTube atau Bilibili) bisa sangat lama atau gagal karena batas __KEEP___KEEP_MEMEDIRA_UP___LO__ perangkat."
+    "Peringatan: Video berdurasi panjang (30+ menit, seperti YouTube atau Bilibili) bisa sangat lama atau gagal karena batas memori perangkat."
   ],
   "label-about": "Tentang Medira",
   "label-anim-speed": "Kecepatan Animasi",
@@ -501,7 +501,7 @@
   "toast-latency-failed": "Pemeriksaan latensi gagal. Sedang offline?",
   "toast-latency-result": "Latensi server: ${duration} ms (Online)",
   "toast-latency-testing": "Menguji latensi server...",
-  "toast-memory-error": "Kesalahan __KEEP___KEEP_MEMEDIRA_UP___LO__ saat konversi.",
+  "toast-memory-error": "Kesalahan memori saat konversi.",
   "toast-no-batch-urls": "Tidak ada URL valid yang ditemukan",
   "toast-no-link": "Tidak ada tautan di clipboard",
   "toast-pasted-share": "Tautan ditempel dari Share",
@@ -515,7 +515,7 @@
   "toast-share-not-supported": "Fitur berbagi tidak didukung di browser ini.",
   "toast-sound-off": "Suara selesai dinonaktifkan",
   "toast-sound-on": "Suara selesai diaktifkan",
-  "toast-storage-error": "Kesalahan penyimpanan: Pastikan __KEEP___KEEP_MEMEDIRA_UP___LO__ cukup.",
+  "toast-storage-error": "Kesalahan penyimpanan: Pastikan memori cukup.",
   "toast-wifi-needed": "Diperlukan koneksi Wi-Fi",
   "toast-wifi-off": "Hanya Wi-Fi dinonaktifkan",
   "toast-wifi-on": "Hanya Wi-Fi diaktifkan",
@@ -716,7 +716,7 @@
   "label-diag-errors": "Error terbaru",
   "label-diag-config": "Konfigurasi jaringan",
   "label-diag-bridge": "Bridge native",
-  "guide-warning-long": "Peringatan: Video berdurasi panjang (30+ menit, seperti YouTube atau Bilibili) bisa sangat lama atau gagal/tidak sanggup diunduh karena batas __KEEP___KEEP_MEMEDIRA_UP___LO__ & koneksi.",
+  "guide-warning-long": "Peringatan: Video berdurasi panjang (30+ menit, seperti YouTube atau Bilibili) bisa sangat lama atau gagal/tidak sanggup diunduh karena batas memori & koneksi.",
   "label-clean-filename": "Bersihkan Nama File",
   "toast-clean-filename-on": "Pembersihan nama file diaktifkan",
   "toast-clean-filename-off": "Pembersihan nama file dinonaktifkan",

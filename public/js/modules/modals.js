@@ -1,4 +1,4 @@
-﻿// modals.js — custom confirm & info modals
+// modals.js — custom confirm & info modals
 import { stopAllMedia } from "../utils/index.js";
 import { t } from "../i18n/index.js";
 // DOM refs (queried locally, same pattern as authManager)
@@ -99,9 +99,9 @@ infoOverlay?.addEventListener("click", (e) => {
 
 // Modal close handling (delegated to this module)
 export const hideModal = () => {
-  window._mediraIsModalOpen = false;
+  window._moriIsModalOpen = false;
   const fsPlayer = document.querySelector(
-    ".medira-player-container.medira-fullscreen",
+    ".mori-player-container.mori-fullscreen",
   );
   if (fsPlayer && typeof fsPlayer._exitFullscreen === "function") {
     fsPlayer._exitFullscreen();

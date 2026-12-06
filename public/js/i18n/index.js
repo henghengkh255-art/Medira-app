@@ -1,4 +1,4 @@
-﻿import en from "./locales/en.js";
+import en from "./locales/en.js";
 import ckb from "./locales/ckb.js";
 import id from "./locales/id.js";
 import ja from "./locales/ja.js";
@@ -76,10 +76,10 @@ export function detectSystemLanguage() {
  */
 export function getInitialLanguage() {
   try {
-    let lang = localStorage.getItem("medira_lang");
+    let lang = localStorage.getItem("mori_lang");
     if (!lang || !translations[lang]) {
       lang = detectSystemLanguage();
-      localStorage.setItem("medira_lang", lang);
+      localStorage.setItem("mori_lang", lang);
     }
     return lang;
   } catch {

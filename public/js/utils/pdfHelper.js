@@ -1,4 +1,4 @@
-﻿import { CapacitorHttp } from "../utils/index.js";
+import { CapacitorHttp } from "../utils/index.js";
 
 let pdfLibPromise = null;
 
@@ -20,7 +20,7 @@ export async function ensurePdfLib() {
 }
 
 /**
- * Converts an array of image URLs into a PDF Uint8Array using pdf-lib (already included in Medira).
+ * Converts an array of image URLs into a PDF Uint8Array using pdf-lib (already included in Mori).
  * @param {string[]} imageUrls - Array of image URLs to combine into PDF.
  * @returns {Promise<Uint8Array>} Raw PDF binary Uint8Array
  */

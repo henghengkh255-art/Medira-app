@@ -1,4 +1,4 @@
-﻿// Toast Notifications & Download Progress Toast UI
+// Toast Notifications & Download Progress Toast UI
 
 import { translations, t } from "../i18n/index.js";
 import { triggerHaptic } from "./device.js";
@@ -9,7 +9,7 @@ export function setUtilsState(state) {
 }
 
 export function autoClearInputBox() {
-  if (localStorage.getItem("medira_auto_clear_input") === "true") {
+  if (localStorage.getItem("mori_auto_clear_input") === "true") {
     const urlInput = document.getElementById("urlInput");
     const batchUrlInput = document.getElementById("batchUrlInput");
     const clearBtn = document.getElementById("clearBtn");
@@ -52,7 +52,7 @@ export async function showToast(message) {
     toastEl.classList.add("show");
   });
 
-  const durSec = parseInt(localStorage.getItem("medira_toast_dur") || "3", 10);
+  const durSec = parseInt(localStorage.getItem("mori_toast_dur") || "3", 10);
   const durMs = durSec * 1000;
   setTimeout(() => {
     toastEl.classList.remove("show");

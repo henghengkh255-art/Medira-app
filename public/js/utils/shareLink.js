@@ -1,4 +1,4 @@
-﻿// Pull a usable link out of Chinese cloud-drive share captions.
+// Pull a usable link out of Chinese cloud-drive share captions.
 
 const TRAILING_PUNCT = /[。，,；;）】、！？…」』)\]\}"']+$/u;
 const TEXT_PASSWORD =
@@ -49,7 +49,7 @@ function existingPassword(urlObject) {
 
 /**
  * Recognize a Chinese cloud-drive share caption.
- * Returns null when the text has no share URL Medira knows how to keep.
+ * Returns null when the text has no share URL Mori knows how to keep.
  * The returned url is safe to open: the public path is unchanged and the
  * extraction code is kept in the query (or in the 115 command path).
  * @param {string} text

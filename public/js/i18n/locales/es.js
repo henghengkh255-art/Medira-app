@@ -1,5 +1,5 @@
 ﻿export default {
-  "about-text": "Medira es un descargador multimedia local compatible con 18+ plataformas (TikTok, Instagram, YouTube, SoundCloud, Weibo, etc.) con Historial sin conexión, Galería y Herramientas. Hecho por mengheang.<br><br>Nota: los videos largos (30+ min, ej. YouTube o Bilibili) pueden ser muy lentos o fallar por límites de __KEEP___KEEP_MEMEDIRA_UP___LO__a y conexión.",
+  "about-text": "Medira es un descargador multimedia local compatible con 18+ plataformas (TikTok, Instagram, YouTube, SoundCloud, Weibo, etc.) con Historial sin conexión, Galería y Herramientas. Hecho por mengheang.<br><br>Nota: los videos largos (30+ min, ej. YouTube o Bilibili) pueden ser muy lentos o fallar por límites de memoria y conexión.",
   "anim-fast": "Rápida",
   "anim-normal": "Normal",
   "anim-off": "Sin animación",
@@ -111,7 +111,7 @@
     "Pégalo en el campo Media link en Inicio (o toca el icono de lote dentro) y pulsa el botón inferior derecho para analizar.",
     "Elige el formato y toca Descargar. Sigue el progreso desde el menú inferior izquierdo → Burbuja de descargas.",
     "Reproduce descargas sin conexión en Historial o revisa el estado del servidor en Ajustes → Diagnóstico.",
-    "Aviso: los videos largos (30+ minutos, ej. YouTube o Bilibili) pueden tardar mucho o fallar por límites de __KEEP___KEEP_MEMEDIRA_UP___LO__a del dispositivo."
+    "Aviso: los videos largos (30+ minutos, ej. YouTube o Bilibili) pueden tardar mucho o fallar por límites de memoria del dispositivo."
   ],
   "label-about": "Acerca de Medira",
   "label-anim-speed": "Velocidad de animación",
@@ -501,7 +501,7 @@
   "toast-latency-failed": "Error al comprobar la latencia. ¿Sin conexión?",
   "toast-latency-result": "Latencia del servidor: ${duration} ms (en línea)",
   "toast-latency-testing": "Comprobando la latencia del servidor...",
-  "toast-memory-error": "Error de __KEEP___KEEP_MEMEDIRA_UP___LO__a durante la conversión.",
+  "toast-memory-error": "Error de memoria durante la conversión.",
   "toast-no-batch-urls": "No se han encontrado URL válidas en el texto",
   "toast-no-link": "No hay ningún enlace en el portapapeles",
   "toast-pasted-share": "Enlace pegado desde Compartir",
@@ -716,7 +716,7 @@
   "label-diag-errors": "Errores recientes",
   "label-diag-config": "Configuración de red",
   "label-diag-bridge": "Puente nativo",
-  "guide-warning-long": "Aviso: los videos largos (30+ min, ej. YouTube o Bilibili) pueden tardar mucho o fallar por límites de __KEEP___KEEP_MEMEDIRA_UP___LO__a y conexión del dispositivo.",
+  "guide-warning-long": "Aviso: los videos largos (30+ min, ej. YouTube o Bilibili) pueden tardar mucho o fallar por límites de memoria y conexión del dispositivo.",
   "label-clean-filename": "Limpiar nombre de archivo",
   "toast-clean-filename-on": "Limpieza de nombre activada",
   "toast-clean-filename-off": "Limpieza de nombre desactivada",
