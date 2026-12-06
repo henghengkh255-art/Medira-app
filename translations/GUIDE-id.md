@@ -1,4 +1,4 @@
-# Panduan instalasi dan penggunaan Mori
+﻿# Panduan instalasi dan penggunaan Medira
 
 Bahasa lain: [English](../GUIDE.md) · [简体中文](GUIDE-zh-CN.md) · [Español](GUIDE-es.md)
 
@@ -6,50 +6,50 @@ Pembaruan dan info: [Saluran WhatsApp](https://whatsapp.com/channel/0029VbDXoqs6
 
 ## Download rilis
 
-Download file resmi dari [GitHub Releases](https://github.com/coflyn/Mori/releases) atau pasang lewat npm.
+Download file resmi dari [GitHub Releases](https://github.com/coflyn/Medira/releases) atau pasang lewat npm.
 
 | Platform | File | Cara pasang |
 | :--- | :--- | :--- |
-| Android | `Mori v{VERSION}.apk` | Install langsung |
-| iOS | `Mori v{VERSION}.ipa` | Sideload (AltStore, TrollStore, Scarlet) |
-| Desktop CLI | `@coflyn/mori` | `npx @coflyn/mori` atau `npm i -g @coflyn/mori` |
+| Android | `Medira v{VERSION}.apk` | Install langsung |
+| iOS | `Medira v{VERSION}.ipa` | Sideload (AltStore, TrollStore, Scarlet) |
+| Desktop CLI | `@coflyn/medira` | `npx @coflyn/medira` atau `npm i -g @coflyn/medira` |
 
 ## Instalasi Android
 
 ### Instalasi standar
-1. Download `Mori v{VERSION}.apk`.
+1. Download `Medira v{VERSION}.apk`.
 2. Buka file APK dan pilih Install.
 3. Berikan izin penyimpanan saat diminta.
 
 ### Peringatan Play Protect
-Mori didistribusikan di luar Google Play Store tanpa sertifikat komersial, jadi Play Protect mungkin memunculkan peringatan:
+Medira didistribusikan di luar Google Play Store tanpa sertifikat komersial, jadi Play Protect mungkin memunculkan peringatan:
 1. Pilih Detail Lainnya (More Details).
 2. Pilih Tetap Install (Install Anyway).
 3. Kamu bisa cek file APK di [VirusTotal](https://www.virustotal.com/) sebelum memasang.
 
 ## Desktop CLI
 
-Jalankan Mori langsung lewat terminal:
+Jalankan Medira langsung lewat terminal:
 
 ```bash
 # Langsung jalankan
-npx @coflyn/mori
+npx @coflyn/medira
 
 # Atau install global
-npm install -g @coflyn/mori
-mori
+npm install -g @coflyn/medira
+medira
 ```
 
 Lihat [dokumentasi CLI](../cli/README.md) untuk daftar perintah lengkap.
 
 ## Sideload iOS
 
-Pasang `Mori v{VERSION}.ipa` menggunakan salah satu alat ini:
+Pasang `Medira v{VERSION}.ipa` menggunakan salah satu alat ini:
 
 ### AltStore atau Sideloadly
 Bisa untuk semua versi iOS tanpa jailbreak. Memerlukan komputer untuk pemasangan awal.
 1. Pasang [AltStore](https://altstore.io/) atau [Sideloadly](https://sideloadly.io/) di komputer.
-2. Download `Mori v{VERSION}.ipa`.
+2. Download `Medira v{VERSION}.ipa`.
 3. Sambungkan iPhone lewat kabel USB dan pasang IPA memakai Apple ID.
 4. AltStore memperbarui sertifikat tiap 7 hari lewat Wi-Fi.
 
@@ -61,14 +61,14 @@ Untuk iOS 14.0 sampai 16.6.1 dan iOS 17.0.
 ### Scarlet atau Esign
 Pasang langsung di HP memakai sertifikat enterprise tanpa komputer.
 1. Buka Scarlet atau Esign di iPhone.
-2. Masukkan `Mori v{VERSION}.ipa` lalu pilih Sign & Install.
+2. Masukkan `Medira v{VERSION}.ipa` lalu pilih Sign & Install.
 
 ## Cara pakai
 
 1. Download cepat:
-   Salin link dari platform yang didukung, buka Mori, pilih Analisis, tentukan format, lalu pilih Download.
+   Salin link dari platform yang didukung, buka Medira, pilih Analisis, tentukan format, lalu pilih Download.
 2. Menu berbagi (Android):
-   Pilih opsi Bagikan (Share) di TikTok, Instagram, atau YouTube, lalu pilih Mori untuk mengunduh tanpa keluar aplikasi.
+   Pilih opsi Bagikan (Share) di TikTok, Instagram, atau YouTube, lalu pilih Medira untuk mengunduh tanpa keluar aplikasi.
 3. Mode batch:
    Tempel beberapa URL sekaligus (pisahkan dengan baris baru atau spasi) di kolom input.
 4. Playlist dan album:
@@ -80,7 +80,7 @@ Pasang langsung di HP memakai sertifikat enterprise tanpa komputer.
 
 ## Privasi
 
-Mori tidak memiliki iklan, analitik, atau pelacak latar belakang. Pemrosesan link dan penyimpanan file berjalan langsung di perangkat kamu. File rilis bisa diperiksa di [VirusTotal](https://www.virustotal.com/).
+Medira tidak memiliki iklan, analitik, atau pelacak latar belakang. Pemrosesan link dan penyimpanan file berjalan langsung di perangkat kamu. File rilis bisa diperiksa di [VirusTotal](https://www.virustotal.com/).
 
 ---
 

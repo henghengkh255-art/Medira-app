@@ -1,4 +1,4 @@
-package com.mori.downloader;
+﻿package com.mori.downloader;
 
 import android.app.NotificationChannel;
 import android.app.NotificationManager;
@@ -58,8 +58,8 @@ public class ShareActivity extends AppCompatActivity {
         } catch (Throwable ignored) {}
     }
 
-    private static final String TAG = "MoriShare";
-    private static final String CHANNEL_ID = "mori_download";
+    private static final String TAG = "MediraShare";
+    private static final String CHANNEL_ID = "medira_download";
     private static final int NOTIF_ID_BASE = 4000;
 
     private WebView webView;
@@ -155,9 +155,9 @@ public class ShareActivity extends AppCompatActivity {
         settings.setMediaPlaybackRequiresUserGesture(false);
 
         // Expose JavascriptInterface
-        MoriShareBridge shareBridge = new MoriShareBridge();
-        webView.addJavascriptInterface(shareBridge, "MoriShareBridge");
-        webView.addJavascriptInterface(shareBridge, "MoriMainBridge");
+        MediraShareBridge shareBridge = new MediraShareBridge();
+        webView.addJavascriptInterface(shareBridge, "MediraShareBridge");
+        webView.addJavascriptInterface(shareBridge, "MediraMainBridge");
 
         webView.setWebViewClient(new WebViewClient() {
             @Override
@@ -193,14 +193,14 @@ public class ShareActivity extends AppCompatActivity {
                 else if (l.startsWith("es")) defaultLang = "es";
             }
         } catch (Exception ignored) {}
-        String lang = prefs.getString("mori_lang", defaultLang);
-        String theme = prefs.getString("mori_theme", "dark");
-        String font = prefs.getString("mori_font", "display");
-        String preferServer = prefs.getString("mori_prefer_server", "ask");
-        String downloadPath = prefs.getString("mori_download_path", "Medira");
-        String autoFolder = prefs.getString("mori_auto_folder", "true");
-        String filenameTemplate = prefs.getString("mori_filename", "title");
-        String filenameCustom = prefs.getString("mori_filename_custom", "");
+        String lang = prefs.getString("medira_lang", defaultLang);
+        String theme = prefs.getString("medira_theme", "dark");
+        String font = prefs.getString("medira_font", "display");
+        String preferServer = prefs.getString("medira_prefer_server", "ask");
+        String downloadPath = prefs.getString("medira_download_path", "Medira");
+        String autoFolder = prefs.getString("medira_auto_folder", "true");
+        String filenameTemplate = prefs.getString("medira_filename", "title");
+        String filenameCustom = prefs.getString("medira_filename_custom", "");
 
         String escapedUrl = sharedUrl
                 .replace("\\", "\\\\")
@@ -212,18 +212,18 @@ public class ShareActivity extends AppCompatActivity {
                 .replace("'", "\\'")
                 .replace("\n", " ")
                 .replace("\r", "");
-        String js = "window.__MORI_SHARE_URL = '" + escapedUrl + "';" +
+        String js = "window.__MEDIRA_SHARE_URL = '" + escapedUrl + "';" +
                 "try { " +
-                "  localStorage.setItem('mori_lang', '" + lang + "');" +
-                "  localStorage.setItem('mori_theme', '" + theme + "');" +
-                "  localStorage.setItem('mori_font', '" + font + "');" +
-                "  localStorage.setItem('mori_prefer_server', '" + preferServer + "');" +
-                "  localStorage.setItem('mori_download_path', '" + downloadPath + "');" +
-                "  localStorage.setItem('mori_auto_folder', '" + autoFolder + "');" +
-                "  localStorage.setItem('mori_filename', '" + filenameTemplate + "');" +
-                "  localStorage.setItem('mori_filename_custom', '" + escapedCustom + "');" +
+                "  localStorage.setItem('medira_lang', '" + lang + "');" +
+                "  localStorage.setItem('medira_theme', '" + theme + "');" +
+                "  localStorage.setItem('medira_font', '" + font + "');" +
+                "  localStorage.setItem('medira_prefer_server', '" + preferServer + "');" +
+                "  localStorage.setItem('medira_download_path', '" + downloadPath + "');" +
+                "  localStorage.setItem('medira_auto_folder', '" + autoFolder + "');" +
+                "  localStorage.setItem('medira_filename', '" + filenameTemplate + "');" +
+                "  localStorage.setItem('medira_filename_custom', '" + escapedCustom + "');" +
                 "} catch(e) {};" +
-                "if (typeof window.onMoriConfigReady === 'function') window.onMoriConfigReady();";
+                "if (typeof window.onMediraConfigReady === 'function') window.onMediraConfigReady();";
         webView.evaluateJavascript(js, null);
     }
 
@@ -261,7 +261,7 @@ public class ShareActivity extends AppCompatActivity {
         nm.notify(NOTIF_ID_BASE + (notifCounter++), b.build());
     }
 
-    public class MoriShareBridge {
+    public class MediraShareBridge {
         @JavascriptInterface
         public String getEngineSecurityKey(String challenge) {
             try {
@@ -297,9 +297,9 @@ public class ShareActivity extends AppCompatActivity {
             executor.execute(() -> {
                 String result = httpRequest(optionsJson);
                 mainHandler.post(() -> {
-                    String js = "if (window.__moriShareCallbacks && window.__moriShareCallbacks['" + reqId + "']) { " +
-                                "  window.__moriShareCallbacks['" + reqId + "'](" + JSONObject.quote(result) + "); " +
-                                "  delete window.__moriShareCallbacks['" + reqId + "']; " +
+                    String js = "if (window.__mediraShareCallbacks && window.__mediraShareCallbacks['" + reqId + "']) { " +
+                                "  window.__mediraShareCallbacks['" + reqId + "'](" + JSONObject.quote(result) + "); " +
+                                "  delete window.__mediraShareCallbacks['" + reqId + "']; " +
                                 "}";
                     webView.evaluateJavascript(js, null);
                 });
@@ -308,7 +308,7 @@ public class ShareActivity extends AppCompatActivity {
 
         /**
          * Synchronous HTTP request bridge (mirrors CapacitorHttp API shape).
-         * Called from httpHelper.js via window.MoriShareBridge.
+         * Called from httpHelper.js via window.MediraShareBridge.
          * NOTE: Must be called off the main thread (Android enforces this).
          *
          * @param optionsJson JSON: { url, method, headers, data, params, responseType }
@@ -423,7 +423,7 @@ public class ShareActivity extends AppCompatActivity {
          *
          * @param url         Direct media URL
          * @param filename    Target filename (will be sanitized)
-         * @param folder      Subfolder under Downloads/ (e.g. "Mori/TikTok")
+         * @param folder      Subfolder under Downloads/ (e.g. "Medira/TikTok")
          * @param headersJson Extra headers JSON or empty string
          * @param title       Title shown in completion notification
          */
@@ -474,7 +474,7 @@ public class ShareActivity extends AppCompatActivity {
                         return;
                     }
 
-                    // Resolve custom target directory across storage (e.g. Movies/Mori, Music/Mori, Download/Mori, or custom)
+                    // Resolve custom target directory across storage (e.g. Movies/Medira, Music/Medira, Download/Medira, or custom)
                     boolean hasAllFiles = true;
                     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
                         hasAllFiles = Environment.isExternalStorageManager();
@@ -600,7 +600,7 @@ public class ShareActivity extends AppCompatActivity {
                     // Native SharedPreferences update for background history persistence
                     try {
                         SharedPreferences prefs = getSharedPreferences("CapacitorStorage", Context.MODE_PRIVATE);
-                        String existingListStr = prefs.getString("mori_pending_share_history_list", "[]");
+                        String existingListStr = prefs.getString("medira_pending_share_history_list", "[]");
                         org.json.JSONArray list;
                         try {
                             list = new org.json.JSONArray(existingListStr);
@@ -658,7 +658,7 @@ public class ShareActivity extends AppCompatActivity {
                             list.put(newItem);
                         }
 
-                        prefs.edit().putString("mori_pending_share_history_list", list.toString()).commit();
+                        prefs.edit().putString("medira_pending_share_history_list", list.toString()).commit();
                     } catch (Exception e) {
                         Log.e(TAG, "Native update pending history error: " + e.getMessage());
                     }
@@ -698,7 +698,7 @@ public class ShareActivity extends AppCompatActivity {
             try {
                 if (itemJson == null || itemJson.trim().isEmpty()) return;
                 SharedPreferences prefs = getSharedPreferences("CapacitorStorage", Context.MODE_PRIVATE);
-                String existingListStr = prefs.getString("mori_pending_share_history_list", "[]");
+                String existingListStr = prefs.getString("medira_pending_share_history_list", "[]");
                 org.json.JSONArray list;
                 try {
                     list = new org.json.JSONArray(existingListStr);
@@ -711,7 +711,7 @@ public class ShareActivity extends AppCompatActivity {
                 } catch (Exception e) {
                     list.put(itemJson);
                 }
-                prefs.edit().putString("mori_pending_share_history_list", list.toString()).commit();
+                prefs.edit().putString("medira_pending_share_history_list", list.toString()).commit();
             } catch (Exception e) {
                 Log.e(TAG, "savePendingHistory error: " + e.getMessage());
             }
@@ -721,7 +721,7 @@ public class ShareActivity extends AppCompatActivity {
         public String getPendingHistoryList() {
             try {
                 SharedPreferences prefs = getSharedPreferences("CapacitorStorage", Context.MODE_PRIVATE);
-                return prefs.getString("mori_pending_share_history_list", "[]");
+                return prefs.getString("medira_pending_share_history_list", "[]");
             } catch (Exception e) {
                 return "[]";
             }
@@ -731,7 +731,7 @@ public class ShareActivity extends AppCompatActivity {
         public void clearPendingHistoryList() {
             try {
                 SharedPreferences prefs = getSharedPreferences("CapacitorStorage", Context.MODE_PRIVATE);
-                prefs.edit().remove("mori_pending_share_history_list").commit();
+                prefs.edit().remove("medira_pending_share_history_list").commit();
             } catch (Exception ignored) {}
         }
 

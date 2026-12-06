@@ -1,4 +1,4 @@
-// linkResolver.js — Multi-source shortlink destination resolver
+﻿// linkResolver.js — Multi-source shortlink destination resolver
 import { scraperFetch } from "../../scrapers/httpHelper.js";
 
 const DEFAULT_UA =
@@ -32,7 +32,7 @@ class DomainCookieJar {
     try {
       const bridge =
         typeof window !== "undefined"
-          ? window.MoriMainBridge || window.MoriShareBridge
+          ? window.MediraMainBridge || window.MediraShareBridge
           : null;
       if (typeof bridge?.getCookiesForUrl === "function") {
         const raw = bridge.getCookiesForUrl(urlStr);

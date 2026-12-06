@@ -1,4 +1,4 @@
-name: Build Mobile Release (Android & iOS)
+﻿name: Build Mobile Release (Android & iOS)
 
 on:
   release:
@@ -59,7 +59,7 @@ jobs:
       - name: Upload Android Artifact
         uses: actions/upload-artifact@v7
         with:
-          name: Mori-Android-Release-APK
+          name: Medira-Android-Release-APK
           path: android/app/build/outputs/apk/release/*.apk
 
       - name: Upload Release Asset (Android)
@@ -91,16 +91,16 @@ jobs:
       - name: Build Unsigned iOS IPA
         run: |
           VERSION=$(node -p "require('./package.json').version")
-          xcodebuild -workspace ios/App/App.xcworkspace -scheme App -configuration Release -sdk iphoneos -archivePath build/Mori.xcarchive archive CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY=""
+          xcodebuild -workspace ios/App/App.xcworkspace -scheme App -configuration Release -sdk iphoneos -archivePath build/Medira.xcarchive archive CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY=""
           mkdir -p Payload
-          cp -r build/Mori.xcarchive/Products/Applications/App.app Payload/
+          cp -r build/Medira.xcarchive/Products/Applications/App.app Payload/
           mkdir -p dist-assets
-          zip -r "dist-assets/Mori-v${VERSION}-iOS-Unsigned.ipa" Payload
+          zip -r "dist-assets/Medira-v${VERSION}-iOS-Unsigned.ipa" Payload
 
       - name: Upload iOS Artifact
         uses: actions/upload-artifact@v7
         with:
-          name: Mori-iOS-Unsigned-IPA
+          name: Medira-iOS-Unsigned-IPA
           path: dist-assets/*.ipa
 
       - name: Upload Release Asset (iOS)

@@ -1,4 +1,4 @@
-import assert from "node:assert";
+﻿import assert from "node:assert";
 import fs from "node:fs";
 import path from "node:path";
 
@@ -13,13 +13,13 @@ const appearanceContent = fs.readFileSync(
 );
 assert.match(
   appearanceContent,
-  /localStorage\.getItem\("mori_text_size"\)\s*\|\|\s*"small"/,
-  "mori_text_size default in appearance.js must be 'small'"
+  /localStorage\.getItem\("medira_text_size"\)\s*\|\|\s*"small"/,
+  "medira_text_size default in appearance.js must be 'small'"
 );
 assert.match(
   appearanceContent,
-  /localStorage\.getItem\("mori_ui_corner"\)\s*\|\|\s*"sharp"/,
-  "mori_ui_corner default in appearance.js must be 'sharp'"
+  /localStorage\.getItem\("medira_ui_corner"\)\s*\|\|\s*"sharp"/,
+  "medira_ui_corner default in appearance.js must be 'sharp'"
 );
 
 // 2. Verify language.js defaults
@@ -29,23 +29,23 @@ const languageContent = fs.readFileSync(
 );
 assert.match(
   languageContent,
-  /storageKey === "mori_text_size"\s*\?\s*"small"/,
-  "setupCustomSelect mori_text_size default must be 'small'"
+  /storageKey === "medira_text_size"\s*\?\s*"small"/,
+  "setupCustomSelect medira_text_size default must be 'small'"
 );
 assert.match(
   languageContent,
-  /storageKey === "mori_ui_corner"\s*\?\s*"sharp"/,
-  "setupCustomSelect mori_ui_corner default must be 'sharp'"
+  /storageKey === "medira_ui_corner"\s*\?\s*"sharp"/,
+  "setupCustomSelect medira_ui_corner default must be 'sharp'"
 );
 assert.match(
   languageContent,
-  /localStorage\.getItem\("mori_text_size"\)\s*\|\|\s*"small"/,
-  "updateLanguageUI mori_text_size default must be 'small'"
+  /localStorage\.getItem\("medira_text_size"\)\s*\|\|\s*"small"/,
+  "updateLanguageUI medira_text_size default must be 'small'"
 );
 assert.match(
   languageContent,
-  /localStorage\.getItem\("mori_ui_corner"\)\s*\|\|\s*"sharp"/,
-  "updateLanguageUI mori_ui_corner default must be 'sharp'"
+  /localStorage\.getItem\("medira_ui_corner"\)\s*\|\|\s*"sharp"/,
+  "updateLanguageUI medira_ui_corner default must be 'sharp'"
 );
 
 // 3. Verify public/index.html elements
@@ -98,8 +98,8 @@ const storageContent = fs.readFileSync(
 );
 assert.match(
   storageContent,
-  /localStorage\.getItem\("mori_tools_auto_clean"\)\s*!==\s*"false"/,
-  "storage.js must check mori_tools_auto_clean default true"
+  /localStorage\.getItem\("medira_tools_auto_clean"\)\s*!==\s*"false"/,
+  "storage.js must check medira_tools_auto_clean default true"
 );
 assert.ok(
   storageContent.includes("clearToolsTempCache"),

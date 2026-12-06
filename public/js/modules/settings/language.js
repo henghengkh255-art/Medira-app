@@ -1,4 +1,4 @@
-// language.js — localization, dropdown select engine, navigation, reset, and support
+﻿// language.js — localization, dropdown select engine, navigation, reset, and support
 import { translations } from "../../i18n/index.js";
 import { showToast, previewSound, setUtilsState } from "../../utils/index.js";
 import { setUIState, renderHistory } from "../../ui.js";
@@ -34,35 +34,35 @@ export function setupCustomSelect(selectId, storageKey, textId, menuId) {
   if (!select || !text || !menu) return;
 
   const defaultFallback =
-    storageKey === "mori_prefer_server"
+    storageKey === "medira_prefer_server"
       ? "ask"
-      : storageKey === "mori_font"
+      : storageKey === "medira_font"
         ? "display"
-        : storageKey === "mori_anim_speed"
+        : storageKey === "medira_anim_speed"
           ? "normal"
-          : storageKey === "mori_text_size"
+          : storageKey === "medira_text_size"
             ? "small"
-            : storageKey === "mori_glassmorphism"
+            : storageKey === "medira_glassmorphism"
               ? "subtle"
-              : storageKey === "mori_ui_corner"
+              : storageKey === "medira_ui_corner"
                 ? "sharp"
-                : storageKey === "mori_sound_pack"
+                : storageKey === "medira_sound_pack"
                   ? "chime"
-                  : storageKey === "mori_concurrent"
+                  : storageKey === "medira_concurrent"
                     ? "1"
-                    : storageKey === "mori_overwrite"
+                    : storageKey === "medira_overwrite"
                       ? "rename"
-                      : storageKey === "mori_max_retry"
+                      : storageKey === "medira_max_retry"
                         ? "3"
-                        : storageKey === "mori_doh"
+                        : storageKey === "medira_doh"
                           ? "off"
-                          : storageKey === "mori_toast_dur"
+                          : storageKey === "medira_toast_dur"
                             ? "3"
-                            : storageKey === "mori_batch_format"
+                            : storageKey === "medira_batch_format"
                               ? "video"
-                              : storageKey === "mori_lock_scope"
+                              : storageKey === "medira_lock_scope"
                                 ? "both"
-                                : storageKey === "mori_lang"
+                                : storageKey === "medira_lang"
                                   ? currentLang
                                   : "default";
   const currentVal = localStorage.getItem(storageKey) || defaultFallback;
@@ -126,23 +126,23 @@ export function setupCustomSelect(selectId, storageKey, textId, menuId) {
       menu.classList.remove("open-up");
       select.closest(".settings-item")?.classList.remove("active-dropdown");
 
-      if (storageKey === "mori_accent") applyColorAccent();
-      if (storageKey === "mori_font") applyFont();
-      if (storageKey === "mori_lang") switchLanguage(val);
-      if (storageKey === "mori_anim_speed") applyAnimSpeed();
-      if (storageKey === "mori_text_size") applyTextSize();
-      if (storageKey === "mori_glassmorphism") applyGlassmorphism();
-      if (storageKey === "mori_ui_corner") applyUiCorner();
-      if (storageKey === "mori_sound_pack") previewSound(val);
+      if (storageKey === "medira_accent") applyColorAccent();
+      if (storageKey === "medira_font") applyFont();
+      if (storageKey === "medira_lang") switchLanguage(val);
+      if (storageKey === "medira_anim_speed") applyAnimSpeed();
+      if (storageKey === "medira_text_size") applyTextSize();
+      if (storageKey === "medira_glassmorphism") applyGlassmorphism();
+      if (storageKey === "medira_ui_corner") applyUiCorner();
+      if (storageKey === "medira_sound_pack") previewSound(val);
 
-      if (storageKey === "mori_filename") {
+      if (storageKey === "medira_filename") {
         const customFilenameBox = document.getElementById("customFilenameBox");
         const customFilenameInput = document.getElementById("customFilenameInput");
         if (val === "custom") {
           customFilenameBox?.classList.remove("hidden");
           if (customFilenameInput) {
             customFilenameInput.value =
-              localStorage.getItem("mori_filename_custom") ||
+              localStorage.getItem("medira_filename_custom") ||
               "{platform}_{date}_{num}";
             customFilenameInput.focus();
           }
@@ -162,7 +162,7 @@ export function setupCustomSelect(selectId, storageKey, textId, menuId) {
 export function updateCustomSelectsUI() {
   const lang = translations[currentLang] || translations.en;
 
-  const currentFilename = localStorage.getItem("mori_filename") || "title";
+  const currentFilename = localStorage.getItem("medira_filename") || "title";
   const filenameText = document.getElementById("filenameText");
   if (filenameText)
     filenameText.textContent =
@@ -174,31 +174,31 @@ export function updateCustomSelectsUI() {
     if (currentFilename === "custom") {
       customFilenameBox.classList.remove("hidden");
       customFilenameInput.value =
-        localStorage.getItem("mori_filename_custom") ||
+        localStorage.getItem("medira_filename_custom") ||
         "{platform}_{date}_{num}";
     } else {
       customFilenameBox.classList.add("hidden");
     }
   }
 
-  const currentUA = localStorage.getItem("mori_user_agent") || "default";
+  const currentUA = localStorage.getItem("medira_user_agent") || "default";
   const userAgentText = document.getElementById("userAgentText");
   if (userAgentText)
     userAgentText.textContent = lang[`ua-${currentUA}`] || currentUA;
 
-  const currentTimeout = localStorage.getItem("mori_request_timeout") || "30";
+  const currentTimeout = localStorage.getItem("medira_request_timeout") || "30";
   const requestTimeoutText = document.getElementById("requestTimeoutText");
   if (requestTimeoutText)
     requestTimeoutText.textContent =
       lang[`timeout-${currentTimeout}`] || `${currentTimeout}s`;
 
-  const currentServer = localStorage.getItem("mori_prefer_server") || "ask";
+  const currentServer = localStorage.getItem("medira_prefer_server") || "ask";
   const preferServerText = document.getElementById("preferServerText");
   if (preferServerText)
     preferServerText.textContent =
       lang[`server-${currentServer}`] || currentServer;
 
-  const currentFont = localStorage.getItem("mori_font") || "display";
+  const currentFont = localStorage.getItem("medira_font") || "display";
   const fontText = document.getElementById("fontText");
   if (fontText)
     fontText.textContent =
@@ -208,21 +208,21 @@ export function updateCustomSelectsUI() {
         : currentFont);
 
   const currentLimit =
-    localStorage.getItem("mori_history_limit") || "unlimited";
+    localStorage.getItem("medira_history_limit") || "unlimited";
   const historyLimitText = document.getElementById("historyLimitText");
   if (historyLimitText)
     historyLimitText.textContent =
       lang[`history-${currentLimit}`] || currentLimit;
 
   const currentClearDays =
-    localStorage.getItem("mori_auto_clear_days") || "off";
+    localStorage.getItem("medira_auto_clear_days") || "off";
   const autoClearDaysText = document.getElementById("autoClearDaysText");
   if (autoClearDaysText)
     autoClearDaysText.textContent =
       lang[`days-${currentClearDays}`] || currentClearDays;
 
   const currentCacheDays =
-    localStorage.getItem("mori_auto_clear_cache_days") || "off";
+    localStorage.getItem("medira_auto_clear_cache_days") || "off";
   const autoClearCacheDaysText = document.getElementById(
     "autoClearCacheDaysText",
   );
@@ -230,32 +230,32 @@ export function updateCustomSelectsUI() {
     autoClearCacheDaysText.textContent =
       lang[`days-${currentCacheDays}`] || currentCacheDays;
 
-  const currentLock = localStorage.getItem("mori_lock_type") || "none";
+  const currentLock = localStorage.getItem("medira_lock_type") || "none";
   const lockTypeText = document.getElementById("lockTypeText");
   if (lockTypeText)
     lockTypeText.textContent = lang[`lock-type-${currentLock}`] || currentLock;
 
-  const currentLockScope = localStorage.getItem("mori_lock_scope") || "both";
+  const currentLockScope = localStorage.getItem("medira_lock_scope") || "both";
   const lockScopeText = document.getElementById("lockScopeText");
   if (lockScopeText)
     lockScopeText.textContent =
       lang[`lock-scope-${currentLockScope}`] || currentLockScope;
 
   const currentBatchPhoto =
-    localStorage.getItem("mori_batch_photo_mode") || "all";
+    localStorage.getItem("medira_batch_photo_mode") || "all";
   const batchPhotoModeText = document.getElementById("batchPhotoModeText");
   if (batchPhotoModeText)
     batchPhotoModeText.textContent =
       lang[`batch-photo-${currentBatchPhoto}`] || currentBatchPhoto;
 
   const currentBatchFormat =
-    localStorage.getItem("mori_batch_format") || "video";
+    localStorage.getItem("medira_batch_format") || "video";
   const batchFormatText = document.getElementById("batchFormatText");
   if (batchFormatText)
     batchFormatText.textContent =
       lang[`batch-format-${currentBatchFormat}`] || currentBatchFormat;
 
-  const currentBackup = localStorage.getItem("mori_auto_backup") || "off";
+  const currentBackup = localStorage.getItem("medira_auto_backup") || "off";
   const autoBackupText = document.getElementById("autoBackupText");
   if (autoBackupText) {
     if (currentBackup === "off")
@@ -267,57 +267,57 @@ export function updateCustomSelectsUI() {
         lang["backup-monthly"] || "Monthly (30 Days)";
   }
 
-  const currentAnimSpeed = localStorage.getItem("mori_anim_speed") || "normal";
+  const currentAnimSpeed = localStorage.getItem("medira_anim_speed") || "normal";
   const animSpeedText = document.getElementById("animSpeedText");
   if (animSpeedText)
     animSpeedText.textContent =
       lang[`anim-${currentAnimSpeed}`] || currentAnimSpeed;
 
-  const currentTextSize = localStorage.getItem("mori_text_size") || "small";
+  const currentTextSize = localStorage.getItem("medira_text_size") || "small";
   const textSizeText = document.getElementById("textSizeText");
   if (textSizeText)
     textSizeText.textContent =
       lang[`text-${currentTextSize}`] || currentTextSize;
 
-  const currentConcurrent = localStorage.getItem("mori_concurrent") || "1";
+  const currentConcurrent = localStorage.getItem("medira_concurrent") || "1";
   const concurrentText = document.getElementById("concurrentText");
   if (concurrentText)
     concurrentText.textContent =
       lang[`concurrent-${currentConcurrent}`] || currentConcurrent;
 
-  const currentOverwrite = localStorage.getItem("mori_overwrite") || "rename";
+  const currentOverwrite = localStorage.getItem("medira_overwrite") || "rename";
   const overwriteText = document.getElementById("overwriteText");
   if (overwriteText)
     overwriteText.textContent =
       lang[`overwrite-${currentOverwrite}`] || currentOverwrite;
 
-  const currentMaxRetry = localStorage.getItem("mori_max_retry") || "3";
+  const currentMaxRetry = localStorage.getItem("medira_max_retry") || "3";
   const maxRetryText = document.getElementById("maxRetryText");
   if (maxRetryText)
     maxRetryText.textContent =
       lang[`retry-${currentMaxRetry}`] || `${currentMaxRetry} Attempts`;
 
-  const currentDoh = localStorage.getItem("mori_doh") || "off";
+  const currentDoh = localStorage.getItem("medira_doh") || "off";
   const dohText = document.getElementById("dohText");
   if (dohText) dohText.textContent = lang[`doh-${currentDoh}`] || currentDoh;
 
-  const currentToastDur = localStorage.getItem("mori_toast_dur") || "3";
+  const currentToastDur = localStorage.getItem("medira_toast_dur") || "3";
   const toastDurText = document.getElementById("toastDurText");
   if (toastDurText)
     toastDurText.textContent =
       lang[`toast-dur-${currentToastDur}`] || `${currentToastDur}s`;
 
-  const currentGlass = localStorage.getItem("mori_glassmorphism") || "subtle";
+  const currentGlass = localStorage.getItem("medira_glassmorphism") || "subtle";
   const glassText = document.getElementById("glassText");
   if (glassText)
     glassText.textContent = lang[`glass-${currentGlass}`] || currentGlass;
 
-  const currentCorner = localStorage.getItem("mori_ui_corner") || "sharp";
+  const currentCorner = localStorage.getItem("medira_ui_corner") || "sharp";
   const cornerText = document.getElementById("cornerText");
   if (cornerText)
     cornerText.textContent = lang[`corner-${currentCorner}`] || currentCorner;
 
-  const currentSoundPack = localStorage.getItem("mori_sound_pack") || "chime";
+  const currentSoundPack = localStorage.getItem("medira_sound_pack") || "chime";
   const soundPackText = document.getElementById("soundPackText");
   if (soundPackText)
     soundPackText.textContent =
@@ -383,15 +383,15 @@ export function updateGreeting() {}
 
 export function switchLanguage(lang) {
   setCurrentLang(lang);
-  localStorage.setItem("mori_lang", lang);
-  syncSettingToNative("mori_lang", lang);
+  localStorage.setItem("medira_lang", lang);
+  syncSettingToNative("medira_lang", lang);
   setUIState({ currentLang });
   setUtilsState({ currentLang });
   updateLanguageUI();
   updateGreeting();
   renderHistory(onHistoryItemClick, onHistoryDeleteClick);
   window.dispatchEvent(
-    new CustomEvent("mori_language_changed", { detail: { lang } }),
+    new CustomEvent("medira_language_changed", { detail: { lang } }),
   );
 
   let msg = "Language updated";
@@ -414,35 +414,35 @@ export function switchLanguage(lang) {
  */
 export function initLanguageAndNavigation() {
   // 1. Initialize Dropdowns
-  setupCustomSelect("languageSelect", "mori_lang", "currentLangDisplay", "languageMenu");
-  setupCustomSelect("filenameSelect", "mori_filename", "filenameText", "filenameMenu");
-  setupCustomSelect("fontSelect", "mori_font", "fontText", "fontMenu");
-  setupCustomSelect("historyLimitSelect", "mori_history_limit", "historyLimitText", "historyLimitMenu");
-  setupCustomSelect("autoClearDaysSelect", "mori_auto_clear_days", "autoClearDaysText", "autoClearDaysMenu");
-  setupCustomSelect("autoClearCacheDaysSelect", "mori_auto_clear_cache_days", "autoClearCacheDaysText", "autoClearCacheDaysMenu");
-  setupCustomSelect("preferServerSelect", "mori_prefer_server", "preferServerText", "preferServerMenu");
-  setupCustomSelect("batchPhotoModeSelect", "mori_batch_photo_mode", "batchPhotoModeText", "batchPhotoModeMenu");
-  setupCustomSelect("batchFormatSelect", "mori_batch_format", "batchFormatText", "batchFormatMenu");
-  setupCustomSelect("userAgentSelect", "mori_user_agent", "userAgentText", "userAgentMenu");
-  setupCustomSelect("requestTimeoutSelect", "mori_request_timeout", "requestTimeoutText", "requestTimeoutMenu");
-  setupCustomSelect("animSpeedSelect", "mori_anim_speed", "animSpeedText", "animSpeedMenu");
-  setupCustomSelect("textSizeSelect", "mori_text_size", "textSizeText", "textSizeMenu");
-  setupCustomSelect("glassSelect", "mori_glassmorphism", "glassText", "glassMenu");
-  setupCustomSelect("cornerSelect", "mori_ui_corner", "cornerText", "cornerMenu");
-  setupCustomSelect("soundPackSelect", "mori_sound_pack", "soundPackText", "soundPackMenu");
-  setupCustomSelect("concurrentSelect", "mori_concurrent", "concurrentText", "concurrentMenu");
-  setupCustomSelect("lockScopeSelect", "mori_lock_scope", "lockScopeText", "lockScopeMenu");
-  setupCustomSelect("overwriteSelect", "mori_overwrite", "overwriteText", "overwriteMenu");
-  setupCustomSelect("maxRetrySelect", "mori_max_retry", "maxRetryText", "maxRetryMenu");
-  setupCustomSelect("dohSelect", "mori_doh", "dohText", "dohMenu");
-  setupCustomSelect("toastDurSelect", "mori_toast_dur", "toastDurText", "toastDurMenu");
+  setupCustomSelect("languageSelect", "medira_lang", "currentLangDisplay", "languageMenu");
+  setupCustomSelect("filenameSelect", "medira_filename", "filenameText", "filenameMenu");
+  setupCustomSelect("fontSelect", "medira_font", "fontText", "fontMenu");
+  setupCustomSelect("historyLimitSelect", "medira_history_limit", "historyLimitText", "historyLimitMenu");
+  setupCustomSelect("autoClearDaysSelect", "medira_auto_clear_days", "autoClearDaysText", "autoClearDaysMenu");
+  setupCustomSelect("autoClearCacheDaysSelect", "medira_auto_clear_cache_days", "autoClearCacheDaysText", "autoClearCacheDaysMenu");
+  setupCustomSelect("preferServerSelect", "medira_prefer_server", "preferServerText", "preferServerMenu");
+  setupCustomSelect("batchPhotoModeSelect", "medira_batch_photo_mode", "batchPhotoModeText", "batchPhotoModeMenu");
+  setupCustomSelect("batchFormatSelect", "medira_batch_format", "batchFormatText", "batchFormatMenu");
+  setupCustomSelect("userAgentSelect", "medira_user_agent", "userAgentText", "userAgentMenu");
+  setupCustomSelect("requestTimeoutSelect", "medira_request_timeout", "requestTimeoutText", "requestTimeoutMenu");
+  setupCustomSelect("animSpeedSelect", "medira_anim_speed", "animSpeedText", "animSpeedMenu");
+  setupCustomSelect("textSizeSelect", "medira_text_size", "textSizeText", "textSizeMenu");
+  setupCustomSelect("glassSelect", "medira_glassmorphism", "glassText", "glassMenu");
+  setupCustomSelect("cornerSelect", "medira_ui_corner", "cornerText", "cornerMenu");
+  setupCustomSelect("soundPackSelect", "medira_sound_pack", "soundPackText", "soundPackMenu");
+  setupCustomSelect("concurrentSelect", "medira_concurrent", "concurrentText", "concurrentMenu");
+  setupCustomSelect("lockScopeSelect", "medira_lock_scope", "lockScopeText", "lockScopeMenu");
+  setupCustomSelect("overwriteSelect", "medira_overwrite", "overwriteText", "overwriteMenu");
+  setupCustomSelect("maxRetrySelect", "medira_max_retry", "maxRetryText", "maxRetryMenu");
+  setupCustomSelect("dohSelect", "medira_doh", "dohText", "dohMenu");
+  setupCustomSelect("toastDurSelect", "medira_toast_dur", "toastDurText", "toastDurMenu");
 
   const customFilenameInput = document.getElementById("customFilenameInput");
   if (customFilenameInput) {
     customFilenameInput.addEventListener("input", (e) => {
       const val = e.target.value.trim();
-      localStorage.setItem("mori_filename_custom", val);
-      syncSettingToNative("mori_filename_custom", val);
+      localStorage.setItem("medira_filename_custom", val);
+      syncSettingToNative("medira_filename_custom", val);
     });
   }
 
@@ -489,7 +489,7 @@ export function initLanguageAndNavigation() {
         lang["confirm-reset-settings"] ||
           "Reset all settings to their defaults? This will not delete your history or downloaded files.",
         () => {
-          const preserve = ["mori_history", "mori_dl_count", "mori_incognito"];
+          const preserve = ["medira_history", "medira_dl_count", "medira_incognito"];
           const preserved = {};
           preserve.forEach((k) => {
             const v = localStorage.getItem(k);
@@ -497,7 +497,7 @@ export function initLanguageAndNavigation() {
           });
           Object.keys(localStorage)
             .filter(
-              (k) => k.startsWith("mori_") && !k.startsWith("mori_counter_"),
+              (k) => k.startsWith("medira_") && !k.startsWith("medira_counter_"),
             )
             .forEach((k) => localStorage.removeItem(k));
           Object.entries(preserved).forEach(([k, v]) =>

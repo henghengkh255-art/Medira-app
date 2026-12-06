@@ -1,4 +1,4 @@
-/* Right-to-Left (RTL) Layout Overrides (Arabic, Kurdish, etc.) */
+﻿/* Right-to-Left (RTL) Layout Overrides (Arabic, Kurdish, etc.) */
 
 /* Arabic & Kurdish Language Support */
 [dir="rtl"] {
@@ -86,7 +86,7 @@
 }
 
 /* Home floating header, input, and FAB overrides */
-[dir="rtl"] .mori-input-label {
+[dir="rtl"] .medira-input-label {
   left: auto;
   right: 14px;
 }
@@ -112,34 +112,34 @@
   left: 12px !important;
 }
 
-[dir="rtl"] .mori-left-nav {
+[dir="rtl"] .medira-left-nav {
   left: auto;
   right: max(20px, calc((100% - 500px) / 2 + 20px));
   align-items: flex-end;
 }
 
-[dir="rtl"] .mori-fab-actions {
+[dir="rtl"] .medira-fab-actions {
   right: auto;
   left: max(20px, calc((100% - 500px) / 2 + 20px));
   align-items: center;
 }
 
-[dir="rtl"] body.has-unread-history .mori-top-bar button[data-i18n-aria="nav-history"]::after {
+[dir="rtl"] body.has-unread-history .medira-top-bar button[data-i18n-aria="nav-history"]::after {
   right: auto;
   left: 7px;
 }
 
-[dir="rtl"] .mori-page-back {
+[dir="rtl"] .medira-page-back {
   margin-left: 0;
   margin-right: -8px;
 }
 
-[dir="rtl"] .mori-title-back-right .mori-page-back {
+[dir="rtl"] .medira-title-back-right .medira-page-back {
   margin-right: 0;
   margin-left: -8px;
 }
 
-[dir="rtl"] .mori-page-back svg {
+[dir="rtl"] .medira-page-back svg {
   transform: rotate(180deg);
 }
 

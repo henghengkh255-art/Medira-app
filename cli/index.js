@@ -1,4 +1,4 @@
-#!/usr/bin/env node
+﻿#!/usr/bin/env node
 
 import fs from "fs";
 import os from "os";
@@ -19,11 +19,11 @@ import {
   getActiveScraperVersion,
   getActiveScraprVersion,
   checkForScraprOtaUpdate,
-  isMoriInstalled,
+  isMediraInstalled,
   isScraprInstalled,
-  downloadMoriEngine,
+  downloadMediraEngine,
   downloadScraprEngine,
-  uninstallMoriEngine,
+  uninstallMediraEngine,
   uninstallScraprEngine,
   RESOLVER_LINK_PLATFORMS,
   SHORTLINK_PLATFORMS,
@@ -39,7 +39,7 @@ import {
   deleteHistoryItems,
   readClipboard,
   getNonCollidingPath,
-  resetMori,
+  resetMedira,
   getStats,
   DEFAULT_DOWNLOAD_DIR,
   CONFIG_PATH,
@@ -48,8 +48,8 @@ import {
   compileImagesToPdf,
   CHROME_UA,
   loadScraprEngine,
-  fetchMoriEngineHistory,
-  downloadMoriEngineByCommit,
+  fetchMediraEngineHistory,
+  downloadMediraEngineByCommit,
   fetchScraprEngineVersions,
   downloadScraprEngineVersion,
 } from "./engine.js";
@@ -78,7 +78,7 @@ function isNewerVersion(latest, current) {
 
 async function checkCliUpdate() {
   try {
-    const res = await fetch("https://registry.npmjs.org/@coflyn/mori/latest", {
+    const res = await fetch("https://registry.npmjs.org/@coflyn/medira/latest", {
       signal: AbortSignal.timeout(2000),
       headers: { Accept: "application/json" },
     });
@@ -210,7 +210,7 @@ function formatStreamItem(d, i, allDownloads = []) {
   };
 }
 
-const MORI_BANNER = [
+const MEDIRA_BANNER = [
   "███╗   ███╗ ██████╗ ██████╗ ██╗",
   "████╗ ████║██╔═══██╗██╔══██╗██║",
   "██╔████╔██║██║   ██║██████╔╝██║",
@@ -220,7 +220,7 @@ const MORI_BANNER = [
 ];
 
 function renderBanner() {
-  return MORI_BANNER.map(
+  return MEDIRA_BANNER.map(
     (l) =>
       "  " +
       l
@@ -232,12 +232,12 @@ function renderBanner() {
 function printBanner(coreVer, scraprVer) {
   console.log("\n" + renderBanner() + "\n");
   const engines = [];
-  if (coreVer) engines.push(`mori v${coreVer}`);
+  if (coreVer) engines.push(`medira v${coreVer}`);
   if (scraprVer) engines.push(`scrapr v${scraprVer}`);
   const engineStr =
     engines.length > 0 ? engines.join(" • ") : "no engine installed";
   const brand =
-    pc.bold(pc.inverse(" MORI ")) +
+    pc.bold(pc.inverse(" MEDIRA ")) +
     " " +
     pc.bold(`v${APP_VERSION}`) +
     " " +
@@ -249,16 +249,16 @@ function printBanner(coreVer, scraprVer) {
 }
 
 async function ensureEnginesInstalled() {
-  const moriInstalled = isMoriInstalled();
+  const mediraInstalled = isMediraInstalled();
   const scraprInstalled = isScraprInstalled();
 
-  if (moriInstalled || scraprInstalled) {
+  if (mediraInstalled || scraprInstalled) {
     return true;
   }
 
   p.note(
-    `Welcome to Mori CLI!\n\n` +
-      `Mori is a lightweight CLI wrapper without pre-bundled scraper engines.\n` +
+    `Welcome to Medira CLI!\n\n` +
+      `Medira is a lightweight CLI wrapper without pre-bundled scraper engines.\n` +
       `Choose which engine(s) you would like to download to get started:`,
     pc.bold("First-Time Engine Setup"),
   );
@@ -268,7 +268,7 @@ async function ensureEnginesInstalled() {
     options: [
       {
         value: "both",
-        label: "Both (Mori Core + Scrapr) [Recommended]",
+        label: "Both (Medira Core + Scrapr) [Recommended]",
         hint: "All 27 platforms: social media, audio, file hosts & unshorteners",
       },
       {
@@ -277,8 +277,8 @@ async function ensureEnginesInstalled() {
         hint: "Stand-alone engine with file host resolvers (MediaFire, Sfile, GDrive, etc.)",
       },
       {
-        value: "mori",
-        label: "Mori Engine only (~80 KB)",
+        value: "medira",
+        label: "Medira Engine only (~80 KB)",
         hint: "Ultra lightweight core scrapers (TikTok, IG, YouTube, Spotify, X, etc.)",
       },
       {
@@ -295,14 +295,14 @@ async function ensureEnginesInstalled() {
     return false;
   }
 
-  if (choice === "both" || choice === "mori") {
+  if (choice === "both" || choice === "medira") {
     const s = p.spinner();
-    s.start(pc.dim("Installing Mori Core Engine (~80 KB)..."));
+    s.start(pc.dim("Installing Medira Core Engine (~80 KB)..."));
     try {
-      const res = await downloadMoriEngine();
-      s.stop(pc.bold(`✔ Mori Core Engine installed (v${res.version}).`));
+      const res = await downloadMediraEngine();
+      s.stop(pc.bold(`✔ Medira Core Engine installed (v${res.version}).`));
     } catch (err) {
-      s.stop(pc.bold(`✕ Failed to install Mori Engine: ${err.message}`));
+      s.stop(pc.bold(`✕ Failed to install Medira Engine: ${err.message}`));
     }
   }
 
@@ -324,22 +324,22 @@ async function ensureEnginesInstalled() {
     `${pc.bold("● Default engine set:")} ${pc.white(defEngine)} ${pc.dim("(change anytime with /engine)")}`,
   );
 
-  return isMoriInstalled() || isScraprInstalled();
+  return isMediraInstalled() || isScraprInstalled();
 }
 
 function printHelp() {
   console.log(`
 ${renderBanner()}
 
-${pc.bold(pc.inverse(" MORI CLI "))} ${pc.bold(`v${APP_VERSION}`)}
+${pc.bold(pc.inverse(" MEDIRA CLI "))} ${pc.bold(`v${APP_VERSION}`)}
 
 ${pc.bold("USAGE:")}
-  ${pc.white("mori")} ${pc.dim("[URL]")} ${pc.dim("[OPTIONS]")}
-  ${pc.white("npx @coflyn/mori")} ${pc.dim("[URL]")} ${pc.dim("[OPTIONS]")}
+  ${pc.white("medira")} ${pc.dim("[URL]")} ${pc.dim("[OPTIONS]")}
+  ${pc.white("npx @coflyn/medira")} ${pc.dim("[URL]")} ${pc.dim("[OPTIONS]")}
 
 ${pc.bold("OPTIONS:")}
-  ${pc.white("-o, --output <dir>")}             Destination folder (default: ${pc.dim("~/Downloads/Mori")})
-  ${pc.white("-e, --engine <auto|mori|scrapr>")}  Scraper engine choice (default: ${pc.dim("auto")})
+  ${pc.white("-o, --output <dir>")}             Destination folder (default: ${pc.dim("~/Downloads/Medira")})
+  ${pc.white("-e, --engine <auto|medira|scrapr>")}  Scraper engine choice (default: ${pc.dim("auto")})
   ${pc.white("-s, --server <1|2>")}              Choose scraper server (TikTok, IG, YouTube, X, Spotify)
   ${pc.white("-a, --audio")}                     Download audio-only stream (MP3/M4A)
   ${pc.white("-p, --pdf")}                       Compile photo album directly into a single PDF
@@ -359,19 +359,19 @@ ${pc.bold("SUPPORTED PLATFORMS (27 • DUAL-ENGINE):")}
 
 ${pc.bold("EXAMPLES:")}
   ${pc.dim("# Interactive")}
-  mori
+  medira
 
   # Download link directly from clipboard
-  mori --clip
+  medira --clip
 
   # Use Scrapr engine explicitly
-  mori https://www.mediafire.com/file/... -e scrapr
+  medira https://www.mediafire.com/file/... -e scrapr
 
   # Download audio-only (MP3)
-  mori https://soundcloud.com/... -a
+  medira https://soundcloud.com/... -a
 
   # Check OTA updates for both engines
-  mori --update
+  medira --update
 `);
 }
 
@@ -555,10 +555,10 @@ async function handleScrapeAndDownload(targetUrl, options) {
   const serverTag = media.server ? ` • ${media.server}` : "";
   const engineBadge =
     media.engine === "scrapr"
-      ? media.fallbackFromMori
+      ? media.fallbackFromMedira
         ? pc.yellow(`[Scrapr • Fallback${serverTag}]`)
         : pc.cyan(`[Scrapr Engine${serverTag}]`)
-      : pc.green(`[Mori Engine${serverTag}]`);
+      : pc.green(`[Medira Engine${serverTag}]`);
 
   // Direct Link / Resolver Platforms (catbox, pixeldrain, sfl.gl, mediafire, sfile, etc.)
   if (RESOLVER_LINK_PLATFORMS.has(media.platform)) {
@@ -1558,20 +1558,20 @@ async function handleSearchAndDownload(query, forcedType = null, options = {}) {
   return false;
 }
 
-async function handleRollbackMori() {
+async function handleRollbackMedira() {
   const s = p.spinner();
-  s.start(pc.dim("Fetching Mori Engine commit history from GitHub..."));
-  const history = await fetchMoriEngineHistory();
+  s.start(pc.dim("Fetching Medira Engine commit history from GitHub..."));
+  const history = await fetchMediraEngineHistory();
   s.stop(pc.dim("History fetched."));
 
   if (history.length === 0) {
-    p.log.warn("Could not fetch Mori Core commit history from GitHub.");
+    p.log.warn("Could not fetch Medira Core commit history from GitHub.");
     return false;
   }
 
   const currentVer = getActiveScraperVersion();
   const commitChoice = await p.select({
-    message: `Select Mori Core version / commit (Current: v${currentVer || "none"}):`,
+    message: `Select Medira Core version / commit (Current: v${currentVer || "none"}):`,
     options: [
       ...history.map((h, idx) => ({
         value: h.fullSha,
@@ -1585,12 +1585,12 @@ async function handleRollbackMori() {
   if (p.isCancel(commitChoice) || commitChoice === "cancel") return false;
 
   const dlSpin = p.spinner();
-  dlSpin.start(pc.dim("Downloading Mori Core bundle..."));
+  dlSpin.start(pc.dim("Downloading Medira Core bundle..."));
   try {
-    const res = await downloadMoriEngineByCommit(commitChoice, (msg) => {
+    const res = await downloadMediraEngineByCommit(commitChoice, (msg) => {
       dlSpin.message(pc.dim(msg));
     });
-    dlSpin.stop(pc.bold(`✔ Mori Core Engine installed (v${res.version}).`));
+    dlSpin.stop(pc.bold(`✔ Medira Core Engine installed (v${res.version}).`));
     return true;
   } catch (err) {
     dlSpin.stop(pc.bold(`✕ Installation failed: ${err.message}`));
@@ -1666,45 +1666,45 @@ async function main() {
     const core = getActiveScraperVersion();
     const scrapr = getActiveScraprVersion();
     const parts = [];
-    if (core) parts.push(`mori core v${core}`);
+    if (core) parts.push(`medira core v${core}`);
     if (scrapr) parts.push(`scrapr v${scrapr}`);
     const engStr = parts.length > 0 ? ` (${parts.join(" • ")})` : " (no engines installed)";
-    console.log(`Mori CLI v${APP_VERSION}${engStr}`);
+    console.log(`Medira CLI v${APP_VERSION}${engStr}`);
     process.exit(0);
   }
 
   // Handle manual OTA update flag
   if (values.update) {
-    const moriInst = isMoriInstalled();
+    const mediraInst = isMediraInstalled();
     const scraprInst = isScraprInstalled();
 
-    if (!moriInst && !scraprInst) {
-      p.log.warn("No scraper engines installed yet. Run 'mori' to set up engines.");
+    if (!mediraInst && !scraprInst) {
+      p.log.warn("No scraper engines installed yet. Run 'medira' to set up engines.");
       process.exit(0);
     }
 
     const s = p.spinner();
     s.start(pc.dim("Checking remote scraper updates..."));
     try {
-      const [moriRes, scraprRes] = await Promise.allSettled([
-        moriInst ? checkForOtaUpdate(true) : Promise.resolve({ notInstalled: true }),
+      const [mediraRes, scraprRes] = await Promise.allSettled([
+        mediraInst ? checkForOtaUpdate(true) : Promise.resolve({ notInstalled: true }),
         scraprInst ? checkForScraprOtaUpdate(true) : Promise.resolve({ notInstalled: true }),
       ]);
 
-      const moriUpdate = moriRes.status === "fulfilled" ? moriRes.value : null;
+      const mediraUpdate = mediraRes.status === "fulfilled" ? mediraRes.value : null;
       const scraprUpdate =
         scraprRes.status === "fulfilled" ? scraprRes.value : null;
 
       const lines = [];
-      if (moriUpdate?.updated) {
+      if (mediraUpdate?.updated) {
         lines.push(
-          pc.bold(`✔ Mori Core updated to v${moriUpdate.newVersion}`) +
-            (moriUpdate.changelog ? pc.dim(` — ${moriUpdate.changelog}`) : ""),
+          pc.bold(`✔ Medira Core updated to v${mediraUpdate.newVersion}`) +
+            (mediraUpdate.changelog ? pc.dim(` — ${mediraUpdate.changelog}`) : ""),
         );
-      } else if (moriInst && moriUpdate) {
+      } else if (mediraInst && mediraUpdate) {
         lines.push(
           pc.dim(
-            `Mori Core is up to date (v${moriUpdate.currentVersion || getActiveScraperVersion()}).`,
+            `Medira Core is up to date (v${mediraUpdate.currentVersion || getActiveScraperVersion()}).`,
           ),
         );
       }
@@ -1733,18 +1733,18 @@ async function main() {
   printBanner(coreVer, scraprVer);
 
   // Check if first-run engine setup is required
-  if (!isMoriInstalled() && !isScraprInstalled()) {
+  if (!isMediraInstalled() && !isScraprInstalled()) {
     await ensureEnginesInstalled();
   }
 
   // Background non-blocking silent OTA check (only for installed engines)
-  if (isMoriInstalled()) {
+  if (isMediraInstalled()) {
     checkForOtaUpdate(false)
       .then((ota) => {
         if (ota?.updated) {
           p.log.message(
             pc.dim(
-              `● New Mori Core patch installed in background: v${ota.newVersion}`,
+              `● New Medira Core patch installed in background: v${ota.newVersion}`,
             ),
           );
         }
@@ -1806,7 +1806,7 @@ async function main() {
       if (newVer) {
         p.log.message(
           pc.yellow(
-            `● Update available: v${APP_VERSION} → v${newVer} (run: npm i -g @coflyn/mori)`,
+            `● Update available: v${APP_VERSION} → v${newVer} (run: npm i -g @coflyn/medira)`,
           ),
         );
       }
@@ -1830,7 +1830,7 @@ async function main() {
     if (newVer) {
       p.log.message(
         pc.yellow(
-          `● Update available: v${APP_VERSION} → v${newVer} (run: npm i -g @coflyn/mori)`,
+          `● Update available: v${APP_VERSION} → v${newVer} (run: npm i -g @coflyn/medira)`,
         ),
       );
     }
@@ -1840,7 +1840,7 @@ async function main() {
     if (newVer) {
       p.note(
         `${pc.white("New version available:")} ${pc.dim(`v${APP_VERSION}`)} → ${pc.green(`v${newVer}`)}\n` +
-          `${pc.dim("Run:")} ${pc.cyan("npm i -g @coflyn/mori")} ${pc.dim("to update")}`,
+          `${pc.dim("Run:")} ${pc.cyan("npm i -g @coflyn/medira")} ${pc.dim("to update")}`,
         pc.yellow("Update Available"),
       );
     }
@@ -2274,7 +2274,7 @@ async function main() {
           }
 
           case "engine": {
-            const moriInst = isMoriInstalled();
+            const mediraInst = isMediraInstalled();
             const scraprInst = isScraprInstalled();
             const currentPref = getSavedConfig().defaultEngine || "auto";
 
@@ -2282,12 +2282,12 @@ async function main() {
               {
                 value: "auto",
                 label: "Auto (Recommended)",
-                hint: `Cascade engines • Mori: ${moriInst ? "v" + (getActiveScraperVersion() || "installed") : "missing"} • Scrapr: ${scraprInst ? "v" + (getActiveScraprVersion() || "installed") : "missing"}`,
+                hint: `Cascade engines • Medira: ${mediraInst ? "v" + (getActiveScraperVersion() || "installed") : "missing"} • Scrapr: ${scraprInst ? "v" + (getActiveScraprVersion() || "installed") : "missing"}`,
               },
               {
-                value: "mori",
-                label: "Mori Engine",
-                hint: `Core browser scrapers ~80 KB • ${moriInst ? "Installed (v" + (getActiveScraperVersion() || "1.0.0") + ")" : "Not installed"}`,
+                value: "medira",
+                label: "Medira Engine",
+                hint: `Core browser scrapers ~80 KB • ${mediraInst ? "Installed (v" + (getActiveScraperVersion() || "1.0.0") + ")" : "Not installed"}`,
               },
               {
                 value: "scrapr",
@@ -2296,11 +2296,11 @@ async function main() {
               },
             ];
 
-            if (!moriInst || !scraprInst) {
+            if (!mediraInst || !scraprInst) {
               options.push({
                 value: "install_missing",
                 label: "Install Missing Engine...",
-                hint: !moriInst && !scraprInst ? "Both missing" : !moriInst ? "Install Mori" : "Install Scrapr",
+                hint: !mediraInst && !scraprInst ? "Both missing" : !mediraInst ? "Install Medira" : "Install Scrapr",
               });
             }
 
@@ -2319,12 +2319,12 @@ async function main() {
             if (p.isCancel(choice)) break;
 
             if (choice === "install_missing") {
-              if (!moriInst) {
+              if (!mediraInst) {
                 const s = p.spinner();
-                s.start(pc.dim("Installing Mori Core Engine (~80 KB)..."));
+                s.start(pc.dim("Installing Medira Core Engine (~80 KB)..."));
                 try {
-                  const res = await downloadMoriEngine();
-                  s.stop(pc.bold(`✔ Mori Core Engine installed (v${res.version}).`));
+                  const res = await downloadMediraEngine();
+                  s.stop(pc.bold(`✔ Medira Core Engine installed (v${res.version}).`));
                 } catch (err) {
                   s.stop(pc.bold(`✕ Failed: ${err.message}`));
                 }
@@ -2347,9 +2347,9 @@ async function main() {
                 message: "Engine Management:",
                 options: [
                   {
-                    value: "reinstall_mori",
-                    label: "Reinstall Latest Mori Engine (~80 KB)",
-                    hint: moriInst ? "Re-fetch latest bundle" : "Install",
+                    value: "reinstall_medira",
+                    label: "Reinstall Latest Medira Engine (~80 KB)",
+                    hint: mediraInst ? "Re-fetch latest bundle" : "Install",
                   },
                   {
                     value: "reinstall_scrapr",
@@ -2357,8 +2357,8 @@ async function main() {
                     hint: scraprInst ? "Re-fetch latest bundle" : "Install",
                   },
                   {
-                    value: "version_mori",
-                    label: "Choose / Downgrade Mori Core Version...",
+                    value: "version_medira",
+                    label: "Choose / Downgrade Medira Core Version...",
                     hint: "Install specific commit from GitHub",
                   },
                   {
@@ -2366,12 +2366,12 @@ async function main() {
                     label: "Choose / Downgrade Scrapr Engine Version...",
                     hint: "Install specific release from NPM",
                   },
-                  ...(moriInst
+                  ...(mediraInst
                     ? [
                         {
-                          value: "uninstall_mori",
-                          label: "Uninstall Mori Engine",
-                          hint: "Delete ~/.mori/scrapers-bundle.js",
+                          value: "uninstall_medira",
+                          label: "Uninstall Medira Engine",
+                          hint: "Delete ~/.medira/scrapers-bundle.js",
                         },
                       ]
                     : []),
@@ -2380,7 +2380,7 @@ async function main() {
                         {
                           value: "uninstall_scrapr",
                           label: "Uninstall Scrapr Engine",
-                          hint: "Delete ~/.mori/scrapr/",
+                          hint: "Delete ~/.medira/scrapr/",
                         },
                       ]
                     : []),
@@ -2390,12 +2390,12 @@ async function main() {
 
               if (p.isCancel(mgmtChoice) || mgmtChoice === "cancel") break;
 
-              if (mgmtChoice === "reinstall_mori") {
+              if (mgmtChoice === "reinstall_medira") {
                 const s = p.spinner();
-                s.start(pc.dim("Downloading Mori Engine..."));
+                s.start(pc.dim("Downloading Medira Engine..."));
                 try {
-                  const res = await downloadMoriEngine();
-                  s.stop(pc.bold(`✔ Mori Engine installed (v${res.version}).`));
+                  const res = await downloadMediraEngine();
+                  s.stop(pc.bold(`✔ Medira Engine installed (v${res.version}).`));
                 } catch (err) {
                   s.stop(pc.bold(`✕ Failed: ${err.message}`));
                 }
@@ -2408,13 +2408,13 @@ async function main() {
                 } catch (err) {
                   s.stop(pc.bold(`✕ Failed: ${err.message}`));
                 }
-              } else if (mgmtChoice === "version_mori") {
-                await handleRollbackMori();
+              } else if (mgmtChoice === "version_medira") {
+                await handleRollbackMedira();
               } else if (mgmtChoice === "version_scrapr") {
                 await handleRollbackScrapr();
-              } else if (mgmtChoice === "uninstall_mori") {
-                uninstallMoriEngine();
-                p.log.message(pc.dim("✔ Mori Engine uninstalled."));
+              } else if (mgmtChoice === "uninstall_medira") {
+                uninstallMediraEngine();
+                p.log.message(pc.dim("✔ Medira Engine uninstalled."));
               } else if (mgmtChoice === "uninstall_scrapr") {
                 uninstallScraprEngine();
                 p.log.message(pc.dim("✔ Scrapr Engine uninstalled."));
@@ -2422,18 +2422,18 @@ async function main() {
               break;
             }
 
-            // If selected mori but not installed
-            if (choice === "mori" && !moriInst) {
+            // If selected medira but not installed
+            if (choice === "medira" && !mediraInst) {
               const confirmDl = await p.confirm({
-                message: "Mori Engine is not installed. Download now (~80 KB)?",
+                message: "Medira Engine is not installed. Download now (~80 KB)?",
                 initialValue: true,
               });
               if (!p.isCancel(confirmDl) && confirmDl) {
                 const s = p.spinner();
-                s.start(pc.dim("Downloading Mori Engine..."));
+                s.start(pc.dim("Downloading Medira Engine..."));
                 try {
-                  const res = await downloadMoriEngine();
-                  s.stop(pc.bold(`✔ Mori Engine installed (v${res.version}).`));
+                  const res = await downloadMediraEngine();
+                  s.stop(pc.bold(`✔ Medira Engine installed (v${res.version}).`));
                 } catch (err) {
                   s.stop(pc.bold(`✕ Failed: ${err.message}`));
                   break;
@@ -2477,8 +2477,8 @@ async function main() {
               message: "Select engine to rollback / choose version:",
               options: [
                 {
-                  value: "mori",
-                  label: "Mori Core Engine",
+                  value: "medira",
+                  label: "Medira Core Engine",
                   hint: `Current: v${getActiveScraperVersion() || "not installed"}`,
                 },
                 {
@@ -2492,8 +2492,8 @@ async function main() {
 
             if (p.isCancel(rbChoice) || rbChoice === "cancel") break;
 
-            if (rbChoice === "mori") {
-              await handleRollbackMori();
+            if (rbChoice === "medira") {
+              await handleRollbackMedira();
             } else if (rbChoice === "scrapr") {
               await handleRollbackScrapr();
             }
@@ -2650,7 +2650,7 @@ async function main() {
               `${pc.bold("Default Engine:")} ${pc.white(cfg.defaultEngine || "auto")}`,
               `${pc.bold("Default Server:")} ${pc.white(cfg.defaultServer || "auto")}`,
               `${pc.bold("CLI Version   :")} ${pc.white(`v${APP_VERSION}`)}`,
-              `${pc.bold("Mori Core Ver :")} ${pc.white(`v${getActiveScraperVersion()}`)}`,
+              `${pc.bold("Medira Core Ver :")} ${pc.white(`v${getActiveScraperVersion()}`)}`,
               `${pc.bold("Scrapr Ver    :")} ${pc.white(`v${getActiveScraprVersion()}`)}`,
               `${pc.bold("Config Path   :")} ${pc.dim(CONFIG_PATH)}`,
             ];
@@ -2723,14 +2723,14 @@ async function main() {
               pc.bold("Platform Breakdown:"),
               breakdown,
             ];
-            p.note(statLines.join("\n"), pc.dim("Mori Download Statistics"));
+            p.note(statLines.join("\n"), pc.dim("Medira Download Statistics"));
             break;
           }
 
           case "reset": {
             const confirm = await p.confirm({
               message:
-                "Reset Mori config, cached scrapers, and history to factory defaults?",
+                "Reset Medira config, cached scrapers, and history to factory defaults?",
               initialValue: false,
             });
             if (p.isCancel(confirm) || !confirm) {
@@ -2738,11 +2738,11 @@ async function main() {
               break;
             }
 
-            resetMori();
+            resetMedira();
             currentOutputDir = DEFAULT_DOWNLOAD_DIR;
             p.log.message(
               pc.bold(
-                "✔ Mori reset to default state (config, OTA cache, history cleared).",
+                "✔ Medira reset to default state (config, OTA cache, history cleared).",
               ),
             );
             break;
@@ -2754,8 +2754,8 @@ async function main() {
             s.start(pc.dim("Checking for updates..."));
             try {
               const cliVer = await checkCliUpdate();
-              const [moriRes, scraprRes] = await Promise.allSettled([
-                isMoriInstalled()
+              const [mediraRes, scraprRes] = await Promise.allSettled([
+                isMediraInstalled()
                   ? checkForOtaUpdate(true)
                   : Promise.resolve({ notInstalled: true }),
                 isScraprInstalled()
@@ -2768,7 +2768,7 @@ async function main() {
               if (cliVer) {
                 p.note(
                   `${pc.white("New CLI release:")} ${pc.dim(`v${APP_VERSION}`)} → ${pc.green(`v${cliVer}`)}\n` +
-                    `${pc.dim("Run:")} ${pc.cyan("npm i -g @coflyn/mori")}`,
+                    `${pc.dim("Run:")} ${pc.cyan("npm i -g @coflyn/medira")}`,
                   pc.yellow("CLI Update Available"),
                 );
               } else {
@@ -2777,26 +2777,26 @@ async function main() {
                 );
               }
 
-              const moriUpdate =
-                moriRes.status === "fulfilled" ? moriRes.value : null;
+              const mediraUpdate =
+                mediraRes.status === "fulfilled" ? mediraRes.value : null;
               const scraprUpdate =
                 scraprRes.status === "fulfilled" ? scraprRes.value : null;
 
-              if (moriUpdate?.notInstalled) {
+              if (mediraUpdate?.notInstalled) {
                 p.log.step(
-                  pc.dim("Mori Engine: Not installed (install with /engine)."),
+                  pc.dim("Medira Engine: Not installed (install with /engine)."),
                 );
-              } else if (moriUpdate?.updated) {
+              } else if (mediraUpdate?.updated) {
                 p.log.step(
-                  pc.bold(`✔ Mori Core updated to v${moriUpdate.newVersion}`) +
-                    (moriUpdate.changelog
-                      ? pc.dim(` — ${moriUpdate.changelog}`)
+                  pc.bold(`✔ Medira Core updated to v${mediraUpdate.newVersion}`) +
+                    (mediraUpdate.changelog
+                      ? pc.dim(` — ${mediraUpdate.changelog}`)
                       : ""),
                 );
-              } else if (moriUpdate) {
+              } else if (mediraUpdate) {
                 p.log.step(
                   pc.dim(
-                    `Mori Core is up to date (v${moriUpdate.currentVersion || getActiveScraperVersion()}).`,
+                    `Medira Core is up to date (v${mediraUpdate.currentVersion || getActiveScraperVersion()}).`,
                   ),
                 );
               }
@@ -2875,17 +2875,17 @@ async function main() {
               `${pc.bold("/platform")}      List all 40 supported media platforms`,
               `${pc.bold("/dir")}           View or set download directory (persistent)`,
               `${pc.bold("/open")}          Open download folder in file manager`,
-              `${pc.bold("/engine")}        Set default extraction engine (auto/mori/scrapr)`,
+              `${pc.bold("/engine")}        Set default extraction engine (auto/medira/scrapr)`,
               `${pc.bold("/server")}        Set default scraper server (auto/1/2)`,
               `${pc.bold("/history")}       Interactive download history & redownload picker`,
               `${pc.bold("/delete")}        Interactive bulk delete from disk & history (Space)`,
               `${pc.bold("/stats")}         View total downloads & storage statistics`,
-              `${pc.bold("/config")}        Show active Mori configuration`,
+              `${pc.bold("/config")}        Show active Medira configuration`,
               `${pc.bold("/update")}        Check and apply remote OTA scraper patches`,
               `${pc.bold("/rollback")}      Rollback or install specific engine versions`,
-              `${pc.bold("/reset")}         Factory reset Mori config, cache, & history`,
+              `${pc.bold("/reset")}         Factory reset Medira config, cache, & history`,
               `${pc.bold("/clear")}         Clear screen and reprint header`,
-              `${pc.bold("/exit, /q")}      Exit Mori CLI`,
+              `${pc.bold("/exit, /q")}      Exit Medira CLI`,
             ];
             p.note(cmds.join("\n"), pc.dim("Available Commands"));
             break;

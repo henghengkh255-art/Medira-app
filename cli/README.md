@@ -1,24 +1,24 @@
-<p align="center">
-  <h1 align="center">@coflyn/mori</h1>
+﻿<p align="center">
+  <h1 align="center">@coflyn/medira</h1>
   <p align="center"><strong>Universal Media Downloader CLI</strong></p>
   <p align="center"><em>Save anything, from anywhere. No watermarks. No tracking.</em></p>
   <p align="center"><strong>English</strong> · <a href="translations/README-zh-CN.md">简体中文</a> · <a href="translations/README-id.md">Bahasa Indonesia</a></p>
 </p>
 
 <p align="center">
-  <a href="https://www.npmjs.com/package/@coflyn/mori"><img src="https://img.shields.io/npm/v/@coflyn/mori?style=flat-square&color=blue" alt="NPM Version"></a>
-  <a href="https://www.npmjs.com/package/@coflyn/mori"><img src="https://img.shields.io/npm/dm/@coflyn/mori?style=flat-square&color=green" alt="NPM Downloads"></a>
-  <a href="https://github.com/coflyn/Mori"><img src="https://img.shields.io/badge/License-GPL--3.0-blue?style=flat-square" alt="License"></a>
-  <a href="https://github.com/coflyn/Mori"><img src="https://img.shields.io/badge/GitHub-coflyn%2FMori-black?style=flat-square&logo=github" alt="GitHub"></a>
+  <a href="https://www.npmjs.com/package/@coflyn/medira"><img src="https://img.shields.io/npm/v/@coflyn/medira?style=flat-square&color=blue" alt="NPM Version"></a>
+  <a href="https://www.npmjs.com/package/@coflyn/medira"><img src="https://img.shields.io/npm/dm/@coflyn/medira?style=flat-square&color=green" alt="NPM Downloads"></a>
+  <a href="https://github.com/coflyn/Medira"><img src="https://img.shields.io/badge/License-GPL--3.0-blue?style=flat-square" alt="License"></a>
+  <a href="https://github.com/coflyn/Medira"><img src="https://img.shields.io/badge/GitHub-coflyn%2FMedira-black?style=flat-square&logo=github" alt="GitHub"></a>
 </p>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/coflyn/Mori/main/assets/cli.webp" width="90%" alt="Mori CLI Preview">
+  <img src="https://raw.githubusercontent.com/coflyn/Medira/main/assets/cli.webp" width="90%" alt="Medira CLI Preview">
 </p>
 
 ---
 
-Command-line interface for **[Mori](https://github.com/coflyn/Mori)**. Download watermark-free videos, photos, audio, full playlists, and compile photo galleries into PDF files across 27 platforms directly from your terminal.
+Command-line interface for **[Medira](https://github.com/coflyn/Medira)**. Download watermark-free videos, photos, audio, full playlists, and compile photo galleries into PDF files across 27 platforms directly from your terminal.
 
 ## Quick Start
 
@@ -26,26 +26,26 @@ Run directly without global installation:
 
 ```bash
 # Interactive REPL mode
-npx @coflyn/mori
+npx @coflyn/medira
 
 # Download a link directly
-npx @coflyn/mori "https://www.tiktok.com/@user/video/123456789"
+npx @coflyn/medira "https://www.tiktok.com/@user/video/123456789"
 
 # Download audio only (MP3)
-npx @coflyn/mori "https://youtu.be/dQw4w9WgXcQ" -a
+npx @coflyn/medira "https://youtu.be/dQw4w9WgXcQ" -a
 
 # Download an entire playlist or album automatically
-npx @coflyn/mori "https://www.youtube.com/playlist?list=PLxxx" -y
+npx @coflyn/medira "https://www.youtube.com/playlist?list=PLxxx" -y
 
 # Compile photo carousel into a single PDF
-npx @coflyn/mori "https://www.instagram.com/p/C_abc123/" -p
+npx @coflyn/medira "https://www.instagram.com/p/C_abc123/" -p
 ```
 
 Or install globally:
 
 ```bash
-npm install -g @coflyn/mori
-mori
+npm install -g @coflyn/medira
+medira
 ```
 
 ---
@@ -67,12 +67,12 @@ mori
 
 ```text
 USAGE:
-  mori [URL] [OPTIONS]
-  npx @coflyn/mori [URL] [OPTIONS]
+  medira [URL] [OPTIONS]
+  npx @coflyn/medira [URL] [OPTIONS]
 
 OPTIONS:
-  -o, --output <dir>              Download directory (default: ~/Downloads/Mori)
-  -e, --engine <auto|mori|scrapr> Scraper engine selector (default: auto)
+  -o, --output <dir>              Download directory (default: ~/Downloads/Medira)
+  -e, --engine <auto|medira|scrapr> Scraper engine selector (default: auto)
   -s, --server <1|2>              Select server mirror (TikTok, IG, YouTube, X, Spotify)
   -a, --audio                     Download audio stream only (MP3/M4A)
   -p, --pdf                       Compile photo galleries into a single PDF document
@@ -88,7 +88,7 @@ OPTIONS:
 
 ## Interactive Shell & Slash Commands
 
-Running `mori` with no arguments starts the interactive prompt. Type a URL or title to start, or use `/` commands:
+Running `medira` with no arguments starts the interactive prompt. Type a URL or title to start, or use `/` commands:
 
 | Command | Aliases | Description |
 | :--- | :--- | :--- |
@@ -99,10 +99,10 @@ Running `mori` with no arguments starts the interactive prompt. Type a URL or ti
 | `/play [num]` | — | Open downloaded file in your default system media player |
 | `/history [num]` | — | View history, re-download an item, or clear (`/history clear`) |
 | `/delete` | `/del`, `/rm` | Interactive multiselect deletion (remove from history or delete from disk) |
-| `/open` | — | Open Mori download folder in Finder or File Explorer |
+| `/open` | — | Open Medira download folder in Finder or File Explorer |
 | `/dir [path]` | — | View or change default download directory |
 | `/server` | — | Change default scraper server mirror |
-| `/engine` | — | Switch between Mori Engine, Scrapr Engine, or Auto mode |
+| `/engine` | — | Switch between Medira Engine, Scrapr Engine, or Auto mode |
 | `/rollback` | — | Revert scraper engine to an earlier commit or release |
 | `/info [url]` | `/inspect` | Print stream details without downloading |
 | `/retry` | `/again` | Re-run last processed download |
@@ -111,7 +111,7 @@ Running `mori` with no arguments starts the interactive prompt. Type a URL or ti
 | `/platforms` | `/platform` | List all 27 supported platforms |
 | `/config` | — | Print active configuration, directory paths, and versions |
 | `/update` | `/u` | Check for npm CLI updates and OTA scraper patches from GitHub |
-| `/reset` | — | Reset Mori configuration and history to defaults |
+| `/reset` | — | Reset Medira configuration and history to defaults |
 | `/clear` | `/cls` | Clear terminal screen |
 | `/help` | `/?` | Display commands reference |
 | `/exit` | `/quit`, `/q` | Exit CLI |
@@ -120,14 +120,14 @@ Running `mori` with no arguments starts the interactive prompt. Type a URL or ti
 
 ## Technical Details
 
-- **Dual-Engine Architecture**: Mori uses an internal core scraper bundle and can fall back to the standalone Scrapr engine when upstream sites change their layouts.
+- **Dual-Engine Architecture**: Medira uses an internal core scraper bundle and can fall back to the standalone Scrapr engine when upstream sites change their layouts.
 - **OTA Patching**: Scraper logic can update via GitHub commits without waiting for a new npm release. Run `/update` or `/rollback` to manage versions.
 - **Playlist & Album Queue**: Pasting a YouTube playlist, Spotify album, or Apple Music collection shows track numbers and titles, letting you download everything sequentially or pick individual tracks.
-- **Local Storage**: Configuration and history stay on your machine in `~/.mori`. No analytics or telemetry.
+- **Local Storage**: Configuration and history stay on your machine in `~/.medira`. No analytics or telemetry.
 
 ---
 
 ## License
 
-Licensed under the [GNU General Public License v3.0](https://github.com/coflyn/Mori/blob/main/LICENSE).  
-Part of the **[Mori](https://github.com/coflyn/Mori)** project.
+Licensed under the [GNU General Public License v3.0](https://github.com/coflyn/Medira/blob/main/LICENSE).  
+Part of the **[Medira](https://github.com/coflyn/Medira)** project.

@@ -22,13 +22,13 @@ import { handlePostDownload } from "../downloader/postProcess.js";
 import { downloadBubble } from "./downloadBubble.js";
 
 export function cancelCurrentDownload() {
-  window._moriDownloadCancelled = true;
+  window._mediraDownloadCancelled = true;
   // Dispatch event so history spinner can be cleared
-  window.dispatchEvent(new CustomEvent("mori_download_cancelled"));
+  window.dispatchEvent(new CustomEvent("medira_download_cancelled"));
 }
 
 // Expose globally so cancellation can be called from anywhere
-window._moriCancelDownload = cancelCurrentDownload;
+window._mediraCancelDownload = cancelCurrentDownload;
 
 function handleCancelCleanup(btn, originalContent, progressContainer) {
   if (btn) {
@@ -80,10 +80,10 @@ export async function startNativeDownload(
     return { success: true, skipped: true };
   }
 
-  if (localStorage.getItem("mori_skip_duplicate") === "true") {
+  if (localStorage.getItem("medira_skip_duplicate") === "true") {
     try {
       const targetCheck = (sourceUrl || url).trim().replace(/\/+$/, "");
-      const hist = JSON.parse(localStorage.getItem("mori_history") || "[]");
+      const hist = JSON.parse(localStorage.getItem("medira_history") || "[]");
       const dup = Array.isArray(hist)
         ? hist.find(
             (h) =>
@@ -158,16 +158,16 @@ export async function startNativeDownload(
   }
 
   if (resetCancelFlag) {
-    window._moriDownloadCancelled = false;
+    window._mediraDownloadCancelled = false;
   }
   // If batch already cancelled, bail immediately
-  if (window._moriDownloadCancelled) {
+  if (window._mediraDownloadCancelled) {
     return { success: false, error: "Cancelled" };
   }
 
-  window._moriActiveDownloadUrl = sourceUrl || url;
+  window._mediraActiveDownloadUrl = sourceUrl || url;
   window.dispatchEvent(
-    new CustomEvent("mori_download_started", {
+    new CustomEvent("medira_download_started", {
       detail: { url: sourceUrl || url },
     }),
   );
@@ -222,19 +222,19 @@ export async function startNativeDownload(
     return "Media";
   })();
 
-  if (window._moriActiveSimInterval) {
-    clearInterval(window._moriActiveSimInterval);
-    window._moriActiveSimInterval = null;
+  if (window._mediraActiveSimInterval) {
+    clearInterval(window._mediraActiveSimInterval);
+    window._mediraActiveSimInterval = null;
   }
 
-  window._moriActiveDownloadsCount =
-    (window._moriActiveDownloadsCount || 0) + 1;
+  window._mediraActiveDownloadsCount =
+    (window._mediraActiveDownloadsCount || 0) + 1;
 
-  const hideProgress = localStorage.getItem("mori_hide_progress") === "true";
+  const hideProgress = localStorage.getItem("medira_hide_progress") === "true";
   const isMultiDownload =
-    window._moriPlaylistDownloading || window._moriActiveDownloadsCount > 1;
+    window._mediraPlaylistDownloading || window._mediraActiveDownloadsCount > 1;
 
-  let effectiveTitle = title || "Mori Media";
+  let effectiveTitle = title || "Medira Media";
   const dlId = `dl_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`;
   let itemCancelled = false;
   let progressListener = null;
@@ -244,7 +244,7 @@ export async function startNativeDownload(
     itemCancelled = true;
     handleCancelCleanup(btn, originalContent, progressContainer);
   };
-  window.addEventListener("mori_download_cancelled", onGlobalCancel, {
+  window.addEventListener("medira_download_cancelled", onGlobalCancel, {
     once: true,
   });
 
@@ -271,20 +271,20 @@ export async function startNativeDownload(
     }
 
     if (
-      window.MoriMainBridge?.updateDownloadProgress &&
-      !window._moriDownloadCancelled &&
+      window.MediraMainBridge?.updateDownloadProgress &&
+      !window._mediraDownloadCancelled &&
       !itemCancelled
     ) {
       const now = Date.now();
       if (currentProgressVal >= 100 || now - lastNotifUpdate >= 600) {
         lastNotifUpdate = now;
         try {
-          const activeCount = window._moriActiveDownloadsCount || 1;
+          const activeCount = window._mediraActiveDownloadsCount || 1;
           const notifTitle =
             activeCount > 1
               ? `${effectiveTitle} (${activeCount})`
               : effectiveTitle;
-          window.MoriMainBridge.updateDownloadProgress(
+          window.MediraMainBridge.updateDownloadProgress(
             notifTitle,
             currentProgressVal > 0 ? currentProgressVal : -1,
             statusText || `${currentProgressVal}%`,
@@ -322,9 +322,9 @@ export async function startNativeDownload(
 
     // Acquire Wake Lock & Start Native Foreground Service
     requestWakeLock();
-    if (window.MoriMainBridge?.startDownloadService) {
+    if (window.MediraMainBridge?.startDownloadService) {
       try {
-        window.MoriMainBridge.startDownloadService(
+        window.MediraMainBridge.startDownloadService(
           `Downloading ${platformLabel} ${type || ""}`,
         );
       } catch (e) {
@@ -353,7 +353,7 @@ export async function startNativeDownload(
 
     const onRealProgress = (progress) => {
       if (!progress) return;
-      if (window._moriDownloadCancelled || itemCancelled) return;
+      if (window._mediraDownloadCancelled || itemCancelled) return;
       if (progress.url && progress.url !== progressUrl) return;
       const bytes = Number(progress.bytes ?? progress.bytesWritten ?? 0);
       const contentLength = Number(progress.contentLength ?? 0);
@@ -432,12 +432,12 @@ export async function startNativeDownload(
     );
 
     const isAudio = /mp3|audio|128k|48k|m4a|wav|flac/i.test(type);
-    const rawVideoFolder = (localStorage.getItem("mori_download_path") || "").trim();
-    const rawMusicFolder = (localStorage.getItem("mori_music_path") || "").trim();
+    const rawVideoFolder = (localStorage.getItem("medira_download_path") || "").trim();
+    const rawMusicFolder = (localStorage.getItem("medira_music_path") || "").trim();
 
     const isAndroid = window.Capacitor?.getPlatform?.() === "android";
-    const hasAllFiles = isAndroid && window.MoriMainBridge?.hasAllFilesPermission
-      ? window.MoriMainBridge.hasAllFilesPermission()
+    const hasAllFiles = isAndroid && window.MediraMainBridge?.hasAllFilesPermission
+      ? window.MediraMainBridge.hasAllFilesPermission()
       : true;
 
     const defaultVideoFolder = "Download/Medira";
@@ -468,7 +468,7 @@ export async function startNativeDownload(
     let fullPath = targetFolder;
 
     // Auto-Categorize Subfolder per Platform
-    if (localStorage.getItem("mori_auto_folder") !== "false") {
+    if (localStorage.getItem("medira_auto_folder") !== "false") {
       const platformFolder = detectPlatformFolder(sourceUrl, url);
       fullPath = `${fullPath}/${platformFolder}`;
     }
@@ -505,7 +505,7 @@ export async function startNativeDownload(
     }
 
     const checkCancelled = () =>
-      Boolean(window._moriDownloadCancelled || itemCancelled);
+      Boolean(window._mediraDownloadCancelled || itemCancelled);
 
     if (checkCancelled()) {
       downloadBubble.cancelDownload(dlId);
@@ -560,9 +560,9 @@ export async function startNativeDownload(
       return { success: false, error: "Cancelled" };
     }
 
-    if (window._moriActiveSimInterval) {
-      clearInterval(window._moriActiveSimInterval);
-      window._moriActiveSimInterval = null;
+    if (window._mediraActiveSimInterval) {
+      clearInterval(window._mediraActiveSimInterval);
+      window._mediraActiveSimInterval = null;
     }
 
     updateProgress(100, t("status-saved"));
@@ -595,9 +595,9 @@ export async function startNativeDownload(
     return postRes;
   } catch (err) {
     console.error("Download failed", err);
-    if (window._moriActiveSimInterval) {
-      clearInterval(window._moriActiveSimInterval);
-      window._moriActiveSimInterval = null;
+    if (window._mediraActiveSimInterval) {
+      clearInterval(window._mediraActiveSimInterval);
+      window._mediraActiveSimInterval = null;
     }
 
     let errorMsg = err?.message || "Download failed";
@@ -615,12 +615,12 @@ export async function startNativeDownload(
 
     // Trigger System Tray Notification when download fails
     if (
-      !window._moriPlaylistDownloading &&
-      localStorage.getItem("mori_notifications") !== "false" &&
-      window.MoriMainBridge?.showFailedNotification
+      !window._mediraPlaylistDownloading &&
+      localStorage.getItem("medira_notifications") !== "false" &&
+      window.MediraMainBridge?.showFailedNotification
     ) {
       try {
-        window.MoriMainBridge.showFailedNotification(
+        window.MediraMainBridge.showFailedNotification(
           effectiveTitle || "Media",
           errorMsg,
         );
@@ -631,7 +631,7 @@ export async function startNativeDownload(
       btn.disabled = false;
       const b = btn.querySelector(".dl-badge");
       if (b) {
-        if (window._moriPlaylistDownloading) {
+        if (window._mediraPlaylistDownloading) {
           b.textContent = t("status-failed");
           b.style.backgroundColor = "var(--color-danger, #ef4444)";
           b.style.color = "#ffffff";
@@ -643,7 +643,7 @@ export async function startNativeDownload(
         btn.innerHTML = originalContent;
       }
     }
-    if (!window._moriPlaylistDownloading && progressContainer) {
+    if (!window._mediraPlaylistDownloading && progressContainer) {
       progressContainer.classList.add("hidden");
     }
 
@@ -652,29 +652,29 @@ export async function startNativeDownload(
       error: errorMsg,
     };
   } finally {
-    window._moriActiveDownloadsCount = Math.max(
+    window._mediraActiveDownloadsCount = Math.max(
       0,
-      (window._moriActiveDownloadsCount || 1) - 1,
+      (window._mediraActiveDownloadsCount || 1) - 1,
     );
-    window._moriActiveDownloadUrl = null;
-    window.dispatchEvent(new CustomEvent("mori_download_ended"));
-    if (!window._moriPlaylistDownloading && window._moriActiveDownloadsCount === 0) {
+    window._mediraActiveDownloadUrl = null;
+    window.dispatchEvent(new CustomEvent("medira_download_ended"));
+    if (!window._mediraPlaylistDownloading && window._mediraActiveDownloadsCount === 0) {
       releaseWakeLock();
-      if (window.MoriMainBridge?.stopDownloadService) {
+      if (window.MediraMainBridge?.stopDownloadService) {
         try {
-          window.MoriMainBridge.stopDownloadService();
+          window.MediraMainBridge.stopDownloadService();
         } catch (_) {}
       }
     }
-    if (window._moriActiveSimInterval) {
-      clearInterval(window._moriActiveSimInterval);
-      window._moriActiveSimInterval = null;
+    if (window._mediraActiveSimInterval) {
+      clearInterval(window._mediraActiveSimInterval);
+      window._mediraActiveSimInterval = null;
     }
     if (progressListener) {
       try {
         await progressListener.remove?.();
       } catch (_) {}
     }
-    window.removeEventListener("mori_download_cancelled", onGlobalCancel);
+    window.removeEventListener("medira_download_cancelled", onGlobalCancel);
   }
 }

@@ -1,4 +1,4 @@
-// app.js — entry point: boot, guide, nav, hardware back
+﻿// app.js — entry point: boot, guide, nav, hardware back
 import { translations } from "./i18n/index.js";
 import {
   triggerHaptic,
@@ -115,7 +115,7 @@ if (appVersionVal) appVersionVal.textContent = " " + APP_VERSION;
 
 // Run guide check on startup
 function initUserGuide() {
-  const isHidden = localStorage.getItem("mori_hide_guide") === "true";
+  const isHidden = localStorage.getItem("medira_hide_guide") === "true";
   if (!isHidden) {
     guideOverlay?.classList.remove("hidden");
   }
@@ -123,14 +123,14 @@ function initUserGuide() {
 
 closeGuideBtn?.addEventListener("click", () => {
   if (hideGuideCheckbox?.checked) {
-    localStorage.setItem("mori_hide_guide", "true");
+    localStorage.setItem("medira_hide_guide", "true");
   }
   guideOverlay?.classList.add("hidden");
 });
 
 guideToSettingsBtn?.addEventListener("click", () => {
   if (hideGuideCheckbox?.checked) {
-    localStorage.setItem("mori_hide_guide", "true");
+    localStorage.setItem("medira_hide_guide", "true");
   }
   guideOverlay?.classList.add("hidden");
   switchPage("settings");
@@ -203,16 +203,16 @@ function refreshHistoryIfVisible() {
     renderHistory(onHistoryItemClick, onHistoryDeleteClick);
   }
 }
-window.addEventListener("mori_download_started", refreshHistoryIfVisible);
-window.addEventListener("mori_download_ended", refreshHistoryIfVisible);
-window.addEventListener("mori_download_cancelled", refreshHistoryIfVisible);
+window.addEventListener("medira_download_started", refreshHistoryIfVisible);
+window.addEventListener("medira_download_ended", refreshHistoryIfVisible);
+window.addEventListener("medira_download_cancelled", refreshHistoryIfVisible);
 
 const pages = ["home", "gallery", "tools", "history", "settings"];
 
 async function switchPage(pageId) {
-  const isPrivacyOn = localStorage.getItem("mori_privacy_lock") === "true";
-  const lockType = localStorage.getItem("mori_lock_type") || "none";
-  const lockScope = localStorage.getItem("mori_lock_scope") || "both";
+  const isPrivacyOn = localStorage.getItem("medira_privacy_lock") === "true";
+  const lockType = localStorage.getItem("medira_lock_type") || "none";
+  const lockScope = localStorage.getItem("medira_lock_scope") || "both";
   const isLockReady = isPrivacyOn && lockType !== "none";
   const lockGallery =
     isLockReady && (lockScope === "both" || lockScope === "gallery");
@@ -234,7 +234,7 @@ async function switchPage(pageId) {
 
   if (pageId === "history") {
     document.body?.classList.remove("has-unread-history");
-    localStorage.setItem("mori_unread_history", "false");
+    localStorage.setItem("medira_unread_history", "false");
   }
 
   if (pageId === "history" && !isHistoryUnlocked) {
@@ -319,14 +319,14 @@ async function switchPage(pageId) {
     if (!isInsideToolSubView()) {
       closeCurrentToolSubView();
     }
-  } else if (localStorage.getItem("mori_tools_auto_clean") !== "false") {
+  } else if (localStorage.getItem("medira_tools_auto_clean") !== "false") {
     clearToolsTempCache();
   }
 }
 
 document.addEventListener("visibilitychange", () => {
   if (document.visibilityState === "hidden") {
-    if (localStorage.getItem("mori_tools_auto_clean") !== "false") {
+    if (localStorage.getItem("medira_tools_auto_clean") !== "false") {
       clearToolsTempCache();
     }
   }
@@ -346,7 +346,7 @@ document.addEventListener("click", (e) => {
       dropupMenu.classList.toggle("hidden");
       return;
     }
-    const jumpBtn = e.target.closest(".mori-dropup-item");
+    const jumpBtn = e.target.closest(".medira-dropup-item");
     if (jumpBtn) {
       e.stopPropagation();
       const pageId = jumpBtn.getAttribute("data-jump");
@@ -360,7 +360,7 @@ document.addEventListener("click", (e) => {
       }
       return;
     }
-    if (!e.target.closest("#moriLeftNav")) {
+    if (!e.target.closest("#mediraLeftNav")) {
       dropupMenu.classList.add("hidden");
     }
   }
@@ -407,7 +407,7 @@ document.addEventListener(
       target.closest(".slider-container") ||
       target.closest(".media-slide") ||
       target.closest(".slider-wrapper") ||
-      target.closest(".mori-player-container") ||
+      target.closest(".medira-player-container") ||
       target.closest(".modal-overlay") ||
       target.closest(".history-item-actions") ||
       target.closest("input") ||
@@ -435,8 +435,8 @@ document.addEventListener(
 
 // Initial Auto-Paste & Auto-Download Check on App Open
 setTimeout(() => {
-  const autoPaste = localStorage.getItem("mori_auto_paste") !== "false";
-  const autoDownload = localStorage.getItem("mori_auto_download") === "true";
+  const autoPaste = localStorage.getItem("medira_auto_paste") !== "false";
+  const autoDownload = localStorage.getItem("medira_auto_download") === "true";
   if (autoPaste || autoDownload) {
     if (typeof handlePasteFromClipboard === "function") {
       handlePasteFromClipboard(true);
@@ -453,7 +453,7 @@ if (
 ) {
   App.addListener("backButton", () => {
     const fsPlayer = document.querySelector(
-      ".mori-player-container.mori-fullscreen",
+      ".medira-player-container.medira-fullscreen",
     );
     if (fsPlayer && typeof fsPlayer._exitFullscreen === "function") {
       fsPlayer._exitFullscreen();

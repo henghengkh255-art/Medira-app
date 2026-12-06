@@ -24,7 +24,7 @@ import {
   CHECKER_PLATFORMS,
   toDomainLabel,
 } from "./usernameChecker.js";
-import { saveBlobToMori } from "./storageHelper.js";
+import { saveBlobToMedira } from "./storageHelper.js";
 
 let activeToolSubView = null;
 const toolCleanups = [];
@@ -64,7 +64,7 @@ export async function clearToolsTempCache() {
       for (const file of res.files || []) {
         if (
           file.name &&
-          (file.name.startsWith("mori_tool_") || file.name.endsWith(".tmp"))
+          (file.name.startsWith("medira_tool_") || file.name.endsWith(".tmp"))
         ) {
           await Filesystem.deleteFile({
             path: file.name,
@@ -89,7 +89,7 @@ export function closeCurrentToolSubView() {
   const mainMenu = document.getElementById("toolsMainMenu");
   if (mainMenu) mainMenu.classList.remove("hidden");
 
-  if (localStorage.getItem("mori_tools_auto_clean") !== "false") {
+  if (localStorage.getItem("medira_tools_auto_clean") !== "false") {
     clearToolsTempCache();
   }
 }
@@ -192,7 +192,7 @@ function initSnifferController() {
   let activeFilter = "all";
 
   // Live In-App Browser callback bridge
-  window.__moriLiveSnifferCallback = (data) => {
+  window.__mediraLiveSnifferCallback = (data) => {
     try {
       const pageTitle = data?.pageTitle || t("sniff-capture-title");
       const pageUrl = data?.pageUrl || "";
@@ -314,10 +314,10 @@ function initSnifferController() {
   liveBtn?.addEventListener("click", () => {
     triggerHaptic("medium");
     const targetUrl = input?.value?.trim() || "";
-    if (window.MoriMainBridge?.openSnifferBrowser) {
-      window.MoriMainBridge.openSnifferBrowser(targetUrl);
-    } else if (window.webkit?.messageHandlers?.moriNativeBridge) {
-      window.webkit.messageHandlers.moriNativeBridge.postMessage({
+    if (window.MediraMainBridge?.openSnifferBrowser) {
+      window.MediraMainBridge.openSnifferBrowser(targetUrl);
+    } else if (window.webkit?.messageHandlers?.mediraNativeBridge) {
+      window.webkit.messageHandlers.mediraNativeBridge.postMessage({
         action: "openSnifferBrowser",
         url: targetUrl,
       });
@@ -1295,7 +1295,7 @@ function initConverterController() {
     const baseName = (selectedFile?.name || "image").replace(/\.[^/.]+$/, "");
     const fileName = `${baseName}_converted.${convertedExt}`;
     saveBtn.disabled = true;
-    await saveBlobToMori(convertedBlob, fileName, "Download/Medira", {
+    await saveBlobToMedira(convertedBlob, fileName, "Download/Medira", {
       title: `${baseName} (Converted ${convertedExt.toUpperCase()})`,
       type: "IMAGE",
       tool: "image-converter",
@@ -1431,7 +1431,7 @@ function initExtractorController() {
     );
     const fileName = `${baseName}.wav`;
     saveBtn.disabled = true;
-    await saveBlobToMori(extractedAudioBlob, fileName, "Download/Medira/Music", {
+    await saveBlobToMedira(extractedAudioBlob, fileName, "Download/Medira/Music", {
       title: `${baseName} (Extracted Audio)`,
       type: "MP3",
       tool: "audio-extractor",
@@ -1585,7 +1585,7 @@ function initPdfCompressorController() {
     );
     const fileName = `${baseName}_compressed.pdf`;
     saveBtn.disabled = true;
-    await saveBlobToMori(compressedPdfBlob, fileName, "Download/Medira", {
+    await saveBlobToMedira(compressedPdfBlob, fileName, "Download/Medira", {
       title: `${baseName} (Compressed PDF)`,
       type: "PDF",
       tool: "pdf-compressor",
@@ -1879,7 +1879,7 @@ function initFpsConverterController() {
     );
     const fileName = `${baseName}_${selectedFps}fps.${convertedExt}`;
     saveBtn.disabled = true;
-    await saveBlobToMori(convertedVideoBlob, fileName, "Download/Medira", {
+    await saveBlobToMedira(convertedVideoBlob, fileName, "Download/Medira", {
       title: `${baseName} (${selectedFps} FPS)`,
       type: "VIDEO",
       tool: "fps-converter",
@@ -2104,7 +2104,7 @@ function initVideoCompressorController() {
     const baseName = (selectedFile?.name || "video").replace(/\.[^/.]+$/, "");
     const fileName = `${baseName}_compressed.${compressedExt}`;
     saveBtn.disabled = true;
-    await saveBlobToMori(compressedBlob, fileName, "Download/Medira", {
+    await saveBlobToMedira(compressedBlob, fileName, "Download/Medira", {
       title: `${baseName} (Compressed)`,
       type: "VIDEO",
       tool: "video-compressor",
@@ -2265,9 +2265,9 @@ function initImg2pdfController() {
       /\.[^/.]+$/,
       "",
     );
-    const fileName = `${baseName}_mori.pdf`;
+    const fileName = `${baseName}_medira.pdf`;
     saveBtn.disabled = true;
-    await saveBlobToMori(generatedPdfBlob, fileName, "Download/Medira", {
+    await saveBlobToMedira(generatedPdfBlob, fileName, "Download/Medira", {
       title: `${baseName} (PDF)`,
       type: "PDF",
       tool: "image-to-pdf",
@@ -2415,7 +2415,7 @@ function initPdf2imgController() {
             );
             const fileName = `${baseName}_page_${p.pageNum}.${ext}`;
             pageSaveBtn.disabled = true;
-            await saveBlobToMori(p.blob, fileName, "Download/Medira", {
+            await saveBlobToMedira(p.blob, fileName, "Download/Medira", {
               title: `${baseName} (Page ${p.pageNum})`,
               type: "Image",
               tool: "pdf-to-image",
@@ -2452,7 +2452,7 @@ function initPdf2imgController() {
     try {
       for (const p of extractedPages) {
         const fileName = `${baseName}_page_${p.pageNum}.${ext}`;
-        await saveBlobToMori(p.blob, fileName, "Download/Medira", {
+        await saveBlobToMedira(p.blob, fileName, "Download/Medira", {
           title: `${baseName} (Page ${p.pageNum})`,
           type: "Image",
           tool: "pdf-to-image",

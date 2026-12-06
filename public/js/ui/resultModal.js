@@ -99,7 +99,7 @@ export function getCleanDirectoryPath(item, rawFile, itemType) {
       ));
 
   if (isPdf) {
-    return localStorage.getItem("mori_pdf_path") || "Download/Medira";
+    return localStorage.getItem("medira_pdf_path") || "Download/Medira";
   }
 
   const isAudio =
@@ -116,7 +116,7 @@ export function getCleanDirectoryPath(item, rawFile, itemType) {
         item.url.includes("music.apple")));
 
   if (isAudio) {
-    return localStorage.getItem("mori_music_path") || "Music/Medira";
+    return localStorage.getItem("medira_music_path") || "Music/Medira";
   }
 
   const isPhoto =
@@ -130,12 +130,12 @@ export function getCleanDirectoryPath(item, rawFile, itemType) {
     (item?.url && item.url.includes("pinterest"));
 
   if (isPhoto) {
-    return localStorage.getItem("mori_photo_path") || "Pictures/Mori";
+    return localStorage.getItem("medira_photo_path") || "Pictures/Medira";
   }
 
   return (
-    localStorage.getItem("mori_download_path") ||
-    localStorage.getItem("mori_video_path") ||
+    localStorage.getItem("medira_download_path") ||
+    localStorage.getItem("medira_video_path") ||
     "Download/Medira"
   );
 }
@@ -145,7 +145,7 @@ let modalCurrentSlide = 0;
 export async function showModal(item, onRedownload) {
   try {
     if (!item) return;
-    window._moriIsModalOpen = true;
+    window._mediraIsModalOpen = true;
 
     const modalTitle = document.getElementById("modalTitle");
     const modalUrl = document.getElementById("modalUrl");
@@ -354,16 +354,16 @@ export async function showModal(item, onRedownload) {
         const isActive = i === modalCurrentSlide;
         s.classList.toggle("active", isActive);
         const media = s.querySelector("video, audio");
-        const playerContainer = s.querySelector(".mori-player-container");
+        const playerContainer = s.querySelector(".medira-player-container");
         if (isActive) {
           if (playerContainer && typeof playerContainer._tryAutoPlay === "function") {
             playerContainer._tryAutoPlay();
           } else if (media) {
-            const isLoop = localStorage.getItem("mori_loop") !== "false";
+            const isLoop = localStorage.getItem("medira_loop") !== "false";
             media.loop = isLoop;
             if (isLoop) media.setAttribute("loop", "");
             else media.removeAttribute("loop");
-            if (localStorage.getItem("mori_autoplay") !== "false") {
+            if (localStorage.getItem("medira_autoplay") !== "false") {
               if (media.paused) {
                 const playPromise = media.play();
                 if (playPromise !== undefined) {
@@ -376,7 +376,7 @@ export async function showModal(item, onRedownload) {
                     ) {
                       console.warn("Unmuted autoplay restricted, attempting muted:", err);
                       media.muted = true;
-                      const pc = media.closest(".mori-player-container");
+                      const pc = media.closest(".medira-player-container");
                       if (pc) {
                         const unmute = pc.querySelector(".unmute-icon");
                         const mute = pc.querySelector(".mute-icon");
@@ -452,8 +452,8 @@ export async function showModal(item, onRedownload) {
             const opened = await openNativeFolder(dirPath || rawPath);
             if (opened) return;
 
-            if (window.MoriMainBridge?.openFile) {
-              const fileOpened = window.MoriMainBridge.openFile(rawPath);
+            if (window.MediraMainBridge?.openFile) {
+              const fileOpened = window.MediraMainBridge.openFile(rawPath);
               if (fileOpened) return;
             }
           }
@@ -499,7 +499,7 @@ export async function showModal(item, onRedownload) {
         if (
           target.closest("input") ||
           target.closest("button") ||
-          target.closest(".mori-player-controls") ||
+          target.closest(".medira-player-controls") ||
           target.closest(".custom-controls") ||
           target.closest(".player-control-btn") ||
           target.closest(".timeline-container") ||
@@ -549,7 +549,7 @@ export async function showModal(item, onRedownload) {
             if (activeSlide?.type === "MP3" && target.tagName === "IMG") {
               return;
             }
-            // For audio/video, dedicated fallback handles playback; only mori_media_load_error marks missing
+            // For audio/video, dedicated fallback handles playback; only medira_media_load_error marks missing
             if (target.tagName === "AUDIO" || target.tagName === "VIDEO") {
               return;
             }
@@ -560,8 +560,8 @@ export async function showModal(item, onRedownload) {
         },
         true,
       );
-      slidesWrapper.addEventListener("mori_media_load_error", showMissingStatus);
-      slidesWrapper.addEventListener("mori_media_loaded", clearMissingStatus);
+      slidesWrapper.addEventListener("medira_media_load_error", showMissingStatus);
+      slidesWrapper.addEventListener("medira_media_loaded", clearMissingStatus);
       slidesWrapper.addEventListener("loadeddata", clearMissingStatus, true);
       slidesWrapper.addEventListener("loadedmetadata", clearMissingStatus, true);
       slidesWrapper.addEventListener("canplay", clearMissingStatus, true);
@@ -586,7 +586,7 @@ export async function showModal(item, onRedownload) {
     const modalFavBtn = document.getElementById("modalFavBtn");
     if (modalFavBtn) {
       let isFav = !!item.favorite;
-      const hist = JSON.parse(localStorage.getItem("mori_history") || "[]");
+      const hist = JSON.parse(localStorage.getItem("medira_history") || "[]");
       const found = hist.find((h) => h.url === item.url);
       if (found) isFav = !!found.favorite;
 
@@ -602,8 +602,8 @@ export async function showModal(item, onRedownload) {
 
       modalFavBtn.onclick = (e) => {
         e.stopPropagation();
-        if (typeof window.toggleMoriFavorite === "function") {
-          const newFavState = window.toggleMoriFavorite(item.url);
+        if (typeof window.toggleMediraFavorite === "function") {
+          const newFavState = window.toggleMediraFavorite(item.url);
           updateFavUI(newFavState);
           item.favorite = newFavState;
         }
@@ -619,13 +619,13 @@ export async function showModal(item, onRedownload) {
           updateFavUI(e.detail.favorite);
         }
       };
-      window.addEventListener("mori_favorite_toggled", onFavSync, {
+      window.addEventListener("medira_favorite_toggled", onFavSync, {
         once: true,
       });
     }
 
     if (redownloadBtn) {
-      const isLocalToolItem = typeof item.url === "string" && item.url.startsWith("mori-tool:");
+      const isLocalToolItem = typeof item.url === "string" && item.url.startsWith("medira-tool:");
       if (isLocalToolItem) {
         redownloadBtn.classList.add("hidden");
       } else {
@@ -634,7 +634,7 @@ export async function showModal(item, onRedownload) {
 
       redownloadBtn.onclick = (e) => {
         e.stopPropagation();
-        window._moriIsModalOpen = false;
+        window._mediraIsModalOpen = false;
         stopAllMedia(slidesWrapper);
         slidesWrapper.innerHTML = "";
         modalOverlay.classList.add("hidden");

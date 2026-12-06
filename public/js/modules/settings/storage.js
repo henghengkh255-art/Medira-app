@@ -32,13 +32,13 @@ export function formatPathDisplay(pathStr) {
 }
 
 export let customPath = (() => {
-  const p = localStorage.getItem("mori_download_path");
+  const p = localStorage.getItem("medira_download_path");
   if (!p || p === "Medira") return "Download/Medira";
   return normalizeSavedPath(p);
 })();
 
 export let customMusicPath = (() => {
-  const p = localStorage.getItem("mori_music_path");
+  const p = localStorage.getItem("medira_music_path");
   if (!p || p === "Medira/Music" || p === "Music/Medira") {
     const isAndroid = window.Capacitor?.getPlatform?.() === "android";
     if (isAndroid) return "Download/Medira/Music";
@@ -50,9 +50,9 @@ export let customMusicPath = (() => {
 export function updateDlStatsDisplay() {
   const el = document.getElementById("historyDlStatsVal");
   const historyEl = document.getElementById("historyItemsCountVal");
-  const history = JSON.parse(localStorage.getItem("mori_history") || "[]");
+  const history = JSON.parse(localStorage.getItem("medira_history") || "[]");
   const storedCount = parseInt(
-    localStorage.getItem("mori_dl_count") || "0",
+    localStorage.getItem("medira_dl_count") || "0",
     10,
   );
   const count = Math.max(storedCount, history.length);
@@ -61,12 +61,12 @@ export function updateDlStatsDisplay() {
 }
 
 export function checkAutoClearDays() {
-  const daysVal = localStorage.getItem("mori_auto_clear_days") || "off";
+  const daysVal = localStorage.getItem("medira_auto_clear_days") || "off";
   if (daysVal === "off") return;
   const days = parseInt(daysVal, 10);
   if (isNaN(days) || days <= 0) return;
   const cutoff = Date.now() - days * 24 * 60 * 60 * 1000;
-  let history = JSON.parse(localStorage.getItem("mori_history") || "[]");
+  let history = JSON.parse(localStorage.getItem("medira_history") || "[]");
   const initialCount = history.length;
   const filtered = history.filter((item) => {
     const time =
@@ -127,7 +127,7 @@ export async function clearCacheSilently() {
   invalidateGalleryCache();
   if (!Filesystem) return;
   try {
-    const history = JSON.parse(localStorage.getItem("mori_history") || "[]");
+    const history = JSON.parse(localStorage.getItem("medira_history") || "[]");
     const activeThumbs = new Set(
       history
         .map((item) => item.thumbnail)
@@ -196,8 +196,8 @@ export function initStorageSettings() {
     if (!item || !isAndroid) return;
 
     item.style.display = "flex";
-    const granted = window.MoriMainBridge?.hasAllFilesPermission
-      ? window.MoriMainBridge.hasAllFilesPermission()
+    const granted = window.MediraMainBridge?.hasAllFilesPermission
+      ? window.MediraMainBridge.hasAllFilesPermission()
       : false;
 
     const lang = translations[currentLang] || translations.en;
@@ -206,32 +206,32 @@ export function initStorageSettings() {
       chip.textContent = granted
         ? (lang["status-granted"] || "Granted")
         : (lang["status-not-granted"] || "Not Granted");
-      chip.className = "mori-status-chip " + (granted ? "granted" : "warning");
+      chip.className = "medira-status-chip " + (granted ? "granted" : "warning");
     }
 
     // If permission is revoked / not granted, immediately fallback any outside path to Download/Medira
     if (!granted) {
       let changed = false;
-      const currentVideo = (localStorage.getItem("mori_download_path") || customPath || "").trim();
+      const currentVideo = (localStorage.getItem("medira_download_path") || customPath || "").trim();
       if (
         currentVideo &&
         !currentVideo.toLowerCase().startsWith("download") &&
-        currentVideo !== "Mori"
+        currentVideo !== "Medira"
       ) {
         customPath = "Download/Medira";
-        localStorage.setItem("mori_download_path", "Download/Medira");
+        localStorage.setItem("medira_download_path", "Download/Medira");
         if (pathVal) pathVal.textContent = formatPathDisplay("Download/Medira");
         changed = true;
       }
 
-      const currentMusic = (localStorage.getItem("mori_music_path") || customMusicPath || "").trim();
+      const currentMusic = (localStorage.getItem("medira_music_path") || customMusicPath || "").trim();
       if (
         currentMusic &&
         !currentMusic.toLowerCase().startsWith("download") &&
-        currentMusic !== "Mori/Music"
+        currentMusic !== "Medira/Music"
       ) {
         customMusicPath = "Download/Medira/Music";
-        localStorage.setItem("mori_music_path", "Download/Medira/Music");
+        localStorage.setItem("medira_music_path", "Download/Medira/Music");
         if (musicPathVal) musicPathVal.textContent = formatPathDisplay("Download/Medira/Music");
         changed = true;
       }
@@ -243,21 +243,21 @@ export function initStorageSettings() {
   };
   updateAllFilesUI();
   document.getElementById("allFilesAccessItem")?.addEventListener("click", () => {
-    if (window.MoriMainBridge?.requestAllFilesPermission) {
-      window.MoriMainBridge.requestAllFilesPermission();
+    if (window.MediraMainBridge?.requestAllFilesPermission) {
+      window.MediraMainBridge.requestAllFilesPermission();
     }
   });
-  window.addEventListener("mori_app_resumed", updateAllFilesUI);
+  window.addEventListener("medira_app_resumed", updateAllFilesUI);
 
   // 2. Listen for saved files to update stats live
-  window.addEventListener("mori_file_saved", () => {
-    const history = JSON.parse(localStorage.getItem("mori_history") || "[]");
+  window.addEventListener("medira_file_saved", () => {
+    const history = JSON.parse(localStorage.getItem("medira_history") || "[]");
     const storedCount = parseInt(
-      localStorage.getItem("mori_dl_count") || "0",
+      localStorage.getItem("medira_dl_count") || "0",
       10,
     );
     const newCount = Math.max(storedCount, history.length) + 1;
-    localStorage.setItem("mori_dl_count", newCount);
+    localStorage.setItem("medira_dl_count", newCount);
     updateDlStatsDisplay();
   });
 
@@ -266,14 +266,14 @@ export function initStorageSettings() {
     if (isAndroid) {
       return ["Download/Medira", "Movies/Medira", "DCIM/Medira", "Download"];
     }
-    return ["Mori", "Videos"];
+    return ["Medira", "Videos"];
   };
 
   const getMusicPresets = () => {
     if (isAndroid) {
       return ["Download/Medira/Music", "Music/Medira", "Download/Medira"];
     }
-    return ["Music", "Mori/Music"];
+    return ["Music", "Medira/Music"];
   };
 
   // 3. Video Download Path Picker
@@ -281,8 +281,8 @@ export function initStorageSettings() {
     const lang = translations[currentLang] || translations.en;
     const presets = getVideoPresets();
     const canBrowse = isAndroid;
-    const hasPerm = isAndroid && window.MoriMainBridge?.hasAllFilesPermission
-      ? window.MoriMainBridge.hasAllFilesPermission()
+    const hasPerm = isAndroid && window.MediraMainBridge?.hasAllFilesPermission
+      ? window.MediraMainBridge.hasAllFilesPermission()
       : true;
 
     const permBannerHtml = !hasPerm
@@ -305,9 +305,9 @@ export function initStorageSettings() {
          ${permBannerHtml}
          <div class="path-input-wrapper">
            <span class="path-label-sm">${lang["label-custom-directory"] || "Target Directory"}</span>
-           <div class="mori-input-with-icon">
+           <div class="medira-input-with-icon">
              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M10 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z"/></svg>
-             <input type="text" id="customPathInput" class="mori-input-noborder" value="${customPath}" placeholder="e.g. Movies/Medira" spellcheck="false" autocomplete="off">
+             <input type="text" id="customPathInput" class="medira-input-noborder" value="${customPath}" placeholder="e.g. Movies/Medira" spellcheck="false" autocomplete="off">
            </div>
          </div>
          <span class="path-label-sm">${lang["label-path-presets"] || "Presets"}</span>
@@ -324,18 +324,18 @@ export function initStorageSettings() {
         const input = document.getElementById("customPathInput");
         if (input && input.value.trim()) {
           const newPath = normalizePathInput(input.value);
-          const hasPerm = isAndroid && window.MoriMainBridge?.hasAllFilesPermission
-            ? window.MoriMainBridge.hasAllFilesPermission()
+          const hasPerm = isAndroid && window.MediraMainBridge?.hasAllFilesPermission
+            ? window.MediraMainBridge.hasAllFilesPermission()
             : true;
 
           if (isAndroid && !hasPerm && !newPath.toLowerCase().startsWith("download")) {
             showToast(lang["desc-all-files-access"] || "All Files Access required. Reverted to Download/Medira.");
             customPath = "Download/Medira";
-            localStorage.setItem("mori_download_path", "Download/Medira");
+            localStorage.setItem("medira_download_path", "Download/Medira");
             if (pathVal) pathVal.textContent = formatPathDisplay("Download/Medira");
           } else {
             customPath = newPath;
-            localStorage.setItem("mori_download_path", newPath);
+            localStorage.setItem("medira_download_path", newPath);
             if (pathVal) pathVal.textContent = formatPathDisplay(newPath);
             showToast(lang["toast-path-updated"] || "Path updated");
           }
@@ -382,8 +382,8 @@ export function initStorageSettings() {
       });
 
       document.getElementById("pathPermBanner")?.addEventListener("click", () => {
-        if (window.MoriMainBridge?.requestAllFilesPermission) {
-          window.MoriMainBridge.requestAllFilesPermission();
+        if (window.MediraMainBridge?.requestAllFilesPermission) {
+          window.MediraMainBridge.requestAllFilesPermission();
         }
       });
 
@@ -406,8 +406,8 @@ export function initStorageSettings() {
     const lang = translations[currentLang] || translations.en;
     const presets = getMusicPresets();
     const canBrowse = isAndroid;
-    const hasPerm = isAndroid && window.MoriMainBridge?.hasAllFilesPermission
-      ? window.MoriMainBridge.hasAllFilesPermission()
+    const hasPerm = isAndroid && window.MediraMainBridge?.hasAllFilesPermission
+      ? window.MediraMainBridge.hasAllFilesPermission()
       : true;
 
     const permBannerHtml = !hasPerm
@@ -430,9 +430,9 @@ export function initStorageSettings() {
          ${permBannerHtml}
          <div class="path-input-wrapper">
            <span class="path-label-sm">${lang["label-custom-directory"] || "Target Directory"}</span>
-           <div class="mori-input-with-icon">
+           <div class="medira-input-with-icon">
              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M10 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z"/></svg>
-             <input type="text" id="customMusicPathInput" class="mori-input-noborder" value="${customMusicPath}" placeholder="e.g. Music/Medira" spellcheck="false" autocomplete="off">
+             <input type="text" id="customMusicPathInput" class="medira-input-noborder" value="${customMusicPath}" placeholder="e.g. Music/Medira" spellcheck="false" autocomplete="off">
            </div>
          </div>
          <span class="path-label-sm">${lang["label-path-presets"] || "Presets"}</span>
@@ -449,18 +449,18 @@ export function initStorageSettings() {
         const input = document.getElementById("customMusicPathInput");
         if (input && input.value.trim()) {
           const newPath = normalizePathInput(input.value);
-          const hasPerm = isAndroid && window.MoriMainBridge?.hasAllFilesPermission
-            ? window.MoriMainBridge.hasAllFilesPermission()
+          const hasPerm = isAndroid && window.MediraMainBridge?.hasAllFilesPermission
+            ? window.MediraMainBridge.hasAllFilesPermission()
             : true;
 
           if (isAndroid && !hasPerm && !newPath.toLowerCase().startsWith("download")) {
             showToast(lang["desc-all-files-access"] || "All Files Access required. Reverted to Download/Medira.");
             customMusicPath = "Download/Medira/Music";
-            localStorage.setItem("mori_music_path", "Download/Medira/Music");
+            localStorage.setItem("medira_music_path", "Download/Medira/Music");
             if (musicPathVal) musicPathVal.textContent = formatPathDisplay("Download/Medira/Music");
           } else {
             customMusicPath = newPath;
-            localStorage.setItem("mori_music_path", newPath);
+            localStorage.setItem("medira_music_path", newPath);
             if (musicPathVal) musicPathVal.textContent = formatPathDisplay(newPath);
             showToast(lang["toast-path-updated"] || "Path updated");
           }
@@ -507,8 +507,8 @@ export function initStorageSettings() {
       });
 
       document.getElementById("musicPathPermBanner")?.addEventListener("click", () => {
-        if (window.MoriMainBridge?.requestAllFilesPermission) {
-          window.MoriMainBridge.requestAllFilesPermission();
+        if (window.MediraMainBridge?.requestAllFilesPermission) {
+          window.MediraMainBridge.requestAllFilesPermission();
         }
       });
 
@@ -571,10 +571,10 @@ export function initStorageSettings() {
   const toolsAutoCleanToggle = document.getElementById("toolsAutoCleanToggle");
   if (toolsAutoCleanToggle) {
     toolsAutoCleanToggle.checked =
-      localStorage.getItem("mori_tools_auto_clean") !== "false";
+      localStorage.getItem("medira_tools_auto_clean") !== "false";
     toolsAutoCleanToggle.addEventListener("change", (e) => {
       const isEnabled = e.target.checked;
-      localStorage.setItem("mori_tools_auto_clean", isEnabled);
+      localStorage.setItem("medira_tools_auto_clean", isEnabled);
       const lang = translations[currentLang] || translations.en;
       showToast(
         isEnabled
@@ -592,17 +592,17 @@ export function initStorageSettings() {
       lang["desc-wipedata"] || "This will reset all data and history. Proceed?",
       async () => {
         try {
-          const langPref = localStorage.getItem("mori_lang");
-          const theme = localStorage.getItem("mori_theme");
-          const vPath = localStorage.getItem("mori_download_path");
-          const mPath = localStorage.getItem("mori_music_path");
+          const langPref = localStorage.getItem("medira_lang");
+          const theme = localStorage.getItem("medira_theme");
+          const vPath = localStorage.getItem("medira_download_path");
+          const mPath = localStorage.getItem("medira_music_path");
 
           localStorage.clear();
 
-          if (langPref) localStorage.setItem("mori_lang", langPref);
-          if (theme) localStorage.setItem("mori_theme", theme);
-          if (vPath) localStorage.setItem("mori_download_path", vPath);
-          if (mPath) localStorage.setItem("mori_music_path", mPath);
+          if (langPref) localStorage.setItem("medira_lang", langPref);
+          if (theme) localStorage.setItem("medira_theme", theme);
+          if (vPath) localStorage.setItem("medira_download_path", vPath);
+          if (mPath) localStorage.setItem("medira_music_path", mPath);
 
           if (Filesystem) {
             try {

@@ -1,4 +1,4 @@
-// usernameChecker.js — Multi-Platform Social Media & Domain Availability Checker
+﻿// usernameChecker.js — Multi-Platform Social Media & Domain Availability Checker
 import { scraperFetch } from "../../scrapers/httpHelper.js";
 import { getUserAgent } from "../../utils/index.js";
 import { findTikTokUser } from "./tiktokFinder.js";
@@ -332,7 +332,7 @@ export const CHECKER_PLATFORMS = [
       const res = await scraperFetch(
         {
           url: `https://api.github.com/users/${encodeURIComponent(u)}`,
-          headers: { "User-Agent": "MoriApp" },
+          headers: { "User-Agent": "MediraApp" },
           rawResponse: true,
           parseJson: false,
         },

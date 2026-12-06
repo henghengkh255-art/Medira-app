@@ -1,4 +1,4 @@
-// storage.js — file system downloading, retries, and persistence
+﻿// storage.js — file system downloading, retries, and persistence
 import { Filesystem, CapacitorHttp } from "../utils/index.js";
 import { translations } from "../i18n/index.js";
 import { currentLang } from "../modules/core.js";
@@ -144,9 +144,9 @@ export async function saveToStorage({
   let successfulDir = "EXTERNAL_STORAGE";
   let attempts = 0;
 
-  const isAutoRetry = localStorage.getItem("mori_auto_retry") !== "false";
+  const isAutoRetry = localStorage.getItem("medira_auto_retry") !== "false";
   const customMaxRetry = parseInt(
-    localStorage.getItem("mori_max_retry") || "3",
+    localStorage.getItem("medira_max_retry") || "3",
     10,
   );
   const maxAttempts = isAutoRetry ? customMaxRetry : 1;
@@ -198,9 +198,9 @@ export async function saveToStorage({
             await new Promise((r) => setTimeout(r, 1000));
           }
           const isBypassSsl =
-            localStorage.getItem("mori_bypass_ssl") === "true";
+            localStorage.getItem("medira_bypass_ssl") === "true";
           const isForceIpv4 =
-            localStorage.getItem("mori_force_ipv4") === "true";
+            localStorage.getItem("medira_force_ipv4") === "true";
 
           const dlOpts = {
             url: actualDownloadUrl,

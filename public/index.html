@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -28,11 +28,11 @@
   <body>
     <canvas id="bgAnimationCanvas" class="bg-animation-canvas"></canvas>
     <div class="app-container">
-      <header class="mori-header">
-        <div class="mori-top-bar">
+      <header class="medira-header">
+        <div class="medira-top-bar">
           <button
             type="button"
-            class="mori-icon-btn"
+            class="medira-icon-btn"
             aria-label="Settings"
             data-i18n-aria="nav-settings"
             onclick="document.querySelector('.nav-item[data-page=\'settings\']')?.click()"
@@ -43,7 +43,7 @@
           </button>
           <button
             type="button"
-            class="mori-icon-btn"
+            class="medira-icon-btn"
             aria-label="History"
             data-i18n-aria="nav-history"
             onclick="document.querySelector('.nav-item[data-page=\'history\']')?.click()"
@@ -53,11 +53,11 @@
             </svg>
           </button>
         </div>
-        <div class="mori-title-row">
+        <div class="medira-title-row">
           <h1 style="cursor: pointer;" onclick="document.querySelector('.nav-item[data-page=\'home\']')?.click()">Medira</h1>
-          <span class="mori-header-spinner" aria-hidden="true"></span>
+          <span class="medira-header-spinner" aria-hidden="true"></span>
         </div>
-        <p class="mori-header-sub" data-i18n="home-subtitle">Save anything, from anywhere.</p>
+        <p class="medira-header-sub" data-i18n="home-subtitle">Save anything, from anywhere.</p>
       </header>
 
       <main>
@@ -65,7 +65,7 @@
         <div id="homePage" class="page-content">
           <div class="input-section">
             <div class="input-wrapper" id="inputWrapper">
-              <label class="mori-input-label" for="urlInput" data-i18n="label-video-link">Media link</label>
+              <label class="medira-input-label" for="urlInput" data-i18n="label-video-link">Media link</label>
               <input
                 type="text"
                 id="urlInput"
@@ -116,10 +116,10 @@
             </div>
           </div>
 
-          <div class="mori-fab-actions">
+          <div class="medira-fab-actions">
             <button
               id="pasteBtn"
-              class="mori-fab-tonal"
+              class="medira-fab-tonal"
               aria-label="Paste"
               title="Paste"
               data-i18n-aria="aria-paste"
@@ -136,7 +136,7 @@
                 />
               </svg>
             </button>
-            <button id="downloadBtn" class="mori-fab-primary" data-i18n="btn-analyze">Analyze</button>
+            <button id="downloadBtn" class="medira-fab-primary" data-i18n="btn-analyze">Analyze</button>
           </div>
 
           <div id="loader" class="hidden">
@@ -594,8 +594,8 @@
         <!-- History Page -->
         <div id="historyPage" class="page-content hidden">
           <div class="page-header history-header">
-            <div class="mori-page-title-row">
-              <button type="button" class="mori-icon-btn mori-page-back" aria-label="Back" data-i18n-aria="aria-back" onclick="document.querySelector('.nav-item[data-page=\'home\']')?.click()">
+            <div class="medira-page-title-row">
+              <button type="button" class="medira-icon-btn medira-page-back" aria-label="Back" data-i18n-aria="aria-back" onclick="document.querySelector('.nav-item[data-page=\'home\']')?.click()">
                 <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
               </button>
               <div class="header-main">
@@ -665,8 +665,8 @@
         <!-- Gallery Page -->
         <div id="galleryPage" class="page-content hidden">
           <div class="page-header">
-            <div class="mori-page-title-row">
-              <button type="button" class="mori-icon-btn mori-page-back" aria-label="Back" data-i18n-aria="aria-back" onclick="document.querySelector('.nav-item[data-page=\'home\']')?.click()">
+            <div class="medira-page-title-row">
+              <button type="button" class="medira-icon-btn medira-page-back" aria-label="Back" data-i18n-aria="aria-back" onclick="document.querySelector('.nav-item[data-page=\'home\']')?.click()">
                 <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
               </button>
               <div>
@@ -737,8 +737,8 @@
           <!-- Tools Main Menu -->
           <div id="toolsMainMenu">
             <div class="page-header">
-              <div class="mori-page-title-row">
-                <button type="button" class="mori-icon-btn mori-page-back" aria-label="Back" data-i18n-aria="aria-back" onclick="document.querySelector('.nav-item[data-page=\'home\']')?.click()">
+              <div class="medira-page-title-row">
+                <button type="button" class="medira-icon-btn medira-page-back" aria-label="Back" data-i18n-aria="aria-back" onclick="document.querySelector('.nav-item[data-page=\'home\']')?.click()">
                   <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
                 </button>
                 <div>
@@ -1734,12 +1734,12 @@
           <!-- Main Settings Menu -->
           <div id="settingsMainMenu">
             <div class="page-header">
-              <div class="mori-page-title-row mori-title-back-right">
+              <div class="medira-page-title-row medira-title-back-right">
                 <div>
                   <h2 data-i18n="nav-settings">Settings</h2>
                   <p data-i18n="settings-desc">Configure your experience</p>
                 </div>
-                <button type="button" class="mori-icon-btn mori-page-back" aria-label="Back" data-i18n-aria="aria-back" onclick="document.querySelector('.nav-item[data-page=\'home\']')?.click()">
+                <button type="button" class="medira-icon-btn medira-page-back" aria-label="Back" data-i18n-aria="aria-back" onclick="document.querySelector('.nav-item[data-page=\'home\']')?.click()">
                   <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M4 11h12.17l-5.59-5.59L12 4l8 8-8 8-1.41-1.41L16.17 13H4v-2z"/></svg>
                 </button>
               </div>
@@ -3383,7 +3383,7 @@
                   >
                 </div>
                 <div class="item-action">
-                  <span class="mori-status-chip" id="allFilesStatusChip"
+                  <span class="medira-status-chip" id="allFilesStatusChip"
                     >Checking...</span
                   >
                   <span class="action-arrow">
@@ -5255,11 +5255,11 @@
         </div>
       </div>
 
-      <div class="mori-left-nav" id="moriLeftNav">
-        <div class="mori-dropup-menu hidden" id="navDropupMenu">
+      <div class="medira-left-nav" id="mediraLeftNav">
+        <div class="medira-dropup-menu hidden" id="navDropupMenu">
           <button
             type="button"
-            class="mori-dropup-item"
+            class="medira-dropup-item"
             data-jump="gallery"
             aria-label="Gallery"
             title="Gallery"
@@ -5272,7 +5272,7 @@
           </button>
           <button
             type="button"
-            class="mori-dropup-item"
+            class="medira-dropup-item"
             data-jump="tools"
             aria-label="Tools"
             title="Tools"
@@ -5285,7 +5285,7 @@
           </button>
           <button
             type="button"
-            class="mori-dropup-item"
+            class="medira-dropup-item"
             data-jump="bubble"
             aria-label="Downloads"
             title="Downloads"
@@ -5300,7 +5300,7 @@
         <button
           type="button"
           id="navDropupBtn"
-          class="mori-fab-tonal"
+          class="medira-fab-tonal"
           aria-label="Navigation menu"
           title="Navigation menu"
           data-i18n-aria="aria-nav-menu"

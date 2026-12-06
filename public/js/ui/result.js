@@ -30,12 +30,12 @@ export function renderMediaSlides(container, items, resultThumbnail) {
   if (!container) return;
 
   // Cleanup old players before clearing
-  container.querySelectorAll(".mori-player-container").forEach((pc) => {
+  container.querySelectorAll(".medira-player-container").forEach((pc) => {
     if (pc._cleanup) pc._cleanup();
   });
   container.innerHTML = "";
 
-  const isDataSaver = localStorage.getItem("mori_data_saver") === "true";
+  const isDataSaver = localStorage.getItem("medira_data_saver") === "true";
 
   items.forEach((dl, index) => {
     const slide = document.createElement("div");
@@ -161,7 +161,7 @@ export function renderMediaSlides(container, items, resultThumbnail) {
         }
       } else {
         const audioPlaceholder = document.createElement("div");
-        audioPlaceholder.className = "mori-player-audio-placeholder";
+        audioPlaceholder.className = "medira-player-audio-placeholder";
         audioPlaceholder.style.width = "100%";
         audioPlaceholder.style.height = "160px";
         audioPlaceholder.style.display = "flex";
@@ -183,13 +183,13 @@ export function renderMediaSlides(container, items, resultThumbnail) {
       const audio = document.createElement("audio");
       audio.controls = true;
       audio.style.width = "100%";
-      const autoPlaySetting = localStorage.getItem("mori_autoplay") !== "false";
-      const loopSetting = localStorage.getItem("mori_loop") !== "false";
+      const autoPlaySetting = localStorage.getItem("medira_autoplay") !== "false";
+      const loopSetting = localStorage.getItem("medira_loop") !== "false";
       audio.autoplay = false;
       audio.loop = loopSetting;
       if (loopSetting) audio.setAttribute("loop", "");
       audio.addEventListener("ended", () => {
-        if (localStorage.getItem("mori_loop") !== "false") {
+        if (localStorage.getItem("medira_loop") !== "false") {
           audio.currentTime = 0;
           audio.play().catch(() => {});
         }
@@ -293,7 +293,7 @@ export function renderMediaSlides(container, items, resultThumbnail) {
               audio.src = URL.createObjectURL(blob);
               audio.load();
               slide.dispatchEvent(
-                new CustomEvent("mori_media_loaded", { bubbles: true }),
+                new CustomEvent("medira_media_loaded", { bubbles: true }),
               );
               if (
                 autoPlaySetting &&
@@ -324,7 +324,7 @@ export function renderMediaSlides(container, items, resultThumbnail) {
 
         audio.style.display = "none";
         slide.dispatchEvent(
-          new CustomEvent("mori_media_load_error", { bubbles: true }),
+          new CustomEvent("medira_media_load_error", { bubbles: true }),
         );
       };
 
@@ -560,7 +560,7 @@ export function updateSliderUI() {
 
   slides.forEach((slide, index) => {
     const media = slide.querySelector("video, audio");
-    const playerContainer = slide.querySelector(".mori-player-container");
+    const playerContainer = slide.querySelector(".medira-player-container");
     if (index === currentSlideIndex) {
       slide.classList.add("active");
       if (
@@ -569,8 +569,8 @@ export function updateSliderUI() {
       ) {
         playerContainer._tryAutoPlay();
       } else if (media) {
-        media.loop = localStorage.getItem("mori_loop") !== "false";
-        if (localStorage.getItem("mori_autoplay") !== "false") {
+        media.loop = localStorage.getItem("medira_loop") !== "false";
+        if (localStorage.getItem("medira_autoplay") !== "false") {
           if (media.paused) {
             const playPromise = media.play();
             if (playPromise !== undefined) {
@@ -587,7 +587,7 @@ export function updateSliderUI() {
                     err,
                   );
                   media.muted = true;
-                  const pc = media.closest(".mori-player-container");
+                  const pc = media.closest(".medira-player-container");
                   if (pc) {
                     const unmute = pc.querySelector(".unmute-icon");
                     const mute = pc.querySelector(".mute-icon");
@@ -971,14 +971,14 @@ export function renderResult(result, originalUrl) {
         // If downloading, act as CANCEL
         if (isDownloadingAll) {
           playlistCancelled = true;
-          window._moriDownloadCancelled = true;
+          window._mediraDownloadCancelled = true;
           return;
         }
 
         isDownloadingAll = true;
         playlistCancelled = false;
-        window._moriDownloadCancelled = false;
-        window._moriPlaylistDownloading = true;
+        window._mediraDownloadCancelled = false;
+        window._mediraPlaylistDownloading = true;
         allBtn.disabled = false; // keep enabled to act as Cancel
 
         // Keep screen awake throughout playlist download
@@ -1008,16 +1008,16 @@ export function renderResult(result, originalUrl) {
         let currentFailedIndices = [];
 
         // Start Foreground Service notification
-        if (window.MoriMainBridge?.startDownloadService) {
+        if (window.MediraMainBridge?.startDownloadService) {
           try {
-            window.MoriMainBridge.startDownloadService(
+            window.MediraMainBridge.startDownloadService(
               `Downloading Playlist (1/${indicesToProcess.length})...`,
             );
           } catch (_) {}
         }
 
         const concurrentSetting =
-          parseInt(localStorage.getItem("mori_concurrent") || "1", 10) || 1;
+          parseInt(localStorage.getItem("medira_concurrent") || "1", 10) || 1;
         // Honor full concurrent limit up to 5 without capping audio/playlist to 3
         const concurrentLimit = Math.max(1, Math.min(5, concurrentSetting));
 
@@ -1079,9 +1079,9 @@ export function renderResult(result, originalUrl) {
                   titleSpan.textContent = `${progressStr} ${completedCount}/${indicesToProcess.length}`;
                 }
 
-                if (window.MoriMainBridge?.startDownloadService) {
+                if (window.MediraMainBridge?.startDownloadService) {
                   try {
-                    window.MoriMainBridge.startDownloadService(
+                    window.MediraMainBridge.startDownloadService(
                       `Downloading (${completedCount}/${indicesToProcess.length}): ${cleanLabel || result.title}`,
                     );
                   } catch (_) {}
@@ -1119,12 +1119,12 @@ export function renderResult(result, originalUrl) {
             }
           }
         } finally {
-          window._moriPlaylistDownloading = false;
+          window._mediraPlaylistDownloading = false;
           releaseWakeLock();
 
-          if (window.MoriMainBridge?.stopDownloadService) {
+          if (window.MediraMainBridge?.stopDownloadService) {
             try {
-              window.MoriMainBridge.stopDownloadService();
+              window.MediraMainBridge.stopDownloadService();
             } catch (_) {}
           }
         }
@@ -1159,11 +1159,11 @@ export function renderResult(result, originalUrl) {
             showToast(completeMsg);
 
             if (
-              localStorage.getItem("mori_notifications") !== "false" &&
-              window.MoriMainBridge?.showCompleteNotification
+              localStorage.getItem("medira_notifications") !== "false" &&
+              window.MediraMainBridge?.showCompleteNotification
             ) {
               try {
-                window.MoriMainBridge.showCompleteNotification(
+                window.MediraMainBridge.showCompleteNotification(
                   result.title || "Playlist",
                   t("notif-all-downloaded", { total }),
                 );
@@ -1204,7 +1204,7 @@ export function renderResult(result, originalUrl) {
           }
         }
         playlistCancelled = false;
-        window._moriDownloadCancelled = false;
+        window._mediraDownloadCancelled = false;
       });
 
       downloadList.appendChild(allBtn);
@@ -1325,9 +1325,9 @@ export async function exportGalleryToPdf(
   try {
     // Acquire Wake Lock & Start Native Foreground Service for background protection
     if (typeof requestWakeLock === "function") requestWakeLock();
-    if (window.MoriMainBridge?.startDownloadService) {
+    if (window.MediraMainBridge?.startDownloadService) {
       try {
-        window.MoriMainBridge.startDownloadService("Exporting PDF Gallery...");
+        window.MediraMainBridge.startDownloadService("Exporting PDF Gallery...");
       } catch (e) {}
     }
 
@@ -1516,12 +1516,12 @@ export async function exportGalleryToPdf(
 
     // Dynamic folder structure for PDF exports
     let pdfSubfolder = (
-      localStorage.getItem("mori_download_path") || "Download/Medira"
+      localStorage.getItem("medira_download_path") || "Download/Medira"
     ).trim();
     if (pdfSubfolder === "Medira") {
       pdfSubfolder = "Download/Medira";
     }
-    if (localStorage.getItem("mori_auto_folder") !== "false") {
+    if (localStorage.getItem("medira_auto_folder") !== "false") {
       const firstUrl = (items[0]?.url || "").toLowerCase();
       let platformFolder = "Other";
       if (
@@ -1615,9 +1615,9 @@ export async function exportGalleryToPdf(
 
           const itemUrl =
             sourceUrl ||
-            `mori-tool://pdf-gallery/${Date.now()}/${encodeURIComponent(fileName)}`;
+            `medira-tool://pdf-gallery/${Date.now()}/${encodeURIComponent(fileName)}`;
           window.dispatchEvent(
-            new CustomEvent("mori_file_saved", {
+            new CustomEvent("medira_file_saved", {
               detail: {
                 url: itemUrl,
                 sourceUrl: itemUrl,
@@ -1631,11 +1631,11 @@ export async function exportGalleryToPdf(
           );
 
           if (
-            localStorage.getItem("mori_notifications") !== "false" &&
-            window.MoriMainBridge?.showCompleteNotification
+            localStorage.getItem("medira_notifications") !== "false" &&
+            window.MediraMainBridge?.showCompleteNotification
           ) {
             try {
-              window.MoriMainBridge.showCompleteNotification(
+              window.MediraMainBridge.showCompleteNotification(
                 "PDF Gallery Complete ✓",
                 targetPdfPath,
               );
@@ -1669,9 +1669,9 @@ export async function exportGalleryToPdf(
 
       const itemUrl =
         sourceUrl ||
-        `mori-tool://pdf-gallery/${Date.now()}/${encodeURIComponent(fileName)}`;
+        `medira-tool://pdf-gallery/${Date.now()}/${encodeURIComponent(fileName)}`;
       window.dispatchEvent(
-        new CustomEvent("mori_file_saved", {
+        new CustomEvent("medira_file_saved", {
           detail: {
             url: itemUrl,
             sourceUrl: itemUrl,
@@ -1693,18 +1693,18 @@ export async function exportGalleryToPdf(
         (err.message.includes("memory") ? "Out of memory" : err.message),
     );
     if (
-      localStorage.getItem("mori_notifications") !== "false" &&
-      window.MoriMainBridge?.showFailedNotification
+      localStorage.getItem("medira_notifications") !== "false" &&
+      window.MediraMainBridge?.showFailedNotification
     ) {
       try {
-        window.MoriMainBridge.showFailedNotification("PDF Export", err.message);
+        window.MediraMainBridge.showFailedNotification("PDF Export", err.message);
       } catch (e) {}
     }
   } finally {
     if (typeof releaseWakeLock === "function") releaseWakeLock();
-    if (window.MoriMainBridge?.stopDownloadService) {
+    if (window.MediraMainBridge?.stopDownloadService) {
       try {
-        window.MoriMainBridge.stopDownloadService();
+        window.MediraMainBridge.stopDownloadService();
       } catch (e) {}
     }
   }
